@@ -2,7 +2,7 @@
   "id": "d100-system",
   "title": "Songs & Swords",
   "description": "Songs & Swords, a custom d100 tabletop roleplaying system built for Foundry VTT v14.",
-  "version": "0.3.4",
+  "version": "0.3.6",
   "documentTypes": {
     "Actor": {
       "character": {},
@@ -36,7 +36,9 @@
     "styles/system.css",
     "styles/parchment.css",
     "styles/layout.css",
-    "styles/compact.css"
+    "styles/compact.css",
+    "styles/modern.css",
+    "styles/modern-dark.css"
   ],
   "languages": [
     {

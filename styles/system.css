@@ -8,10 +8,10 @@
   align-items: center;
   gap: 0.35rem;
   padding: 0.35rem 0.45rem;
-  border: 1px solid #8d693f;
+  border: 1px solid #c9a24a;
   border-radius: 4px;
-  background: #e4d6bc;
-  color: #67221e;
+  background: #163744;
+  color: #e3c477;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
 }
 
@@ -31,10 +31,10 @@
   min-width: 24px;
   height: 24px;
   padding: 0;
-  border: 1px solid #8d693f;
+  border: 1px solid #c9a24a;
   border-radius: 3px;
-  background: #733426;
-  color:#f7edd1;
+  background: #d8c27e;
+  color:#d9d2bd;
   font-weight: 700;
 }
 
@@ -53,10 +53,10 @@
   flex-direction: column;
   gap: 0.35rem;
   padding: 0.4rem 0.5rem;
-  border: 1px solid #8d693f;
+  border: 1px solid #c9a24a;
   border-radius: 4px;
-  background: #e4d6bc;
-  color: #67221e;
+  background: #163744;
+  color: #e3c477;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
   min-width: 160px;
 }
@@ -94,7 +94,7 @@
 .d100-tracker-bar {
   width: 100%;
   height: 6px;
-  background: rgba(227, 208, 171, 0.25);
+  background: rgba(14,38,48,0.25);
   border-radius: 999px;
   overflow: hidden;
   border: 1px solid rgba(141, 105, 63, 0.4);
@@ -103,7 +103,7 @@
 .d100-tracker-bar span {
   display: block;
   height: 100%;
-  background: linear-gradient(90deg, #733426, #e3d0ab);
+  background: linear-gradient(90deg, #d8c27e, #1a3f4b);
   border-radius: inherit;
 }
 
@@ -122,10 +122,10 @@
 }
 
 .d100-tracker-label-input {
-  border: 1px solid #8d693f;
+  border: 1px solid #c9a24a;
   border-radius: 3px;
-  background: #e3d4b9;
-  color: #67221e;
+  background: #1a3f4b;
+  color: #e3c477;
   padding: 0.1rem 0.3rem;
 }
 
@@ -140,10 +140,10 @@
   min-width: 22px;
   height: 22px;
   padding: 0;
-  border: 1px solid #8d693f;
+  border: 1px solid #c9a24a;
   border-radius: 3px;
-  background: #733426;
-  color:#f7edd1;
+  background: #d8c27e;
+  color:#d9d2bd;
   font-weight: 700;
   font-size: 0.75rem;
   cursor: pointer;
@@ -153,15 +153,15 @@
 }
 
 .d100-tracker-remove {
-  background: #862d27 !important;
-  border-color: #862d27 !important;
-  color:#f7edd1;
+  background: #f0d58c !important;
+  border-color: #f0d58c !important;
+  color:#d9d2bd;
 }
 
 .d100-trackers-empty {
   margin: 0;
   font-size: 0.75rem;
-  color: #67221e;
+  color: #e3c477;
   font-style: italic;
   white-space: nowrap;
 }
@@ -171,15 +171,15 @@
   border: 1px solid #36642b;
   border-radius: 4px;
   padding: 0.3rem 0.6rem;
-  background: #d7deba;
-  color: #221911;
+  background: #1d4a52;
+  color: #ece6d2;
   font-weight: 700;
   cursor: pointer;
 }
 
 .d100-trackers-add:hover {
   background: #36642b;
-  color:#f7edd1;
+  color:#d9d2bd;
 }
 
 .tracker-edit-player-list {
@@ -202,10 +202,10 @@
   align-items: center;
   gap: 0.3rem;
   padding: 0.15rem 0.3rem 0.15rem 0.55rem;
-  border: 1px solid #8d693f;
+  border: 1px solid #c9a24a;
   border-radius: 999px;
-  background: #733426;
-  color:#f7edd1;
+  background: #d8c27e;
+  color:#d9d2bd;
   font-size: 0.75rem;
 }
 
@@ -217,7 +217,7 @@
   border: none;
   border-radius: 50%;
   background: transparent;
-  color: #67221e;
+  color: #e3c477;
   cursor: pointer;
   line-height: 1;
   font-size: 0.7rem;
@@ -263,8 +263,8 @@
   border: 1px solid #36642b;
   border-radius: 4px;
   padding: 0.25rem 0.55rem;
-  background: #d7deba;
-  color: #221911;
+  background: #1d4a52;
+  color: #ece6d2;
   font-weight: 700;
   font-size: 0.78rem;
   cursor: pointer;
@@ -272,7 +272,7 @@
 
 .d100-system .tracker-edit-scene-add-button:hover {
   background: #36642b;
-  color:#f7edd1;
+  color:#d9d2bd;
 }
 
 .tracker-edit-scene-suggestions {
@@ -284,9 +284,9 @@
   right: 0;
   max-height: 160px;
   overflow-y: auto;
-  border: 1px solid #8d693f;
+  border: 1px solid #c9a24a;
   border-radius: 4px;
-  background: #e3d4b9;
+  background: #1a3f4b;
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
 }
 
@@ -297,12 +297,12 @@
 .tracker-scene-suggestion {
   padding: 0.35rem 0.55rem;
   font-size: 0.8rem;
-  color: #67221e;
+  color: #e3c477;
   cursor: pointer;
 }
 
 .tracker-scene-suggestion:hover {
-  background: #733426;
+  background: #d8c27e;
 }
 
 .d100-system {
@@ -383,7 +383,7 @@
 
 .d100-system .currency-fields label > span {
   display: block;
-  color: #221911;
+  color: #ece6d2;
   font-size: 0.8rem;
   font-weight: 700;
   line-height: 1.2;
@@ -412,7 +412,7 @@
 }
 
 .d100-system .talent-detail-fields label > span {
-  color: #221911;
+  color: #ece6d2;
   font-size: 0.8rem;
   font-weight: 700;
 }
@@ -426,7 +426,7 @@
 
 .d100-system .item-area-editor {
   margin-bottom: 0.75rem;
-  border: 1px solid #8d693f;
+  border: 1px solid #c9a24a;
   border-radius: 6px;
   padding: 0.55rem;
   background: rgba(111, 79, 42, 0.06);
@@ -445,7 +445,7 @@
 .d100-system .item-area-editor > label > span,
 .d100-system .profession-feature-level-editor > label:has(input[name$=".areaOfEffect"]) > span,
 .d100-system .race-feature-level-editor > label:has(input[name$=".areaOfEffect"]) > span {
-  color: #221911;
+  color: #ece6d2;
   font-size: 0.8rem;
   font-weight: 700;
 }
@@ -466,7 +466,7 @@
 }
 
 .d100-system .armor-details-fields label > span {
-  color: #221911;
+  color: #ece6d2;
   font-size: 0.8rem;
   font-weight: 700;
 }
@@ -482,7 +482,7 @@
   display: flex;
   gap: 0.75rem;
   margin-bottom: 0.5rem;
-  border-bottom: 1px solid #8d693f;
+  border-bottom: 1px solid #c9a24a;
 }
 
 .d100-system .armor-sheet-tab {
@@ -491,7 +491,7 @@
   border-bottom: 2px solid transparent;
   border-radius: 0;
   background: transparent;
-  color: #221911;
+  color: #ece6d2;
   cursor: pointer;
   padding: 0.25rem 0;
   font-size: 0.85rem;
@@ -499,9 +499,9 @@
 }
 
 .d100-system .armor-sheet-tab.active {
-  border-bottom-color: #8d693f;
+  border-bottom-color: #c9a24a;
   background: transparent;
-  color: #221911;
+  color: #ece6d2;
 }
 
 .d100-system .armor-sheet-page { display: none; }
@@ -509,7 +509,7 @@
 
 .d100-system .armor-resistance-editor {
   margin: 0.6rem 0;
-  border: 1px solid #8d693f;
+  border: 1px solid #c9a24a;
   border-radius: 4px;
   padding: 0.4rem;
 }
@@ -552,7 +552,7 @@
 
 .d100-system .weapon-details-fields label > span,
 .d100-system .weapon-combat-fields label > span {
-  color: #221911;
+  color: #ece6d2;
   font-size: 0.8rem;
   font-weight: 700;
 }
@@ -586,7 +586,7 @@
 }
 
 .d100-system .consumable-fields label > span {
-  color: #221911;
+  color: #ece6d2;
   font-size: 0.8rem;
   font-weight: 700;
 }
@@ -619,7 +619,7 @@
 }
 
 .d100-system .magic-item-fields label > span {
-  color: #221911;
+  color: #ece6d2;
   font-size: 0.72rem;
   font-weight: 700;
 }
@@ -650,7 +650,7 @@
 
 .d100-system .magic-item-dice-area label > span,
 .d100-system .magic-item-area-fields label > span {
-  color: #221911;
+  color: #ece6d2;
   font-size: 0.8rem;
   font-weight: 700;
 }
@@ -692,7 +692,7 @@
 .d100-system .profession-drop-header .label,
 .d100-system .race-drop-header .label,
 .d100-system .category-drop-header .label {
-  color: #221911;
+  color: #ece6d2;
   text-transform: uppercase;
   letter-spacing: 0.08em;
   font-size: 0.7rem;
@@ -708,7 +708,7 @@
   min-height: 36px;
   border-style: dashed;
   border-width: 1px;
-  border-color: #8d693f;
+  border-color: #c9a24a;
   border-radius: 6px;
   background: rgba(115, 52, 38, 0.08);
 }
@@ -717,11 +717,11 @@
 .d100-system .race-drop-header .drop-hint,
 .d100-system .category-drop-header .drop-hint {
   font-size: 0.8rem;
-  color: #67221e;
+  color: #e3c477;
 }
 
 .d100-system .base-health-label {
-  color: #221911;
+  color: #ece6d2;
 }
 
 .d100-system .scar-pip-group {
@@ -734,7 +734,7 @@
   width: 18px;
   height: 18px;
   padding: 0;
-  border: 1px solid #e9dec4;
+  border: 1px solid #163744;
   border-radius: 4px;
   background: rgba(111, 79, 42, 0.7);
   color: transparent;
@@ -749,8 +749,8 @@
 
 .d100-system .scar-pip.active {
   background: linear-gradient(180deg, rgba(134, 45, 39, 0.95), rgba(134, 45, 39, 0.9));
-  border-color: #e8c0ba;
-  color:#f7edd1;
+  border-color: #1d4a52;
+  color:#d9d2bd;
   box-shadow: 0 0 0 1px rgba(37, 24, 14, 0.5), inset 0 0 0 1px rgba(37, 24, 14, 0.08);
 }
 
@@ -782,7 +782,7 @@
   padding: 0.4rem 0.5rem;
   text-align: left;
   vertical-align: middle;
-  color: #67221e;
+  color: #e3c477;
 }
 
 .d100-system .healing-table th {
@@ -799,40 +799,40 @@
   min-height: 2rem;
   line-height: 1.4;
   background: rgba(111, 79, 42, 0.7);
-  color:#f7edd1;
-  border: 1px solid #8d693f;
+  color:#d9d2bd;
+  border: 1px solid #c9a24a;
   border-radius: 4px;
   padding: 0.35rem 0.4rem;
 }
 
 .d100-system .healing-empty {
   text-align: center;
-  color: #67221e;
+  color: #e3c477;
   padding: 0.8rem;
 }
 
 .d100-system .add-healing-row,
 .d100-system .remove-healing-row {
   appearance: none;
-  border: 1px solid #8d693f;
+  border: 1px solid #c9a24a;
   border-radius: 4px;
   background: rgba(115, 52, 38, 0.14);
-  color: #67221e;
+  color: #e3c477;
   padding: 0.35rem 0.6rem;
   cursor: pointer;
 }
 
 .d100-system .remove-healing-row {
-  border-color: #e8c0ba;
+  border-color: #1d4a52;
   background: rgba(232, 192, 186, 0.12);
-  color: #6b1e19;
+  color: #e3c477;
   width: 2rem;
   padding: 0.35rem 0;
   text-align: center;
 }
 
 .d100-system .remove-healing-row:hover {
-  background: rgba(232, 192, 186, 0.28);
+  background: rgba(14,38,48,0.28);
 }
 
 .d100-system .resistance-table-wrap {
@@ -852,7 +852,7 @@
   padding: 0.4rem 0.5rem;
   text-align: left;
   vertical-align: middle;
-  color: #67221e;
+  color: #e3c477;
 }
 
 .d100-system .resistance-table th {
@@ -867,38 +867,38 @@
   width: 100%;
   min-width: 0;
   background: rgba(111, 79, 42, 0.7);
-  color:#f7edd1;
-  border: 1px solid #8d693f;
+  color:#d9d2bd;
+  border: 1px solid #c9a24a;
   border-radius: 4px;
   padding: 0.3rem 0.4rem;
 }
 
 .d100-system .resistance-table input[readonly] {
   background: rgba(111, 79, 42, 0.7);
-  color:#f7edd1;
+  color:#d9d2bd;
 }
 
 .d100-system .resistance-empty {
   text-align: center;
-  color: #67221e;
+  color: #e3c477;
   padding: 0.8rem;
 }
 
 .d100-system .add-resistance-row,
 .d100-system .remove-resistance-row {
   appearance: none;
-  border: 1px solid #8d693f;
+  border: 1px solid #c9a24a;
   border-radius: 4px;
   background: rgba(115, 52, 38, 0.14);
-  color: #67221e;
+  color: #e3c477;
   padding: 0.35rem 0.6rem;
   cursor: pointer;
 }
 
 .d100-system .remove-resistance-row {
-  border-color: #e8c0ba;
+  border-color: #1d4a52;
   background: rgba(232, 192, 186, 0.12);
-  color: #6b1e19;
+  color: #e3c477;
 }
 
 .d100-system .sheet-grid {
@@ -938,7 +938,7 @@
 .d100-system .npc-action-table-header {
   border-bottom: 1px solid rgba(141, 105, 63, 0.5);
   padding-bottom: 0.3rem;
-  color: #67221e;
+  color: #e3c477;
   font-size: 0.72rem;
   font-weight: 700;
 }
@@ -948,18 +948,18 @@
   border-radius: 4px;
   padding: 0.35rem;
   background: rgba(111, 79, 42, 0.36);
-  color: #67221e;
+  color: #e3c477;
   font-size: 0.76rem;
 }
 
 .d100-system .npc-action-use {
   min-width: 0;
   overflow: hidden;
-  border: 1px solid #8d693f;
+  border: 1px solid #c9a24a;
   border-radius: 4px;
   padding: 0.3rem 0.45rem;
   background: rgba(115, 52, 38, 0.32);
-  color: #67221e;
+  color: #e3c477;
   cursor: pointer;
   font-weight: 700;
   text-overflow: ellipsis;
@@ -982,15 +982,15 @@
   width: 100%;
   height: 8px;
   overflow: hidden;
-  border: 1px solid #8d693f;
+  border: 1px solid #c9a24a;
   border-radius: 4px;
-  background: #e3d4b9;
+  background: #1a3f4b;
 }
 
 .d100-system .npc-action-recharge-bar > span {
   display: block;
   height: 100%;
-  background: #e3d0ab;
+  background: #1a3f4b;
 }
 
 .d100-system .npc-action-detail-fields {
@@ -1026,7 +1026,7 @@
 }
 
 .d100-system .stat-block {
-  border: 1px solid #8d693f;
+  border: 1px solid #c9a24a;
   border-radius: 8px;
   background: rgba(111, 79, 42, 0.8);
   padding: 0.75rem;
@@ -1037,7 +1037,7 @@
   font-size: 0.9rem;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: #67221e;
+  color: #e3c477;
 }
 
 .d100-system .items-page-grid {
@@ -1058,7 +1058,7 @@
   border: 1px solid rgba(141, 105, 63, 0.45);
   border-radius: 4px;
   background: rgba(115, 52, 38, 0.1);
-  color: #67221e;
+  color: #e3c477;
   cursor: pointer;
   text-align: left;
 }
@@ -1122,21 +1122,21 @@
 }
 
 .d100-system .item-list-remove {
-  border: 1px solid rgba(232, 192, 186, 0.6);
+  border: 1px solid rgba(14,38,48,0.6);
   background: rgba(134, 45, 39, 0.35);
-  color: #6b1e19;
+  color: #e3c477;
 }
 
 .d100-system .item-list-equip {
   border: 1px solid rgba(141, 105, 63, 0.65);
   background: rgba(115, 52, 38, 0.25);
-  color: #67221e;
+  color: #e3c477;
 }
 
 .d100-system .item-list-equip.is-blocked {
-  border-color: #e8c0ba;
+  border-color: #1d4a52;
   background: rgba(232, 192, 186, 0.16);
-  color: #6b1e19;
+  color: #e3c477;
 }
 
 .d100-system .item-list-description,
@@ -1150,7 +1150,7 @@
   border: 1px solid rgba(141, 105, 63, 0.65);
   border-radius: 4px;
   background: rgba(115, 52, 38, 0.25);
-  color: #67221e;
+  color: #e3c477;
   cursor: pointer;
 }
 
@@ -1169,14 +1169,14 @@
   border: 1px solid rgba(141, 105, 63, 0.65);
   border-radius: 4px;
   background: rgba(115, 52, 38, 0.25);
-  color: #67221e;
+  color: #e3c477;
   cursor: pointer;
   font-size: 0.65rem;
 }
 
 .d100-system .item-list-entry span:last-child {
   flex: 0 0 auto;
-  color: #67221e;
+  color: #e3c477;
   font-size: 0.7rem;
   text-transform: capitalize;
 }
@@ -1190,16 +1190,16 @@
 .d100-system .item-list-entry-meta span:not(:last-child)::after {
   content: '·';
   margin-left: 0.3rem;
-  color: #67221e;
+  color: #e3c477;
 }
 
 .d100-system .item-list-entry.is-broken {
-  border-color: #e8c0ba;
+  border-color: #1d4a52;
   background: rgba(232, 192, 186, 0.14);
 }
 
 .d100-system .item-list-entry.is-broken .item-list-entry-meta {
-  color: #6b1e19;
+  color: #e3c477;
 }
 
 .d100-system .equipped-item-displayers {
@@ -1210,14 +1210,14 @@
 
 .d100-system .equipped-item-displayers h4 {
   margin: 0 0 0.35rem;
-  color: #67221e;
+  color: #e3c477;
   font-size: 0.8rem;
   text-align: left;
 }
 
 .d100-system .equipped-item-displayers p {
   margin: 0;
-  color: #67221e;
+  color: #e3c477;
   font-size: 0.72rem;
   text-align: center;
 }
@@ -1226,7 +1226,7 @@
   display: flex;
   justify-content: space-between;
   padding: 0 0.45rem 0.2rem;
-  color: #2b1e12;
+  color: #ece6d2;
   font-size: 0.65rem;
   font-weight: 700;
 }
@@ -1242,16 +1242,16 @@
   border: 1px solid rgba(141, 105, 63, 0.45);
   border-radius: 4px;
   background: rgba(115, 52, 38, 0.1);
-  color: #67221e;
+  color: #e3c477;
   cursor: pointer;
   font-size: 0.72rem;
   padding: 0.3rem;
 }
 
 .d100-system .equipment-state-tab.active {
-  border-color: #8d693f;
-  background: rgba(227, 208, 171, 0.32);
-  color: #67221e;
+  border-color: #c9a24a;
+  background: rgba(14,38,48,0.32);
+  color: #e3c477;
 }
 
 .d100-system .equipment-state-panel { display: none; }
@@ -1284,7 +1284,7 @@
   border-bottom: 2px solid transparent;
   border-radius: 0;
   background: transparent;
-  color: #67221e;
+  color: #e3c477;
   cursor: pointer;
   font-size: 1.15rem;
   font-weight: 700;
@@ -1293,9 +1293,9 @@
 
 .d100-system .unequipped-item-tab.active,
 .d100-system .consumable-item-tab.active {
-  border-bottom-color: #8d693f;
+  border-bottom-color: #c9a24a;
   background: transparent;
-  color: #2b1e12;
+  color: #ece6d2;
 }
 
 .d100-system .unequipped-item-panel {
@@ -1345,7 +1345,7 @@
   min-width: 0;
   text-align: center;
   background: rgba(227, 208, 171, 0.12);
-  color: #67221e;
+  color: #e3c477;
   border: 1px solid #6b482e;
   border-radius: 4px;
   padding: 0.35rem 0.6rem;
@@ -1354,8 +1354,8 @@
 
 .d100-system .attribute-tab.active,
 .d100-system .detail-tab.active {
-  background: #733426;
-  border-color: #8d693f;
+  background: #d8c27e;
+  border-color: #c9a24a;
 }
 
 .d100-system .attribute-tab-content,
@@ -1426,7 +1426,7 @@
 
 .d100-system .notes-collapsible-block > summary::after {
   margin-left: auto;
-  color: #67221e;
+  color: #e3c477;
   content: 'Hide';
   font-size: 0.78rem;
   font-weight: 700;
@@ -1465,7 +1465,7 @@
 
 .d100-system .languages-columns h4 {
   margin: 0 0 0.35rem;
-  color: #2b1e12;
+  color: #ece6d2;
   font-size: 0.8rem;
   text-align: center;
 }
@@ -1475,7 +1475,7 @@
   align-items: center;
   gap: 0.35rem;
   min-height: 1.55rem;
-  color: #2b1e12;
+  color: #ece6d2;
   font-size: 0.78rem;
 }
 
@@ -1578,7 +1578,7 @@
   border-radius: 4px;
   padding: 0.15rem 0.4rem;
   background: rgba(115, 52, 38, 0.22);
-  color: #67221e;
+  color: #e3c477;
   cursor: pointer;
   font-size: 0.7rem;
   font-weight: 700;
@@ -1591,41 +1591,41 @@
   background: rgba(115, 52, 38, 0.38);
 }
 
-.d100-system .active-effect-disabled { color: #6b1e19; }
+.d100-system .active-effect-disabled { color: #e3c477; }
 
 .d100-system .active-effect-type {
-  color: #67221e;
+  color: #e3c477;
   font-size: 0.62rem;
   white-space: nowrap;
 }
 
 .d100-system .effect-state-toggle {
-  border: 1px solid #8d693f;
+  border: 1px solid #c9a24a;
   border-radius: 3px;
   background: rgba(115, 52, 38, 0.18);
-  color: #67221e;
+  color: #e3c477;
   cursor: pointer;
   font-size: 0.62rem;
   padding: 0.15rem 0.3rem;
 }
 
 .d100-system .active-effect-drop-zone.drag-over {
-  border-color: #8d693f;
+  border-color: #c9a24a;
   background: rgba(227, 208, 171, 0.15);
 }
 
 .d100-system .item-effects-panel {
   margin-top: 0.75rem;
   padding-top: 0.5rem;
-  border-top: 1px solid #8d693f;
+  border-top: 1px solid #c9a24a;
 }
 
 .d100-system .create-active-effect {
   margin-top: 0.3rem;
-  border: 1px solid #8d693f;
+  border: 1px solid #c9a24a;
   border-radius: 4px;
   background: rgba(115, 52, 38, 0.2);
-  color: #67221e;
+  color: #e3c477;
   cursor: pointer;
   font-size: 0.68rem;
   padding: 0.25rem 0.4rem;
@@ -1635,10 +1635,10 @@
   width: 28px;
   height: 28px;
   padding: 0;
-  border: 1px solid rgba(232, 192, 186, 0.6);
+  border: 1px solid rgba(14,38,48,0.6);
   border-radius: 4px;
   background: rgba(134, 45, 39, 0.35);
-  color: #6b1e19;
+  color: #e3c477;
   cursor: pointer;
 }
 
@@ -1653,7 +1653,7 @@
 .d100-system .vital-panel label,
 .d100-system .vital-panel span,
 .d100-system .vital-panel input {
-  color: #2b1e12;
+  color: #ece6d2;
 }
 
 .d100-system .vital-tab-nav {
@@ -1753,14 +1753,14 @@
 }
 
 .d100-system .skill-talent-slot.drag-over {
-  border-color: #8d693f;
-  background: rgba(227, 208, 171, 0.25);
+  border-color: #c9a24a;
+  background: rgba(14,38,48,0.25);
 }
 
 .d100-system .skill-talent-empty {
   display: block;
   overflow: hidden;
-  color: #67221e;
+  color: #e3c477;
   font-size: 0.76rem;
   line-height: 2.1rem;
   text-overflow: ellipsis;
@@ -1865,7 +1865,7 @@
 
 .d100-system .skill-group-block > summary::after {
   margin-left: auto;
-  color: #67221e;
+  color: #e3c477;
   content: 'Hide';
   font-size: 0.78rem;
   font-weight: 700;
@@ -1910,7 +1910,7 @@
   border: 1px solid rgba(141, 105, 63, 0.65);
   border-radius: 4px;
   background: rgba(111, 79, 42, 0.08);
-  color: #674b32;
+  color: #d9d2bd;
   cursor: pointer;
   font-size: 1rem;
   line-height: 1;
@@ -1921,7 +1921,7 @@
 
 .d100-system .skill-favorite-toggle.active {
   background: rgba(227, 208, 171, 0.18);
-  color: #67221e;
+  color: #e3c477;
 }
 
 .d100-system .favorite-skills-block {
@@ -2012,7 +2012,7 @@ button[data-apply-effect][data-apply-half="true"]:hover {
   border-radius: 3px;
   padding: 0.05rem 0.15rem;
   background: transparent;
-  color: #67221e;
+  color: #e3c477;
   font-size: 0.62rem;
   opacity: 0.7;
 }
@@ -2027,8 +2027,8 @@ button[data-apply-effect][data-apply-half="true"]:hover {
    dark theme — without an explicit background here it often defaults to a light system
    color while still inheriting this select's light grey text, making it unreadable. */
 .apply-effect-damage-type-select option {
-  background: #e5d8bf;
-  color: #67221e;
+  background: #163744;
+  color: #e3c477;
 }
 
 button.inline-effect-roll {
@@ -2036,7 +2036,7 @@ button.inline-effect-roll {
   align-items: center;
   gap: 0.3rem;
   margin: 0.1rem 0.15rem;
-  border: 1px solid rgba(229, 217, 193, 0.6);
+  border: 1px solid rgba(14,38,48,0.6);
   border-radius: 4px;
   padding: 0.15rem 0.5rem;
   background: rgba(229, 217, 193, 0.12);
@@ -2048,7 +2048,7 @@ button.inline-effect-roll {
 }
 
 button.inline-effect-roll:hover {
-  background: rgba(229, 217, 193, 0.24);
+  background: rgba(14,38,48,0.24);
 }
 
 button.inline-effect-roll[data-inline-kind="condition"] {
@@ -2057,7 +2057,7 @@ button.inline-effect-roll[data-inline-kind="condition"] {
 }
 
 button.inline-effect-roll[data-inline-kind="condition"]:hover {
-  background: rgba(227, 208, 171, 0.24);
+  background: rgba(14,38,48,0.24);
 }
 
 button.inline-effect-roll[data-inline-kind="resource"] {
@@ -2120,12 +2120,12 @@ button.inline-effect-roll[data-inline-kind="move"]:hover {
 .d100-system .skill-talent-name {
   font-size: 0.82rem;
   font-weight: 700;
-  color: #67221e;
+  color: #e3c477;
 }
 
 .d100-system .skill-talent-dialog-meta {
   font-size: 0.78rem;
-  color: #67221e;
+  color: #e3c477;
   text-transform: uppercase;
   letter-spacing: 0.04em;
   margin-bottom: 0.5rem;
@@ -2134,7 +2134,7 @@ button.inline-effect-roll[data-inline-kind="move"]:hover {
 .d100-system .skill-talent-dialog-description {
   font-size: 0.9rem;
   line-height: 1.5;
-  color: #67221e;
+  color: #e3c477;
 }
 
 .d100-system .vital-tab-nav,
@@ -2148,7 +2148,7 @@ button.inline-effect-roll[data-inline-kind="move"]:hover {
 .d100-system .resource-box {
   margin: 0.75rem 0;
   padding: 0.5rem 0.6rem;
-  border: 1px solid #8d693f;
+  border: 1px solid #c9a24a;
   border-radius: 6px;
   background: rgba(111, 79, 42, 0.7);
 }
@@ -2184,7 +2184,7 @@ button.inline-effect-roll[data-inline-kind="move"]:hover {
   font-size: 0.68rem;
   text-transform: uppercase;
   letter-spacing: 0.03em;
-  color: #67221e;
+  color: #e3c477;
 }
 
 .d100-system .currency-field input {
@@ -2219,20 +2219,20 @@ button.inline-effect-roll[data-inline-kind="move"]:hover {
 }
 
 .d100-system .reaction-box {
-  border-color: rgba(215, 222, 186, 0.55);
+  border-color: rgba(14,38,48,0.55);
 }
 
 .d100-system .reaction-box .resource-header span {
-  color: #254a1c;
+  color: #7fd6a0;
   font-weight: 700;
 }
 
 .d100-system .reaction-box.reaction-used {
-  border-color: rgba(232, 192, 186, 0.55);
+  border-color: rgba(14,38,48,0.55);
 }
 
 .d100-system .reaction-box.reaction-used .resource-header span {
-  color: #6b1e19;
+  color: #e3c477;
 }
 
 .d100-system .reaction-toggle {
@@ -2241,7 +2241,7 @@ button.inline-effect-roll[data-inline-kind="move"]:hover {
   border-radius: 4px;
   padding: 0.3rem 0.5rem;
   background: rgba(115, 52, 38, 0.22);
-  color: #67221e;
+  color: #e3c477;
   cursor: pointer;
   font-size: 0.78rem;
   font-weight: 700;
@@ -2252,9 +2252,9 @@ button.inline-effect-roll[data-inline-kind="move"]:hover {
 }
 
 .d100-system .reaction-toggle.reaction-is-available {
-  border-color: #d7deba;
+  border-color: #1d4a52;
   background: #36642b;
-  color:#f7edd1;
+  color:#d9d2bd;
 }
 
 .d100-system .reaction-toggle.reaction-is-available:hover {
@@ -2262,13 +2262,13 @@ button.inline-effect-roll[data-inline-kind="move"]:hover {
 }
 
 .d100-system .reaction-toggle.reaction-is-used {
-  border-color: #e8c0ba;
-  background: #862d27;
-  color:#f7edd1;
+  border-color: #1d4a52;
+  background: #f0d58c;
+  color:#d9d2bd;
 }
 
 .d100-system .reaction-toggle.reaction-is-used:hover {
-  background: #862d27;
+  background: #f0d58c;
 }
 
 .d100-system .feature-panels-row {
@@ -2306,7 +2306,7 @@ button.inline-effect-roll[data-inline-kind="move"]:hover {
 
 .d100-system .npc-feature-displayer > summary::after {
   margin-left: auto;
-  color: #67221e;
+  color: #e3c477;
   content: 'Hide';
   font-size: 0.78rem;
   font-weight: 700;
@@ -2360,7 +2360,7 @@ button.inline-effect-roll[data-inline-kind="move"]:hover {
   border-radius: 4px;
   padding: 0.3rem 0.5rem;
   background: rgba(111, 79, 42, 0.5);
-  color: #67221e;
+  color: #e3c477;
   font-size: 0.8rem;
 }
 
@@ -2374,7 +2374,7 @@ button.inline-effect-roll[data-inline-kind="move"]:hover {
   align-items: center;
   gap: 0.5rem;
   font-size: 0.78rem;
-  color: #67221e;
+  color: #e3c477;
 }
 
 .d100-system .category-trait-area-fields label {
@@ -2389,7 +2389,7 @@ button.inline-effect-roll[data-inline-kind="move"]:hover {
   border-radius: 4px;
   padding: 0.15rem 0.35rem;
   background: rgba(111, 79, 42, 0.5);
-  color: #67221e;
+  color: #e3c477;
   font-size: 0.78rem;
   width: 4.5rem;
 }
@@ -2413,7 +2413,7 @@ button.inline-effect-roll[data-inline-kind="move"]:hover {
   border-radius: 4px;
   padding: 0.3rem 0.55rem;
   background: rgba(115, 52, 38, 0.22);
-  color: #67221e;
+  color: #e3c477;
   cursor: pointer;
   font-size: 0.8rem;
   font-weight: 700;
@@ -2442,7 +2442,7 @@ button.inline-effect-roll[data-inline-kind="move"]:hover {
   font-size: 0.72rem;
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  color: #67221e;
+  color: #e3c477;
 }
 
 .d100-system .category-trait-bucket-label:first-child {
@@ -2463,7 +2463,7 @@ button.inline-effect-roll[data-inline-kind="move"]:hover {
   justify-content: space-between;
   gap: 0.5rem;
   margin-bottom: 0.5rem;
-  color: #67221e;
+  color: #e3c477;
   font-size: 0.78rem;
   font-weight: 700;
 }
@@ -2487,7 +2487,7 @@ button.inline-effect-roll[data-inline-kind="move"]:hover {
 
 .d100-system .npc-feature-item-cost {
   flex: 0 0 auto;
-  color: #67221e;
+  color: #e3c477;
   font-size: 0.75rem;
   font-weight: 700;
   white-space: nowrap;
@@ -2509,7 +2509,7 @@ button.inline-effect-roll[data-inline-kind="move"]:hover {
 
 .d100-system .profession-feature-row {
   margin-bottom: 0.75rem;
-  border: 1px solid #8d693f;
+  border: 1px solid #c9a24a;
   border-radius: 6px;
   padding: 0.5rem 0.75rem;
   background: rgba(111, 79, 42, 0.7);
@@ -2522,7 +2522,7 @@ button.inline-effect-roll[data-inline-kind="move"]:hover {
   align-items: center;
   gap: 0.5rem;
   font-weight: 600;
-  color: #67221e;
+  color: #e3c477;
 }
 
 .d100-system .profession-feature-row summary::-webkit-details-marker {
@@ -2544,7 +2544,7 @@ button.inline-effect-roll[data-inline-kind="move"]:hover {
   border-radius: 4px;
   padding: 0.15rem 0.4rem;
   background: rgba(115, 52, 38, 0.22);
-  color: #67221e;
+  color: #e3c477;
   font-size: 0.75rem;
   font-weight: 700;
 }
@@ -2552,7 +2552,7 @@ button.inline-effect-roll[data-inline-kind="move"]:hover {
 .d100-system .profession-feature-row p {
   margin: 0 0 0.5rem;
   line-height: 1.4;
-  color: #67221e;
+  color: #e3c477;
 }
 
 .d100-system .profession-feature-send {
@@ -2579,7 +2579,7 @@ button.inline-effect-roll[data-inline-kind="move"]:hover {
   border-radius: 4px;
   padding: 0.2rem 0.45rem;
   background: rgba(227, 208, 171, 0.12);
-  color: #67221e;
+  color: #e3c477;
   font-size: 0.78rem;
   font-weight: 700;
 }
@@ -2589,12 +2589,12 @@ button.inline-effect-roll[data-inline-kind="move"]:hover {
   border-radius: 4px;
   padding: 0.25rem 0.5rem;
   background: rgba(115, 52, 38, 0.25);
-  color: #67221e;
+  color: #e3c477;
   cursor: pointer;
 }
 
 .d100-system .profession-feature-resource {
-  background: #733426;
+  background: #d8c27e;
   color: white;
   border: none;
   border-radius: 4px;
@@ -2623,17 +2623,17 @@ button.inline-effect-roll[data-inline-kind="move"]:hover {
 
 .d100-system .item-sheet-summary-card {
   min-width: 0;
-  border: 1px solid #8d693f;
+  border: 1px solid #c9a24a;
   border-radius: 6px;
   padding: 0.45rem 0.55rem;
   background: rgba(111, 79, 42, 0.06);
-  color: #67221e;
+  color: #e3c477;
 }
 
 .d100-system .item-sheet-summary-card strong {
   display: block;
   margin-bottom: 0.15rem;
-  color: #67221e;
+  color: #e3c477;
   font-size: 0.72rem;
   text-transform: uppercase;
 }
@@ -2648,23 +2648,23 @@ button.inline-effect-roll[data-inline-kind="move"]:hover {
 
 .d100-system .item-read-summary-text {
   margin-bottom: 0.75rem;
-  border: 1px solid #8d693f;
+  border: 1px solid #c9a24a;
   border-radius: 6px;
   padding: 0.55rem;
   background: rgba(111, 79, 42, 0.06);
-  color: #67221e;
+  color: #e3c477;
 }
 
 .d100-system .item-read-summary-text h3 {
   margin: 0 0 0.35rem;
-  color: #67221e;
+  color: #e3c477;
   font-size: 0.78rem;
   text-transform: uppercase;
 }
 
 .d100-system .item-read-summary-text p {
   margin: 0;
-  color: #67221e;
+  color: #e3c477;
   font-size: 0.86rem;
   line-height: 1.35;
   white-space: pre-wrap;
@@ -2692,7 +2692,7 @@ button.inline-effect-roll[data-inline-kind="move"]:hover {
 .d100-system .profession-detail-fields label > span,
 .d100-system .profession-feature-level-editor > label > span,
 .d100-system .profession-feature-resource-fields label > span {
-  color: #221911;
+  color: #ece6d2;
   font-size: 0.8rem;
   font-weight: 700;
 }
@@ -2713,7 +2713,7 @@ button.inline-effect-roll[data-inline-kind="move"]:hover {
 
 .d100-system .profession-feature-level-editor {
   gap: 0.5rem;
-  border: 1px solid #8d693f;
+  border: 1px solid #c9a24a;
   border-radius: 6px;
   padding: 0.65rem;
   background: rgba(111, 79, 42, 0.06);
@@ -2736,11 +2736,11 @@ button.inline-effect-roll[data-inline-kind="move"]:hover {
 
 .d100-system .profession-feature-summary-card {
   min-width: 0;
-  border: 1px solid #8d693f;
+  border: 1px solid #c9a24a;
   border-radius: 6px;
   padding: 0.55rem;
   background: rgba(111, 79, 42, 0.06);
-  color: #67221e;
+  color: #e3c477;
 }
 
 .d100-system .profession-feature-summary-header {
@@ -2753,7 +2753,7 @@ button.inline-effect-roll[data-inline-kind="move"]:hover {
 
 .d100-system .profession-feature-summary-header strong {
   flex: 0 0 auto;
-  color: #67221e;
+  color: #e3c477;
   font-size: 0.78rem;
   text-transform: uppercase;
 }
@@ -2768,7 +2768,7 @@ button.inline-effect-roll[data-inline-kind="move"]:hover {
 
 .d100-system .profession-feature-summary-card p {
   margin: 0 0 0.45rem;
-  color: #67221e;
+  color: #e3c477;
   font-size: 0.82rem;
   line-height: 1.3;
   white-space: pre-wrap;
@@ -2798,7 +2798,7 @@ button.inline-effect-roll[data-inline-kind="move"]:hover {
 
 .d100-system .profession-skill-section {
   min-width: 0;
-  border: 1px solid #8d693f;
+  border: 1px solid #c9a24a;
   border-radius: 6px;
   padding: 0.65rem;
   background: rgba(111, 79, 42, 0.06);
@@ -2809,7 +2809,7 @@ button.inline-effect-roll[data-inline-kind="move"]:hover {
   flex-wrap: wrap;
   gap: 0.35rem;
   margin-bottom: 0.75rem;
-  border: 1px solid #8d693f;
+  border: 1px solid #c9a24a;
   border-radius: 6px;
   padding: 0.5rem;
   background: rgba(111, 79, 42, 0.06);
@@ -2823,7 +2823,7 @@ button.inline-effect-roll[data-inline-kind="move"]:hover {
   border-radius: 4px;
   padding: 0.2rem 0.45rem;
   background: rgba(227, 208, 171, 0.12);
-  color: #67221e;
+  color: #e3c477;
   font-size: 0.82rem;
   font-weight: 700;
 }
@@ -2851,7 +2851,7 @@ button.inline-effect-roll[data-inline-kind="move"]:hover {
 }
 
 .d100-system .profession-skill-choice-title-row span {
-  color: #221911;
+  color: #ece6d2;
   font-size: 0.8rem;
   font-weight: 700;
 }
@@ -2874,7 +2874,7 @@ button.inline-effect-roll[data-inline-kind="move"]:hover {
 
 .d100-system .profession-skill-choice-block {
   margin-top: 0.4rem;
-  border: 1px solid #8d693f;
+  border: 1px solid #c9a24a;
   border-radius: 6px;
   padding: 0;
   background: rgba(111, 79, 42, 0.04);
@@ -2925,7 +2925,7 @@ button.inline-effect-roll[data-inline-kind="move"]:hover {
 }
 
 .d100-system .profession-skill-choice-body > label span {
-  color: #221911;
+  color: #ece6d2;
   font-size: 0.75rem;
   font-weight: 700;
 }
@@ -2938,7 +2938,7 @@ button.inline-effect-roll[data-inline-kind="move"]:hover {
 
 .d100-system .profession-skill-choice-empty {
   margin: 0;
-  color: #674b32;
+  color: #d9d2bd;
   font-style: italic;
 }
 
@@ -2979,7 +2979,7 @@ button.inline-effect-roll[data-inline-kind="move"]:hover {
 
 .d100-system .race-movement-field label > span,
 .d100-system .race-feature-field-row label > span {
-  color: #221911;
+  color: #ece6d2;
   font-size: 0.8rem;
   font-weight: 700;
 }
@@ -2992,7 +2992,7 @@ button.inline-effect-roll[data-inline-kind="move"]:hover {
 
 .d100-system .race-language-editor {
   margin-bottom: 0.75rem;
-  border: 1px solid #8d693f;
+  border: 1px solid #c9a24a;
   border-radius: 6px;
   padding: 0.65rem;
   background: rgba(111, 79, 42, 0.06);
@@ -3019,7 +3019,7 @@ button.inline-effect-roll[data-inline-kind="move"]:hover {
 }
 
 .d100-system .race-language-header span {
-  color: #221911;
+  color: #ece6d2;
   font-size: 0.8rem;
   font-weight: 700;
 }
@@ -3061,7 +3061,7 @@ button.inline-effect-roll[data-inline-kind="move"]:hover {
 
 .d100-system .race-feature-level-editor {
   gap: 0.5rem;
-  border: 1px solid #8d693f;
+  border: 1px solid #c9a24a;
   border-radius: 6px;
   padding: 0.65rem;
   background: rgba(111, 79, 42, 0.06);
@@ -3104,12 +3104,12 @@ button.inline-effect-roll[data-inline-kind="move"]:hover {
 }
 
 .d100-system .vital-modifier-indicator.positive {
-  color: #254a1c;
+  color: #7fd6a0;
   background: rgba(215, 222, 186, 0.15);
 }
 
 .d100-system .vital-modifier-indicator.negative {
-  color: #6b1e19;
+  color: #e3c477;
   background: rgba(232, 192, 186, 0.15);
 }
 
@@ -3117,13 +3117,13 @@ button.inline-effect-roll[data-inline-kind="move"]:hover {
    Modifier indicator, but with a lilac border and a different symbol (rather than
    ▲/▼) so it's visually distinct from the player-editable Modifier value at a glance. */
 .d100-system .vital-modifier-indicator.effect {
-  border: 1px solid #8d693f;
+  border: 1px solid #c9a24a;
 }
 
 .d100-system .resource-bar {
   width: 100%;
   height: 12px;
-  background: rgba(227, 208, 171, 0.25);
+  background: rgba(14,38,48,0.25);
   border-radius: 999px;
   overflow: hidden;
   border: 1px solid rgba(141, 105, 63, 0.4);
@@ -3132,28 +3132,28 @@ button.inline-effect-roll[data-inline-kind="move"]:hover {
 .d100-system .resource-bar span {
   display: block;
   height: 100%;
-  background: linear-gradient(90deg, #d7deba, #e6d9c1);
+  background: linear-gradient(90deg, #1d4a52, #2a6a70);
   border-radius: inherit;
 }
 
 .d100-system .resource-bar-adrenaline span {
-  background: linear-gradient(90deg, #862d27, #e8c0ba);
+  background: linear-gradient(90deg, #f0d58c, #1d4a52);
 }
 
 .d100-system .resource-bar-devotion span {
-  background: linear-gradient(90deg, #e4d6bc, #e9dec4);
+  background: linear-gradient(90deg, #163744, #163744);
 }
 
 .d100-system .resource-bar-focus span {
-  background: linear-gradient(90deg, #733426, #e3d0ab);
+  background: linear-gradient(90deg, #d8c27e, #1a3f4b);
 }
 
 .d100-system .resource-bar-mana span {
-  background: linear-gradient(90deg, #733426, #e3d0ab);
+  background: linear-gradient(90deg, #d8c27e, #1a3f4b);
 }
 
 .d100-system .resource-bar-degree span {
-  background: linear-gradient(90deg, #e3d0ab, #e3d0ab);
+  background: linear-gradient(90deg, #1a3f4b, #1a3f4b);
 }
 
 
@@ -3167,7 +3167,7 @@ button.inline-effect-roll[data-inline-kind="move"]:hover {
 
 .d100-system .resource-adjuster label {
   font-size: 0.75rem;
-  color: #221911;
+  color: #ece6d2;
   white-space: nowrap;
 }
 
@@ -3198,7 +3198,7 @@ button.inline-effect-roll[data-inline-kind="move"]:hover {
 .d100-system .base-health-label {
   margin-left: 0.5rem;
   font-size: 0.8rem;
-  color: #221911;
+  color: #ece6d2;
   white-space: nowrap;
 }
 
@@ -3222,10 +3222,10 @@ button.inline-effect-roll[data-inline-kind="move"]:hover {
 }
 
 .d100-system .rest-button {
-  border: 1px solid #8d693f;
+  border: 1px solid #c9a24a;
   border-radius: 4px;
   background: rgba(115, 52, 38, 0.28);
-  color: #67221e;
+  color: #e3c477;
   padding: 0.25rem 0.55rem;
   cursor: pointer;
   font-size: 0.78rem;
@@ -3246,12 +3246,12 @@ button.inline-effect-roll[data-inline-kind="move"]:hover {
 .d100-system .drop-zone {
   min-height: 90px;
   border-style: dashed;
-  border-color: #8d693f;
+  border-color: #c9a24a;
   background: rgba(115, 52, 38, 0.08);
 }
 
 .d100-system .drop-zone.drag-over {
-  border-color: #8d693f;
+  border-color: #c9a24a;
   background: rgba(227, 208, 171, 0.18);
   box-shadow: inset 0 0 0 1px rgba(37, 24, 14, 0.8);
 }
@@ -3264,9 +3264,9 @@ button.inline-effect-roll[data-inline-kind="move"]:hover {
 }
 
 .d100-system .profession-item-button {
-  background: #f1ebda;
-  color: #67221e;
-  border: 1px solid #e9dec4;
+  background: #143440;
+  color: #e3c477;
+  border: 1px solid #163744;
   border-radius: 999px;
   padding: 0.4rem 0.8rem;
   font-weight: 600;
@@ -3299,7 +3299,7 @@ button.inline-effect-roll[data-inline-kind="move"]:hover {
   border: 1px solid #36642b;
   border-radius: 50%;
   background: #36642b;
-  color:#f7edd1;
+  color:#d9d2bd;
   cursor: pointer;
 }
 
@@ -3313,7 +3313,7 @@ button.inline-effect-roll[data-inline-kind="move"]:hover {
   border: 1px solid #36642b;
   border-radius: 4px;
   background: #36642b;
-  color:#f7edd1;
+  color:#d9d2bd;
   font-weight: 600;
 }
 
@@ -3349,7 +3349,7 @@ button.inline-effect-roll[data-inline-kind="move"]:hover {
   align-items: center;
   gap: 0.2rem 0.5rem;
   margin: 0.2rem 2.25rem 0 0.5rem;
-  color: #67221e;
+  color: #e3c477;
   font-size: 0.7rem;
   line-height: 1.2;
 }
@@ -3357,14 +3357,14 @@ button.inline-effect-roll[data-inline-kind="move"]:hover {
 .d100-combatant-vitals > *:not(:first-child)::before {
   content: '·';
   margin-right: 0.5rem;
-  color: #674b32;
+  color: #d9d2bd;
 }
 
 .d100-reaction-used {
   display: inline-flex;
   align-items: center;
   gap: 0.25rem;
-  color: #6b1e19;
+  color: #e3c477;
   font-weight: 700;
 }
 
@@ -3375,7 +3375,7 @@ button.inline-effect-roll[data-inline-kind="move"]:hover {
 }
 
 .d100-movement-display.is-over-moved {
-  color: #6b1e19;
+  color: #e3c477;
   font-weight: 700;
 }
 
@@ -3411,7 +3411,7 @@ button.inline-effect-roll[data-inline-kind="move"]:hover {
 }
 
 .d100-system .weapon-display-meta {
-  color: #67221e;
+  color: #e3c477;
   font-size: 0.8rem;
   margin-bottom: 0.35rem;
   text-align: center;
@@ -3443,17 +3443,17 @@ button.inline-effect-roll[data-inline-kind="move"]:hover {
   min-width: 1.4rem;
   padding: 0 0.3rem;
   line-height: 1.4rem;
-  border: 1px solid #8d693f;
+  border: 1px solid #c9a24a;
   border-radius: 4px;
   background: rgba(115, 52, 38, 0.32);
-  color: #67221e;
+  color: #e3c477;
   cursor: pointer;
   font-weight: 700;
 }
 
 .d100-system .break-points-increase:hover,
 .d100-system .break-points-decrease:hover {
-  background: #e3d0ab;
+  background: #1a3f4b;
 }
 
 .d100-system .break-points-value {
@@ -3461,13 +3461,13 @@ button.inline-effect-roll[data-inline-kind="move"]:hover {
 }
 
 .d100-system .break-points-adjuster.is-broken {
-  color: #6b1e19;
+  color: #e3c477;
   font-weight: 700;
 }
 
 .d100-system .weapon-display-actions button {
   background: rgba(115, 52, 38, 0.18);
-  color: #67221e;
+  color: #e3c477;
   border: 1px solid rgba(141, 105, 63, 0.5);
   border-radius: 4px;
   padding: 0.26rem 0.48rem;
@@ -3490,14 +3490,14 @@ button.inline-effect-roll[data-inline-kind="move"]:hover {
 .d100-system .armor-shield-displayer h4 {
   margin: 0.65rem 0 0.45rem;
   text-align: center;
-  color: #67221e;
+  color: #e3c477;
   font-size: 1rem;
   font-weight: 700;
 }
 
 .d100-system .stat-block > h3 + h4 {
   margin: 0.65rem 0 0.45rem;
-  color: #67221e;
+  color: #e3c477;
   font-size: 1rem;
   font-weight: 700;
   text-align: center;
@@ -3520,7 +3520,7 @@ button.inline-effect-roll[data-inline-kind="move"]:hover {
 
 .d100-system .magic-skill-tab {
   background: rgba(111, 79, 42, 0.85);
-  color:#f7edd1;
+  color:#d9d2bd;
   border: 1px solid rgba(141, 105, 63, 0.4);
   padding: 0.2rem 0.4rem;
   border-radius: 4px;
@@ -3587,7 +3587,7 @@ button.inline-effect-roll[data-inline-kind="move"]:hover {
 
 .d100-system .spell-table-header {
   font-weight: 700;
-  color: #67221e;
+  color: #e3c477;
   padding-bottom: 0.2rem;
   border-bottom: 1px solid rgba(141, 105, 63, 0.25);
 }
@@ -3611,13 +3611,13 @@ button.inline-effect-roll[data-inline-kind="move"]:hover {
   margin: 0;
   font: inherit;
   font-weight: 700;
-  color: #67221e;
+  color: #e3c477;
   text-align: center;
   white-space: normal;
 }
 
 .d100-system .spell-magic-roll:hover {
-  color: #67221e;
+  color: #e3c477;
   text-decoration: underline;
 }
 
@@ -3625,7 +3625,7 @@ button.inline-effect-roll[data-inline-kind="move"]:hover {
 .d100-system .attribute-check-roll,
 .d100-system .skill-roll,
 .d100-system .skill-display-roll {
-  background: #733426;
+  background: #d8c27e;
   color: white;
   border: none;
   border-radius: 4px;
@@ -3641,7 +3641,7 @@ button.inline-effect-roll[data-inline-kind="move"]:hover {
 }
 
 .d100-system .attribute-check-roll {
-  background: #e3d0ab;
+  background: #1a3f4b;
 }
 
 .d100-system .skill-display-roll {
@@ -3689,11 +3689,11 @@ button.inline-effect-roll[data-inline-kind="move"]:hover {
 .d100-system .save-roll:hover:not(:disabled),
 .d100-system .skill-roll:hover:not(:disabled),
 .d100-system .skill-display-roll:hover:not(:disabled) {
-  background: #733426;
+  background: #d8c27e;
 }
 
 .d100-system .attribute-check-roll:hover:not(:disabled) {
-  background: #733426;
+  background: #d8c27e;
 }
 
 .app.window-app:has(.d100-system.actor-sheet) {
@@ -3704,7 +3704,7 @@ button.inline-effect-roll[data-inline-kind="move"]:hover {
 .app.window-app:has(.d100-system) .window-content,
 .d100-system {
   background: transparent; /* paper is painted by parchment.css */
-  color: #35230f;
+  color: #d9d2bd;
 }
 
 .d100-system .stat-block,
@@ -3717,9 +3717,9 @@ button.inline-effect-roll[data-inline-kind="move"]:hover {
 .d100-system .profession-feature-summary-card,
 .d100-system .item-sheet-summary-card,
 .d100-system .item-read-summary-text {
-  border-color: #8d693f;
-  background: rgba(229, 216, 191, 0.92);
-  color: #67221e;
+  border-color: #c9a24a;
+  background: rgba(14,38,48,0.92);
+  color: #e3c477;
 }
 
 .d100-system label,
@@ -3771,15 +3771,15 @@ button.inline-effect-roll[data-inline-kind="move"]:hover {
 .d100-system .profession-feature-summary-header strong,
 .d100-system .profession-feature-summary-header span,
 .d100-system .profession-skill-summary span {
-  color: #67221e;
+  color: #e3c477;
 }
 
 .d100-system input,
 .d100-system select,
 .d100-system textarea {
-  border: 1px solid #8d693f;
-  background: #e3d4b9;
-  color: #67221e;
+  border: 1px solid #c9a24a;
+  background: #1a3f4b;
+  color: #e3c477;
   color-scheme: dark;
 }
 
@@ -3790,20 +3790,20 @@ button.inline-effect-roll[data-inline-kind="move"]:hover {
 
 .d100-system select option,
 .d100-system select optgroup {
-  background: #deceaf;
-  color: #2b1e12;
+  background: #1a3f4b;
+  color: #ece6d2;
 }
 
 .d100-system input[readonly],
 .d100-system input:disabled,
 .d100-system select:disabled,
 .d100-system textarea:disabled {
-  background: #e5d8bf;
-  color: #67221e;
+  background: #163744;
+  color: #e3c477;
 }
 
 .d100-system button {
-  color: #67221e;
+  color: #e3c477;
 }
 
 .d100-system.actor-sheet .sheet-tabs {
@@ -3818,17 +3818,17 @@ button.inline-effect-roll[data-inline-kind="move"]:hover {
   border-bottom: 2px solid transparent;
   border-radius: 4px 4px 0 0;
   padding: 0.35rem 0.65rem;
-  color: #2b1e12;
+  color: #ece6d2;
   font-weight: 700;
   text-shadow: none;
 }
 
 .d100-system.actor-sheet .sheet-tabs .item.active {
-  border-color: var(--d100-sheet-border-color, #8d693f);
-  border-bottom-color: var(--d100-sheet-border-color, #8d693f);
-  background: color-mix(in srgb, var(--d100-sheet-border-color, #e3d0ab) 24%, transparent);
+  border-color: var(--d100-sheet-border-color, #c9a24a);
+  border-bottom-color: var(--d100-sheet-border-color, #c9a24a);
+  background: color-mix(in srgb, var(--d100-sheet-border-color, #1a3f4b) 24%, transparent);
   box-shadow: 0 0 0 1px color-mix(in srgb, var(--d100-sheet-border-color, #25180e) 55%, transparent), 0 0 12px color-mix(in srgb, var(--d100-sheet-border-color, #25180e) 35%, transparent);
-  color: #2b1e12;
+  color: #ece6d2;
 }
 
 .d100-system .languages-columns input[type="checkbox"],
@@ -3841,17 +3841,17 @@ button.inline-effect-roll[data-inline-kind="move"]:hover {
   width: 1rem;
   min-width: 1rem;
   height: 1rem;
-  border: 1px solid #f1ebda;
+  border: 1px solid #143440;
   border-radius: 3px;
-  background: #f1ebda;
-  color: #2b1e12;
+  background: #143440;
+  color: #ece6d2;
 }
 
 .d100-system .languages-columns input[type="checkbox"]::before,
 .d100-system .race-language-grid input[type="checkbox"]::before,
 .d100-system .field-of-study-row input[type="checkbox"]::before {
   content: "✓";
-  color: #2b1e12;
+  color: #ece6d2;
   font-size: 0.82rem;
   font-weight: 900;
   line-height: 1;
@@ -3863,8 +3863,8 @@ button.inline-effect-roll[data-inline-kind="move"]:hover {
 .d100-system .languages-columns input[type="checkbox"]:checked,
 .d100-system .race-language-grid input[type="checkbox"]:checked,
 .d100-system .field-of-study-row input[type="checkbox"]:checked {
-  border-color: #f1ebda;
-  background: #deceaf;
+  border-color: #143440;
+  background: #1a3f4b;
 }
 
 .d100-system .languages-columns input[type="checkbox"]:checked::before,
@@ -3878,7 +3878,7 @@ button.inline-effect-roll[data-inline-kind="move"]:hover {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  border: 1px solid var(--d100-sheet-border-color, #8d693f);
+  border: 1px solid var(--d100-sheet-border-color, #c9a24a);
   border-radius: 3px;
   background: transparent;
   opacity: 1;
@@ -3890,7 +3890,7 @@ button.inline-effect-roll[data-inline-kind="move"]:hover {
   place-items: center;
   width: 100%;
   height: 100%;
-  color: #2b1e12;
+  color: #ece6d2;
   font-size: 1rem;
   font-weight: 900;
   line-height: 1;
@@ -3898,7 +3898,7 @@ button.inline-effect-roll[data-inline-kind="move"]:hover {
 }
 
 .d100-system.actor-sheet.read-mode .npc-toggle-field input[type="checkbox"]:checked {
-  background: var(--d100-sheet-border-color, #e3d0ab);
+  background: var(--d100-sheet-border-color, #1a3f4b);
 }
 
 .d100-system.actor-sheet.read-mode .npc-toggle-field input[type="checkbox"]:checked::before {
@@ -3917,12 +3917,12 @@ button.inline-effect-roll[data-inline-kind="move"]:hover {
   font-size: 0.85rem;
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  color: #67221e;
+  color: #e3c477;
 }
 
 .d100-system .category-trait-drop-zone {
   min-height: 48px;
-  border: 1px dashed #8d693f;
+  border: 1px dashed #c9a24a;
   border-radius: 6px;
   background: rgba(115, 52, 38, 0.08);
   padding: 0.5rem;
@@ -3932,14 +3932,14 @@ button.inline-effect-roll[data-inline-kind="move"]:hover {
 }
 
 .d100-system .category-trait-drop-zone.drag-over {
-  border-color: #8d693f;
+  border-color: #c9a24a;
   background: rgba(227, 208, 171, 0.18);
   box-shadow: inset 0 0 0 1px rgba(37, 24, 14, 0.8);
 }
 
 .d100-system .category-trait-empty {
   margin: 0;
-  color: #67221e;
+  color: #e3c477;
   font-size: 0.8rem;
   font-style: italic;
 }
@@ -3962,7 +3962,7 @@ button.inline-effect-roll[data-inline-kind="move"]:hover {
   border: 1px solid rgba(141, 105, 63, 0.55);
   border-radius: 4px;
   padding: 0.3rem 0.55rem;
-  color: #67221e;
+  color: #e3c477;
   font-size: 0.8rem;
   font-weight: 700;
   cursor: pointer;
@@ -3974,7 +3974,7 @@ button.inline-effect-roll[data-inline-kind="move"]:hover {
 
 .d100-system .category-trait-cost {
   flex: 0 0 auto;
-  color: #67221e;
+  color: #e3c477;
   font-size: 0.75rem;
   font-weight: 700;
   white-space: nowrap;
@@ -4054,7 +4054,7 @@ button.inline-effect-roll[data-inline-kind="move"]:hover {
 
 .d100-system .weapon-technique-empty {
   margin: 0;
-  color: #67221e;
+  color: #e3c477;
   font-size: 0.8rem;
   font-style: italic;
 }
@@ -4073,7 +4073,7 @@ button.inline-effect-roll[data-inline-kind="move"]:hover {
 }
 
 .d100-system .weapon-technique-active-header span {
-  color: #67221e;
+  color: #e3c477;
   font-size: 0.78rem;
 }
 
@@ -4088,7 +4088,7 @@ button.inline-effect-roll[data-inline-kind="move"]:hover {
 }
 
 .d100-system .weapon-technique-stage-entry.current {
-  border-left-color: rgba(215, 222, 186, 0.7);
+  border-left-color: rgba(14,38,48,0.7);
   background: rgba(215, 222, 186, 0.06);
 }
 
@@ -4102,7 +4102,7 @@ button.inline-effect-roll[data-inline-kind="move"]:hover {
   justify-content: space-between;
   gap: 0.5rem;
   font-size: 0.8rem;
-  color: #254a1c;
+  color: #7fd6a0;
   font-weight: 700;
 }
 
@@ -4120,7 +4120,7 @@ button.inline-effect-roll[data-inline-kind="move"]:hover {
   border-radius: 4px;
   padding: 0.25rem 0.55rem;
   background: rgba(115, 52, 38, 0.22);
-  color: #67221e;
+  color: #e3c477;
   cursor: pointer;
   font-size: 0.75rem;
   font-weight: 700;
@@ -4141,7 +4141,7 @@ button.inline-effect-roll[data-inline-kind="move"]:hover {
   border-radius: 4px;
   padding: 0.4rem 0.3rem;
   background: rgba(115, 52, 38, 0.08);
-  color: #67221e;
+  color: #e3c477;
   cursor: pointer;
   font-size: 0.78rem;
   font-weight: 700;
@@ -4153,9 +4153,9 @@ button.inline-effect-roll[data-inline-kind="move"]:hover {
 }
 
 .d100-system .weapon-technique-choose-option.chosen {
-  border-color: rgba(215, 222, 186, 0.7);
+  border-color: rgba(14,38,48,0.7);
   background: rgba(215, 222, 186, 0.18);
-  color: #254a1c;
+  color: #7fd6a0;
 }
 
 .d100-system .weapon-technique-send-chat {
@@ -4164,7 +4164,7 @@ button.inline-effect-roll[data-inline-kind="move"]:hover {
   border-radius: 4px;
   padding: 0.3rem 0.6rem;
   background: rgba(115, 52, 38, 0.22);
-  color: #67221e;
+  color: #e3c477;
   cursor: pointer;
   font-size: 0.78rem;
   font-weight: 700;
@@ -4207,16 +4207,16 @@ button.inline-effect-roll[data-inline-kind="move"]:hover {
   width: 24px;
   height: 24px;
   padding: 0;
-  border: 1px solid #8d693f;
+  border: 1px solid #c9a24a;
   border-radius: 3px;
-  background: #733426;
-  color:#f7edd1;
+  background: #d8c27e;
+  color:#d9d2bd;
   font-weight: 700;
   cursor: pointer;
 }
 
 .d100-system .hazard-degree-adjust:hover {
-  background: #e3d0ab;
+  background: #1a3f4b;
 }
 
 .d100-system .hazard-resistance-block,
@@ -4256,10 +4256,10 @@ button.inline-effect-roll[data-inline-kind="move"]:hover {
   min-width: 22px;
   padding: 0;
   margin: 0 auto;
-  border: 1px solid #862d27;
+  border: 1px solid #f0d58c;
   border-radius: 3px;
-  background: #862d27;
-  color:#f7edd1;
+  background: #f0d58c;
+  color:#d9d2bd;
   font-weight: 700;
   cursor: pointer;
   display: inline-flex;
@@ -4268,7 +4268,7 @@ button.inline-effect-roll[data-inline-kind="move"]:hover {
 }
 
 .d100-system .hazard-action-remove:hover {
-  background: #862d27;
+  background: #f0d58c;
 }
 
 
@@ -4288,20 +4288,20 @@ button.inline-effect-roll[data-inline-kind="move"]:hover {
 
 .d100-system .skill-points-header span {
   font-size: 1rem;
-  color: #254a1c;
+  color: #7fd6a0;
 }
 
 .d100-system .skill-points-header span.skill-points-over {
-  color: #6b1e19;
+  color: #e3c477;
 }
 
 /* Shared chat card component (rolls, descriptions) */
 .d100-chat-card {
-  border: 1px solid #8d693f;
+  border: 1px solid #c9a24a;
   border-radius: 6px;
   overflow: hidden;
-  background: linear-gradient(180deg, #e5d8bf, #e3d4b9);
-  color: #67221e;
+  background: linear-gradient(180deg, #163744, #1a3f4b);
+  color: #e3c477;
   font-family: "Segoe UI", sans-serif;
 }
 
@@ -4314,7 +4314,7 @@ button.inline-effect-roll[data-inline-kind="move"]:hover {
   align-items: center;
   gap: 0.5rem;
   padding: 0.4rem 0.6rem;
-  background: linear-gradient(90deg, #733426, #e3d0ab);
+  background: linear-gradient(90deg, #d8c27e, #1a3f4b);
   border-bottom: 1px solid rgba(241, 235, 218, 0.15);
 }
 
@@ -4323,7 +4323,7 @@ button.inline-effect-roll[data-inline-kind="move"]:hover {
   height: 28px;
   min-width: 28px;
   border-radius: 4px;
-  border: 1px solid rgba(241, 235, 218, 0.35);
+  border: 1px solid rgba(14,38,48,0.35);
   object-fit: cover;
 }
 
@@ -4337,7 +4337,7 @@ button.inline-effect-roll[data-inline-kind="move"]:hover {
 .d100-chat-card-title {
   font-weight: 700;
   font-size: 0.92rem;
-  color: #2b1e12;
+  color: #ece6d2;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -4345,7 +4345,7 @@ button.inline-effect-roll[data-inline-kind="move"]:hover {
 
 .d100-chat-card-subtitle {
   font-size: 0.7rem;
-  color: #67221e;
+  color: #e3c477;
   text-transform: uppercase;
   letter-spacing: 0.04em;
   overflow: hidden;
@@ -4359,14 +4359,14 @@ button.inline-effect-roll[data-inline-kind="move"]:hover {
 
 .d100-chat-card-breakdown {
   font-size: 0.76rem;
-  color: #67221e;
+  color: #e3c477;
   margin: 0 0 0.4rem;
 }
 
 .d100-chat-card-text {
   font-size: 0.85rem;
   line-height: 1.5;
-  color: #67221e;
+  color: #e3c477;
 }
 
 .d100-chat-card-text p:first-child {
@@ -4398,27 +4398,27 @@ button.inline-effect-roll[data-inline-kind="move"]:hover {
 }
 
 .d100-chat-card-result.outcome-critical-success {
-  background: rgba(215, 222, 186, 0.22);
-  border: 1px solid #d7deba;
-  color: #254a1c;
+  background: rgba(14,38,48,0.22);
+  border: 1px solid #1d4a52;
+  color: #7fd6a0;
 }
 
 .d100-chat-card-result.outcome-success {
-  background: rgba(227, 208, 171, 0.2);
-  border: 1px solid #8d693f;
-  color: #67221e;
+  background: rgba(14,38,48,0.2);
+  border: 1px solid #c9a24a;
+  color: #e3c477;
 }
 
 .d100-chat-card-result.outcome-failure {
   background: rgba(232, 192, 186, 0.16);
-  border: 1px solid #e8c0ba;
-  color: #6b1e19;
+  border: 1px solid #1d4a52;
+  color: #e3c477;
 }
 
 .d100-chat-card-result.outcome-critical-failure {
   background: rgba(134, 45, 39, 0.4);
-  border: 1px solid #862d27;
-  color: #6b1e19;
+  border: 1px solid #f0d58c;
+  color: #e3c477;
 }
 
 .d100-chat-card-footer {
@@ -4434,7 +4434,7 @@ button.inline-effect-roll[data-inline-kind="move"]:hover {
   border-radius: 4px;
   padding: 0.3rem 0.6rem;
   background: rgba(115, 52, 38, 0.3);
-  color: #67221e;
+  color: #e3c477;
   font-size: 0.78rem;
   font-weight: 700;
   cursor: pointer;
@@ -4458,7 +4458,7 @@ button.inline-effect-roll[data-inline-kind="move"]:hover {
 
 .d100-system .shop-description-text {
   margin: 0 0 0.75rem;
-  color: #67221e;
+  color: #e3c477;
   font-size: 0.85rem;
   font-style: italic;
 }
@@ -4479,7 +4479,7 @@ button.inline-effect-roll[data-inline-kind="move"]:hover {
 .d100-system .shop-item-table-header {
   border-bottom: 1px solid rgba(141, 105, 63, 0.5);
   padding-bottom: 0.3rem;
-  color: #67221e;
+  color: #e3c477;
   font-size: 0.72rem;
   font-weight: 700;
   text-align: center;
@@ -4490,7 +4490,7 @@ button.inline-effect-roll[data-inline-kind="move"]:hover {
   border-radius: 4px;
   padding: 0.35rem 0.5rem;
   background: rgba(111, 79, 42, 0.36);
-  color: #67221e;
+  color: #e3c477;
   font-size: 0.8rem;
 }
 
@@ -4501,7 +4501,7 @@ button.inline-effect-roll[data-inline-kind="move"]:hover {
   background: none;
   border: none;
   padding: 0;
-  color: #67221e;
+  color: #e3c477;
   font-weight: 700;
   text-align: left;
   text-decoration: none;
@@ -4509,7 +4509,7 @@ button.inline-effect-roll[data-inline-kind="move"]:hover {
 }
 
 .d100-system .shop-item-name:hover {
-  color: #67221e;
+  color: #e3c477;
   text-decoration: underline;
 }
 
@@ -4551,17 +4551,17 @@ button.inline-effect-roll[data-inline-kind="move"]:hover {
   justify-content: center;
   min-width: 1.2rem;
   padding: 0 0.25rem;
-  border: 1px solid #8d693f;
+  border: 1px solid #c9a24a;
   border-radius: 4px;
   background: rgba(115, 52, 38, 0.32);
-  color: #67221e;
+  color: #e3c477;
   cursor: pointer;
   font-weight: 700;
   text-decoration: none;
 }
 
 .d100-system .shop-buy-quantity-stepper a:hover {
-  background: #e3d0ab;
+  background: #1a3f4b;
 }
 
 .d100-system .shop-buy-quantity-value {
@@ -4579,11 +4579,11 @@ button.inline-effect-roll[data-inline-kind="move"]:hover {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  border: 1px solid #d7deba;
+  border: 1px solid #1d4a52;
   border-radius: 4px;
   padding: 0.25rem 0.5rem;
   background: #36642b;
-  color:#f7edd1;
+  color:#d9d2bd;
   cursor: pointer;
   font-weight: 700;
   font-size: 0.75rem;
@@ -4597,8 +4597,8 @@ button.inline-effect-roll[data-inline-kind="move"]:hover {
 .d100-system .shop-item-buy.is-disabled {
   cursor: not-allowed;
   opacity: 0.5;
-  background: #e3d5ba;
-  border-color: #e9dec4;
+  background: #163744;
+  border-color: #163744;
   pointer-events: none;
 }
 
@@ -4606,22 +4606,22 @@ button.inline-effect-roll[data-inline-kind="move"]:hover {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  border: 1px solid #e8c0ba;
+  border: 1px solid #1d4a52;
   border-radius: 4px;
   padding: 0.2rem 0.45rem;
-  background: rgba(232, 192, 186, 0.2);
-  color: #6b1e19;
+  background: rgba(14,38,48,0.2);
+  color: #e3c477;
   cursor: pointer;
   font-weight: 700;
   text-decoration: none;
 }
 
 .d100-system .shop-item-remove:hover {
-  background: rgba(232, 192, 186, 0.4);
+  background: rgba(14,38,48,0.4);
 }
 
 .d100-system .shop-empty-note {
-  color: #67221e;
+  color: #e3c477;
   font-size: 0.85rem;
   text-align: center;
   padding: 0.5rem;
@@ -4658,8 +4658,8 @@ button.inline-effect-roll[data-inline-kind="move"]:hover {
   padding: 0.35rem 0.7rem;
   border: 1px solid rgba(141, 105, 63, 0.65);
   border-radius: 4px;
-  background: rgba(227, 213, 185, 0.92);
-  color: #67221e;
+  background: rgba(14,38,48,0.92);
+  color: #e3c477;
   font-size: 0.78rem;
   font-weight: 700;
   white-space: nowrap;
@@ -4678,8 +4678,8 @@ button.inline-effect-roll[data-inline-kind="move"]:hover {
   padding: 0.6rem;
   border: 1px solid rgba(141, 105, 63, 0.65);
   border-radius: 6px;
-  background: rgba(227, 213, 185, 0.97);
-  color: #67221e;
+  background: rgba(14,38,48,0.97);
+  color: #e3c477;
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.55);
 }
 
@@ -4713,12 +4713,12 @@ button.inline-effect-roll[data-inline-kind="move"]:hover {
   flex: 0 0 auto;
   min-width: 4.5rem;
   font-weight: 700;
-  color: #67221e;
+  color: #e3c477;
 }
 
 #d100-token-hud .hud-max,
 #d100-token-hud .hud-total-value {
-  color: #67221e;
+  color: #e3c477;
 }
 
 #d100-token-hud .hud-field {
@@ -4731,7 +4731,7 @@ button.inline-effect-roll[data-inline-kind="move"]:hover {
   align-items: center;
   gap: 0.25rem;
   font-size: 0.7rem;
-  color: #67221e;
+  color: #e3c477;
 }
 
 #d100-token-hud .hud-mod-field {
@@ -4743,7 +4743,7 @@ button.inline-effect-roll[data-inline-kind="move"]:hover {
   border-radius: 4px;
   padding: 0.2rem 0.45rem;
   background: rgba(115, 52, 38, 0.28);
-  color: #67221e;
+  color: #e3c477;
   cursor: pointer;
   font-size: 0.72rem;
   font-weight: 700;
@@ -4761,7 +4761,7 @@ button.inline-effect-roll[data-inline-kind="move"]:hover {
 #d100-token-hud .hud-subheading {
   margin: 0.5rem 0 0.25rem;
   font-size: 0.75rem;
-  color: #67221e;
+  color: #e3c477;
   text-transform: uppercase;
   letter-spacing: 0.03em;
   border-bottom: 1px solid rgba(141, 105, 63, 0.3);
@@ -4783,7 +4783,7 @@ button.inline-effect-roll[data-inline-kind="move"]:hover {
 }
 
 #d100-token-hud .hud-feature-row.is-broken {
-  color: #6b1e19;
+  color: #e3c477;
 }
 
 #d100-token-hud .hud-feature-row-header {
@@ -4796,13 +4796,13 @@ button.inline-effect-roll[data-inline-kind="move"]:hover {
 
 #d100-token-hud .hud-feature-level {
   font-size: 0.68rem;
-  color: #67221e;
+  color: #e3c477;
 }
 
 #d100-token-hud .hud-feature-uses {
   margin: 0 0 0.25rem;
   font-size: 0.7rem;
-  color: #67221e;
+  color: #e3c477;
 }
 
 #d100-token-hud .hud-feature-actions {
@@ -4814,7 +4814,7 @@ button.inline-effect-roll[data-inline-kind="move"]:hover {
 #d100-token-hud .hud-empty-note {
   margin: 0.25rem 0;
   font-size: 0.74rem;
-  color: #67221e;
+  color: #e3c477;
   font-style: italic;
 }
 
@@ -4844,8 +4844,8 @@ button.inline-effect-roll[data-inline-kind="move"]:hover {
 
 #d100-token-hud .hud-technique-option .hud-action.chosen,
 #d100-token-hud .hud-technique-option.chosen .hud-action {
-  border-color: #d7deba;
-  background: rgba(215, 222, 186, 0.28);
+  border-color: #1d4a52;
+  background: rgba(14,38,48,0.28);
 }
 
 #d100-token-hud .hud-technique-table {
@@ -4866,7 +4866,7 @@ button.inline-effect-roll[data-inline-kind="move"]:hover {
 #d100-token-hud .hud-technique-stage-name {
   margin-bottom: 0.25rem;
   font-weight: 700;
-  color: #67221e;
+  color: #e3c477;
   font-size: 0.72rem;
 }
 
@@ -4892,7 +4892,7 @@ button.inline-effect-roll[data-inline-kind="move"]:hover {
   padding: 0.25rem 0;
   font-size: 0.76rem;
   font-weight: 700;
-  color: #67221e;
+  color: #e3c477;
   cursor: pointer;
 }
 
@@ -4923,7 +4923,7 @@ button.inline-effect-roll[data-inline-kind="move"]:hover {
 /* --- Token HUD: right-click detail dialog --- */
 .hud-detail-dialog .hud-detail-subtitle {
   margin: 0 0 0.5rem;
-  color: #67221e;
+  color: #e3c477;
   font-size: 0.85rem;
   font-style: italic;
 }
@@ -4946,7 +4946,7 @@ button.inline-effect-roll[data-inline-kind="move"]:hover {
 .hud-detail-dialog .hud-detail-description h4 {
   margin: 0 0 0.2rem;
   font-size: 0.85rem;
-  color: #67221e;
+  color: #e3c477;
 }
 
 .hud-detail-dialog .hud-detail-description p {
@@ -4963,30 +4963,30 @@ button.inline-effect-roll[data-inline-kind="move"]:hover {
 
 /* --- "Place Area" template button (chat cards + detail dialogs) --- */
 .d100-place-area-template {
-  border: 1px solid #8d693f;
+  border: 1px solid #c9a24a;
   border-radius: 4px;
   padding: 0.3rem 0.6rem;
   background: rgba(227, 208, 171, 0.16);
-  color: #67221e;
+  color: #e3c477;
   cursor: pointer;
   font-size: 0.78rem;
   font-weight: 700;
 }
 
 .d100-place-area-template:hover {
-  background: rgba(227, 208, 171, 0.32);
-  color: #67221e;
+  background: rgba(14,38,48,0.32);
+  color: #e3c477;
 }
 
 /* --- Token HUD: Spell removal (recovery path for orphaned/unreachable spells) --- */
 #d100-token-hud .hud-spell-remove {
-  border-color: #e8c0ba;
+  border-color: #1d4a52;
   background: rgba(232, 192, 186, 0.14);
-  color: #6b1e19;
+  color: #e3c477;
 }
 
 #d100-token-hud .hud-spell-remove:hover {
-  background: rgba(232, 192, 186, 0.3);
+  background: rgba(14,38,48,0.3);
 }
 
 /* --- Group Sheet --- */
@@ -4999,7 +4999,7 @@ button.inline-effect-roll[data-inline-kind="move"]:hover {
 
 .d100-system .group-description-text {
   margin: 0 0 0.75rem;
-  color: #67221e;
+  color: #e3c477;
   font-size: 0.85rem;
   font-style: italic;
 }
@@ -5007,7 +5007,7 @@ button.inline-effect-roll[data-inline-kind="move"]:hover {
 .d100-system .group-drop-hint {
   font-size: 0.7rem;
   font-weight: 400;
-  color: #67221e;
+  color: #e3c477;
 }
 
 .d100-system .group-member-table,
@@ -5027,7 +5027,7 @@ button.inline-effect-roll[data-inline-kind="move"]:hover {
 .d100-system .group-member-table-header {
   border-bottom: 1px solid rgba(141, 105, 63, 0.5);
   padding-bottom: 0.3rem;
-  color: #67221e;
+  color: #e3c477;
   font-size: 0.72rem;
   font-weight: 700;
   text-align: center;
@@ -5038,7 +5038,7 @@ button.inline-effect-roll[data-inline-kind="move"]:hover {
   border-radius: 4px;
   padding: 0.5rem;
   background: rgba(111, 79, 42, 0.36);
-  color: #67221e;
+  color: #e3c477;
   font-size: 0.85rem;
   text-align: center;
 }
@@ -5047,7 +5047,7 @@ button.inline-effect-roll[data-inline-kind="move"]:hover {
   display: flex;
   align-items: center;
   gap: 0.6rem;
-  color: #67221e;
+  color: #e3c477;
   font-weight: 700;
   text-align: left;
   text-decoration: none;
@@ -5055,7 +5055,7 @@ button.inline-effect-roll[data-inline-kind="move"]:hover {
 }
 
 .d100-system .group-member-open:hover {
-  color: #67221e;
+  color: #e3c477;
   text-decoration: underline;
 }
 
@@ -5069,18 +5069,18 @@ button.inline-effect-roll[data-inline-kind="move"]:hover {
 
 .d100-system .group-member-remove,
 .d100-system .group-item-remove {
-  border: 1px solid #e8c0ba;
+  border: 1px solid #1d4a52;
   border-radius: 4px;
   padding: 0.15rem 0.4rem;
-  background: rgba(232, 192, 186, 0.2);
-  color: #6b1e19;
+  background: rgba(14,38,48,0.2);
+  color: #e3c477;
   cursor: pointer;
   font-weight: 700;
 }
 
 .d100-system .group-member-remove:hover,
 .d100-system .group-item-remove:hover {
-  background: rgba(232, 192, 186, 0.4);
+  background: rgba(14,38,48,0.4);
 }
 
 .d100-system .group-inventory-block {
@@ -5096,7 +5096,7 @@ button.inline-effect-roll[data-inline-kind="move"]:hover {
   border-radius: 4px;
   padding: 0.35rem 0.5rem;
   background: rgba(111, 79, 42, 0.36);
-  color: #67221e;
+  color: #e3c477;
   font-size: 0.8rem;
 }
 
@@ -5116,7 +5116,7 @@ button.inline-effect-roll[data-inline-kind="move"]:hover {
 }
 
 .d100-system .group-item-quantity {
-  color: #67221e;
+  color: #e3c477;
 }
 
 .d100-system .group-item-actions {
@@ -5129,11 +5129,11 @@ button.inline-effect-roll[data-inline-kind="move"]:hover {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  border: 1px solid #d7deba;
+  border: 1px solid #1d4a52;
   border-radius: 4px;
   padding: 0.25rem 0.5rem;
   background: #36642b;
-  color:#f7edd1;
+  color:#d9d2bd;
   cursor: pointer;
   font-weight: 700;
   font-size: 0.75rem;
@@ -5147,13 +5147,13 @@ button.inline-effect-roll[data-inline-kind="move"]:hover {
 .d100-system .group-item-take.is-disabled {
   cursor: not-allowed;
   opacity: 0.5;
-  background: #e3d5ba;
-  border-color: #e9dec4;
+  background: #163744;
+  border-color: #163744;
   pointer-events: none;
 }
 
 .d100-system .group-empty-note {
-  color: #67221e;
+  color: #e3c477;
   font-size: 0.85rem;
   text-align: center;
   padding: 0.5rem;
@@ -5175,7 +5175,7 @@ button.inline-effect-roll[data-inline-kind="move"]:hover {
   min-width: 0;
   text-align: center;
   background: rgba(227, 208, 171, 0.12);
-  color: #67221e;
+  color: #e3c477;
   border: 1px solid #6b482e;
   border-radius: 4px;
   padding: 0.35rem 0.6rem;
@@ -5186,8 +5186,8 @@ button.inline-effect-roll[data-inline-kind="move"]:hover {
 
 .d100-system .group-tab-nav a.active {
   background: rgba(115, 52, 38, 0.4);
-  border-color: #8d693f;
-  color: #67221e;
+  border-color: #c9a24a;
+  color: #e3c477;
 }
 
 .d100-system .group-rest-controls {
@@ -5198,11 +5198,11 @@ button.inline-effect-roll[data-inline-kind="move"]:hover {
 
 .d100-system .group-rest {
   flex: 1 1 0;
-  border: 1px solid #8d693f;
+  border: 1px solid #c9a24a;
   border-radius: 4px;
   padding: 0.2rem 0.4rem;
   background: rgba(115, 52, 38, 0.28);
-  color: #67221e;
+  color: #e3c477;
   cursor: pointer;
   font-weight: 700;
   font-size: 0.72rem;
@@ -5215,11 +5215,11 @@ button.inline-effect-roll[data-inline-kind="move"]:hover {
 
 .d100-system .group-place-on-scene {
   flex: 1 1 0;
-  border: 1px solid #d7deba;
+  border: 1px solid #1d4a52;
   border-radius: 4px;
   padding: 0.2rem 0.4rem;
-  background: rgba(215, 222, 186, 0.22);
-  color: #67221e;
+  background: rgba(14,38,48,0.22);
+  color: #e3c477;
   cursor: pointer;
   font-weight: 700;
   font-size: 0.72rem;
@@ -5227,7 +5227,7 @@ button.inline-effect-roll[data-inline-kind="move"]:hover {
 }
 
 .d100-system .group-place-on-scene:hover {
-  background: rgba(215, 222, 186, 0.4);
+  background: rgba(14,38,48,0.4);
 }
 
 .d100-system .group-members-block h3,
@@ -5241,11 +5241,11 @@ button.inline-effect-roll[data-inline-kind="move"]:hover {
   display: block;
   width: 100%;
   margin-top: 0.4rem;
-  border: 1px solid #8d693f;
+  border: 1px solid #c9a24a;
   border-radius: 4px;
   padding: 0.4rem 0.6rem;
   background: rgba(115, 52, 38, 0.28);
-  color: #67221e;
+  color: #e3c477;
   cursor: pointer;
   font-weight: 700;
 }
@@ -5255,12 +5255,12 @@ button.inline-effect-roll[data-inline-kind="move"]:hover {
 }
 
 .d100-chat-card.group-save-call .group-save-call-reveal {
-  border-color: #8d693f;
+  border-color: #c9a24a;
   background: rgba(227, 208, 171, 0.16);
 }
 
 .d100-chat-card.group-save-call .group-save-call-reveal:hover {
-  background: rgba(227, 208, 171, 0.32);
+  background: rgba(14,38,48,0.32);
 }
 
 /* --- Dice breakdown (individual die values) appended to chat cards --- */
@@ -5273,12 +5273,12 @@ button.inline-effect-roll[data-inline-kind="move"]:hover {
   display: inline-flex;
   align-items: center;
   gap: 0.3rem;
-  color: #67221e;
+  color: #e3c477;
   cursor: default;
 }
 
 .d100-dice-breakdown-toggle:hover {
-  color: #67221e;
+  color: #e3c477;
 }
 
 /* Hidden by default to keep each card compact — revealed only while hovering the small
@@ -5320,8 +5320,8 @@ button.inline-effect-roll[data-inline-kind="move"]:hover {
   min-width: 1.6rem;
   padding: 0.1rem 0.3rem;
   border-radius: 4px;
-  background: rgba(227, 208, 171, 0.2);
-  color: #67221e;
+  background: rgba(14,38,48,0.2);
+  color: #e3c477;
   font-weight: 700;
 }
 
@@ -5353,11 +5353,11 @@ button.inline-effect-roll[data-inline-kind="move"]:hover {
 
 .d100-system .group-project-add {
   flex: 1 1 0;
-  border: 1px solid #8d693f;
+  border: 1px solid #c9a24a;
   border-radius: 4px;
   padding: 0.2rem 0.4rem;
   background: rgba(115, 52, 38, 0.28);
-  color: #67221e;
+  color: #e3c477;
   cursor: pointer;
   font-weight: 700;
   font-size: 0.72rem;
@@ -5384,7 +5384,7 @@ button.inline-effect-roll[data-inline-kind="move"]:hover {
 .d100-system .group-project-table-header {
   border-bottom: 1px solid rgba(141, 105, 63, 0.5);
   padding-bottom: 0.3rem;
-  color: #67221e;
+  color: #e3c477;
   font-size: 0.72rem;
   font-weight: 700;
   text-align: center;
@@ -5395,7 +5395,7 @@ button.inline-effect-roll[data-inline-kind="move"]:hover {
   border-radius: 4px;
   padding: 0.4rem 0.5rem;
   background: rgba(111, 79, 42, 0.36);
-  color: #67221e;
+  color: #e3c477;
   font-size: 0.85rem;
   text-align: center;
 }
@@ -5406,7 +5406,7 @@ button.inline-effect-roll[data-inline-kind="move"]:hover {
   border-radius: 4px;
   padding: 0.15rem 0.3rem;
   background: rgba(111, 79, 42, 0.5);
-  color: #67221e;
+  color: #e3c477;
   font-size: 0.8rem;
   text-align: center;
 }
@@ -5429,7 +5429,7 @@ button.inline-effect-roll[data-inline-kind="move"]:hover {
   align-items: center;
   gap: 0.2rem;
   font-size: 0.72rem;
-  color: #67221e;
+  color: #e3c477;
 }
 
 .d100-system .group-project-progress-bar {
@@ -5437,34 +5437,34 @@ button.inline-effect-roll[data-inline-kind="move"]:hover {
   width: 100%;
   height: 6px;
   border-radius: 999px;
-  background: rgba(227, 208, 171, 0.25);
+  background: rgba(14,38,48,0.25);
   overflow: hidden;
 }
 
 .d100-system .group-project-progress-fill {
   display: block;
   height: 100%;
-  background: linear-gradient(90deg, #e3d0ab, #e3d0ab);
+  background: linear-gradient(90deg, #1a3f4b, #1a3f4b);
   border-radius: 999px;
 }
 
 .d100-system .group-project-remove {
-  border: 1px solid #e8c0ba;
+  border: 1px solid #1d4a52;
   border-radius: 4px;
   padding: 0.15rem 0.4rem;
-  background: rgba(232, 192, 186, 0.2);
-  color: #6b1e19;
+  background: rgba(14,38,48,0.2);
+  color: #e3c477;
   cursor: pointer;
   font-weight: 700;
 }
 
 .d100-system .group-project-remove:hover {
-  background: rgba(232, 192, 186, 0.4);
+  background: rgba(14,38,48,0.4);
 }
 
 .d100-system .item-list-add-row { margin: 0 0 0.4rem; }
-.d100-system .item-list-add { width: auto !important; flex: 0 0 auto; padding: 2px 10px; font-size: 0.8rem; border: 1px solid #8d693f; background: rgba(227, 208, 171, 0.16); color: #67221e; }
-.d100-system .item-list-add:hover { background: rgba(227, 208, 171, 0.32); }
+.d100-system .item-list-add { width: auto !important; flex: 0 0 auto; padding: 2px 10px; font-size: 0.8rem; border: 1px solid #c9a24a; background: rgba(227, 208, 171, 0.16); color: #e3c477; }
+.d100-system .item-list-add:hover { background: rgba(14,38,48,0.32); }
 .d100-system .npc-action-row[draggable="true"], .d100-system .npc-feature-item-row[draggable="true"], .d100-system .spell-table-row[draggable="true"], .d100-system .weapon-display-row[draggable="true"] { cursor: grab; }
 
 .d100-system .category-trait-description-display { margin: 0.2rem 0 0.3rem; white-space: pre-wrap; font-size: 0.85rem; opacity: 0.9; }

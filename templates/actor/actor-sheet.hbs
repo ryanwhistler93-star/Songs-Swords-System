@@ -200,7 +200,7 @@
         </div>
 
         <div class="detail-panel">
-          <div class="detail-split {{#unless isCharacter}}single{{/unless}}">
+          <div class="detail-split">
           <details class="stat-block detail-half resistances-block" data-default-open data-section="resistances">
             <summary data-section-dialog="resistances"><h3>Resistances</h3></summary>
             <div class="detail-tab-content active" data-tab-content="resistances">
@@ -236,6 +236,66 @@
             </div>
           </div></details>
 
+          {{#unless isCharacter}}
+{{#if hasCategory}}
+        <details class="stat-block npc-category-traits-block npc-feature-displayer detail-half" open>
+          <summary><h3>Category Traits{{#if system.category}} ({{system.category}}){{/if}}</h3></summary>
+          <div class="npc-feature-displayer-body">
+            {{#if categoryTraitBuckets.length}}
+              {{#each categoryTraitBuckets as |bucket|}}
+                <h4 class="category-trait-bucket-label">{{bucket.label}}</h4>
+                {{#if bucket.chosen}}
+                  <div class="category-trait-choice-row" data-entry-uuid="{{bucket.chosen.uuid}}">
+                    {{#if ../isEditMode}}
+                      <div class="category-trait-edit-fields">
+                        <input type="text" class="category-trait-name-field" data-bucket-key="{{bucket.key}}" value="{{bucket.chosen.name}}" placeholder="Trait Name" />
+                        <textarea class="category-trait-description-field" data-bucket-key="{{bucket.key}}" placeholder="Description" rows="2">{{bucket.chosen.description}}</textarea>
+                        <div class="category-trait-area-fields">
+                          <label class="category-trait-area-toggle"><input type="checkbox" class="category-trait-area-of-effect-field" data-bucket-key="{{bucket.key}}" {{#if bucket.chosen.areaOfEffect}}checked{{/if}} /> Has Area of Effect</label>
+                          {{#if bucket.chosen.areaOfEffect}}
+                            <label><span>Shape</span>
+                              <select class="category-trait-area-shape-field" data-bucket-key="{{bucket.key}}">
+                                <option value="cone" {{#if (eq bucket.chosen.areaShape "cone")}}selected{{/if}}>Cone</option>
+                                <option value="rect" {{#if (eq bucket.chosen.areaShape "rect")}}selected{{/if}}>Circle / Cube</option>
+                                <option value="ray" {{#if (eq bucket.chosen.areaShape "ray")}}selected{{/if}}>Ray</option>
+                                <option value="radius" {{#if (eq bucket.chosen.areaShape "radius")}}selected{{/if}}>Radius</option>
+                              </select>
+                            </label>
+                            <label><span>Size</span><input type="number" class="category-trait-area-size-field" data-bucket-key="{{bucket.key}}" value="{{bucket.chosen.areaSize}}" min="1" /></label>
+                            <label><span>Color</span><input type="color" class="category-trait-area-color-field" data-bucket-key="{{bucket.key}}" value="{{bucket.chosen.areaColor}}" /></label>
+                          {{/if}}
+                        </div>
+                      </div>
+                    {{else}}
+                      <span class="category-trait-name-display">{{bucket.chosen.name}}</span>
+                      {{#if bucket.chosen.description}}
+                        <details class="category-trait-details">
+                          <summary>Description</summary>
+                          <p class="category-trait-description-display">{{bucket.chosen.description}}</p>
+                          {{#if bucket.chosen.areaOfEffect}}<p class="category-trait-area-display">Area: {{bucket.chosen.areaShape}}, size {{bucket.chosen.areaSize}}</p>{{/if}}
+                        </details>
+                      {{else}}
+                        {{#if bucket.chosen.areaOfEffect}}<p class="category-trait-area-display">Area: {{bucket.chosen.areaShape}}, size {{bucket.chosen.areaSize}}</p>{{/if}}
+                      {{/if}}
+                    {{/if}}
+                    <div class="category-trait-actions">
+                      <button type="button" class="category-trait-chat" data-entry-uuid="{{bucket.chosen.uuid}}">Send to Chat</button>
+                      {{#if bucket.chosen.areaOfEffect}}
+                        <button type="button" class="d100-place-area-template" data-d100-area-template data-area-color="{{bucket.chosen.areaColor}}" data-area-size="{{bucket.chosen.areaSize}}" data-area-shape="{{bucket.chosen.areaShape}}" data-area-configured="true" data-area-ray-length="{{bucket.chosen.areaRayLength}}" data-area-ray-width="{{bucket.chosen.areaRayWidth}}"><i class="fas fa-draw-polygon"></i> Place Area</button>
+                      {{/if}}
+                    </div>
+                  </div>
+                {{else}}
+                  <p class="category-trait-empty">No choice made yet.</p>
+                {{/if}}
+              {{/each}}
+            {{else}}
+              <p>No Category Traits unlocked at this level.</p>
+            {{/if}}
+          </div>
+        </details>
+        {{/if}}
+          {{/unless}}
           {{#if isCharacter}}
           <details class="stat-block detail-half healing-block" data-default-open data-section="healing">
             <summary data-section-dialog="healing"><h3>Healing</h3></summary>
@@ -429,64 +489,7 @@
             {{/if}}
           </div>
         </details>
-        {{#if hasCategory}}
-        <details class="stat-block npc-category-traits-block npc-feature-displayer" open>
-          <summary><h3>Category Traits{{#if system.category}} ({{system.category}}){{/if}}</h3></summary>
-          <div class="npc-feature-displayer-body">
-            {{#if categoryTraitBuckets.length}}
-              {{#each categoryTraitBuckets as |bucket|}}
-                <h4 class="category-trait-bucket-label">{{bucket.label}}</h4>
-                {{#if bucket.chosen}}
-                  <div class="category-trait-choice-row" data-entry-uuid="{{bucket.chosen.uuid}}">
-                    {{#if ../isEditMode}}
-                      <div class="category-trait-edit-fields">
-                        <input type="text" class="category-trait-name-field" data-bucket-key="{{bucket.key}}" value="{{bucket.chosen.name}}" placeholder="Trait Name" />
-                        <textarea class="category-trait-description-field" data-bucket-key="{{bucket.key}}" placeholder="Description" rows="2">{{bucket.chosen.description}}</textarea>
-                        <div class="category-trait-area-fields">
-                          <label class="category-trait-area-toggle"><input type="checkbox" class="category-trait-area-of-effect-field" data-bucket-key="{{bucket.key}}" {{#if bucket.chosen.areaOfEffect}}checked{{/if}} /> Has Area of Effect</label>
-                          {{#if bucket.chosen.areaOfEffect}}
-                            <label><span>Shape</span>
-                              <select class="category-trait-area-shape-field" data-bucket-key="{{bucket.key}}">
-                                <option value="cone" {{#if (eq bucket.chosen.areaShape "cone")}}selected{{/if}}>Cone</option>
-                                <option value="rect" {{#if (eq bucket.chosen.areaShape "rect")}}selected{{/if}}>Circle / Cube</option>
-                                <option value="ray" {{#if (eq bucket.chosen.areaShape "ray")}}selected{{/if}}>Ray</option>
-                                <option value="radius" {{#if (eq bucket.chosen.areaShape "radius")}}selected{{/if}}>Radius</option>
-                              </select>
-                            </label>
-                            <label><span>Size</span><input type="number" class="category-trait-area-size-field" data-bucket-key="{{bucket.key}}" value="{{bucket.chosen.areaSize}}" min="1" /></label>
-                            <label><span>Color</span><input type="color" class="category-trait-area-color-field" data-bucket-key="{{bucket.key}}" value="{{bucket.chosen.areaColor}}" /></label>
-                          {{/if}}
-                        </div>
-                      </div>
-                    {{else}}
-                      <span class="category-trait-name-display">{{bucket.chosen.name}}</span>
-                      {{#if bucket.chosen.description}}
-                        <details class="category-trait-details">
-                          <summary>Description</summary>
-                          <p class="category-trait-description-display">{{bucket.chosen.description}}</p>
-                          {{#if bucket.chosen.areaOfEffect}}<p class="category-trait-area-display">Area: {{bucket.chosen.areaShape}}, size {{bucket.chosen.areaSize}}</p>{{/if}}
-                        </details>
-                      {{else}}
-                        {{#if bucket.chosen.areaOfEffect}}<p class="category-trait-area-display">Area: {{bucket.chosen.areaShape}}, size {{bucket.chosen.areaSize}}</p>{{/if}}
-                      {{/if}}
-                    {{/if}}
-                    <div class="category-trait-actions">
-                      <button type="button" class="category-trait-chat" data-entry-uuid="{{bucket.chosen.uuid}}">Send to Chat</button>
-                      {{#if bucket.chosen.areaOfEffect}}
-                        <button type="button" class="d100-place-area-template" data-d100-area-template data-area-color="{{bucket.chosen.areaColor}}" data-area-size="{{bucket.chosen.areaSize}}" data-area-shape="{{bucket.chosen.areaShape}}" data-area-configured="true" data-area-ray-length="{{bucket.chosen.areaRayLength}}" data-area-ray-width="{{bucket.chosen.areaRayWidth}}"><i class="fas fa-draw-polygon"></i> Place Area</button>
-                      {{/if}}
-                    </div>
-                  </div>
-                {{else}}
-                  <p class="category-trait-empty">No choice made yet.</p>
-                {{/if}}
-              {{/each}}
-            {{else}}
-              <p>No Category Traits unlocked at this level.</p>
-            {{/if}}
-          </div>
-        </details>
-        {{/if}}
+        
         {{#if system.auraActions}}
         <details class="stat-block npc-aura-actions-block npc-feature-displayer" open>
           <summary><h3>Aura Actions</h3></summary>

@@ -1,0 +1,125 @@
+/* ==========================================================================
+   Songs & Swords — Modern Fantasy layer (loads last)
+   Smooth ivory panels, gold gradient trim, teal "gem" accents, plaque headings.
+   Pure CSS — no image assets.
+   ========================================================================== */
+.d100-system{
+  --m-ivory:#f8f4e8; --m-ivory-2:#efe8d4; --m-ink:#1c2a2e; --m-ink-soft:#4a5b5e;
+  --m-teal:#155b5d; --m-teal-2:#1f8a88; --m-teal-glow:#4fd1c5;
+  --m-gold-1:#e9cf84; --m-gold-2:#c49a3a; --m-gold-3:#8a6a22;
+  --m-gold-grad:linear-gradient(135deg,#f1dc9a 0%,#c49a3a 45%,#8a6a22 70%,#e0bf62 100%);
+  --m-gem:radial-gradient(circle at 35% 30%,#bff5ee 0,#3cc4b9 35%,#116c6c 75%,#0a4546 100%);
+  --ss-font-head:"Cinzel","Modesto Condensed","Palatino Linotype",Georgia,serif;
+}
+
+/* ---- window: smooth ivory with a gold frame ---- */
+:is(.app.window-app.d100-system,.app.window-app:has(.d100-system)),:is(.app.window-app.d100-system,.app.window-app:has(.d100-system)) .window-content{background-image:none}
+:is(.app.window-app.d100-system,.app.window-app:has(.d100-system)){
+  background:linear-gradient(180deg,#fbf8ee,#f1ead7);
+  border:2px solid transparent;border-radius:8px;
+  background-clip:padding-box;
+  box-shadow:0 0 0 2px #c49a3a,0 0 0 4px #f1dc9a,0 0 0 5px #8a6a22,0 10px 28px rgba(10,30,32,.45);
+}
+:is(.app.window-app.d100-system,.app.window-app:has(.d100-system)) .window-header{
+  background:linear-gradient(180deg,#1d6e70,#0f4547);border:0;border-radius:6px 6px 0 0;margin:-1px -1px 4px;
+  color:#f8f0d4;font-family:var(--ss-font-head);letter-spacing:.1em;
+  border-bottom:2px solid #c49a3a;box-shadow:inset 0 1px 0 rgba(255,255,255,.25);
+}
+:is(.app.window-app.d100-system,.app.window-app:has(.d100-system)) .window-header a,
+:is(.app.window-app.d100-system,.app.window-app:has(.d100-system)) .window-header button,
+:is(.app.window-app.d100-system,.app.window-app:has(.d100-system)) .window-header i,
+:is(.app.window-app.d100-system,.app.window-app:has(.d100-system)) .window-title{color:#f8f0d4;text-shadow:0 1px 1px rgba(0,0,0,.4)}
+
+/* ---- panels: ivory card, gold hairline, soft corner gems ---- */
+.d100-system .stat-block,.d100-system .resource-box,.d100-system .detail-panel,
+.d100-system .attribute-panel,.d100-system .sheet-sidebar{
+  background:linear-gradient(180deg,rgba(255,253,246,.95),rgba(246,240,224,.92));
+  border:1px solid var(--m-gold-2);border-radius:6px;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.8),inset 0 0 0 2px rgba(196,154,58,.25),0 1px 3px rgba(20,50,52,.18);
+  position:relative;
+}
+.d100-system details.stat-block::before,.d100-system details.stat-block::after{
+  content:"";position:absolute;top:5px;width:7px;height:7px;border-radius:50%;
+  background:var(--m-gem);box-shadow:0 0 0 1px var(--m-gold-3),0 0 4px rgba(79,209,197,.6);pointer-events:none;
+}
+.d100-system details.stat-block::before{left:5px}
+.d100-system details.stat-block::after{right:5px}
+.d100-system details.stat-block > summary{
+  background:linear-gradient(180deg,#1f7f80,#145456);border-radius:4px;margin:-.1rem 10px .25rem;padding:.1rem .6rem;
+  border:1px solid var(--m-gold-2);box-shadow:inset 0 1px 0 rgba(255,255,255,.28);text-align:center;cursor:pointer;
+}
+.d100-system details.stat-block > summary h3,.d100-system details.stat-block > summary{color:#fbf1cf}
+.d100-system details.stat-block > summary h3{color:#fbf1cf !important;border:0;text-shadow:0 1px 1px rgba(0,0,0,.45);letter-spacing:.12em}
+.d100-system h1,.d100-system h2,.d100-system h3,.d100-system h4{font-family:var(--ss-font-head);color:var(--m-teal)}
+
+/* ---- header ---- */
+.d100-system .sheet-header{border-bottom:0;padding-bottom:.35rem;position:relative}
+.d100-system .sheet-header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;
+  background:var(--m-gold-grad);border-radius:2px;box-shadow:0 1px 0 rgba(255,255,255,.7)}
+.d100-system .sheet-header > .portrait-frame > img,.d100-system .sheet-header > img{
+  border:3px solid transparent;border-radius:6px;filter:none;
+  background:linear-gradient(#f8f4e8,#f8f4e8) padding-box,var(--m-gold-grad) border-box;
+  outline:0;box-shadow:0 0 0 2px #145456,0 3px 8px rgba(10,40,42,.4);
+}
+.d100-system .portrait-frame .level-badge{
+  background:var(--m-gem);color:#fff;border:2px solid var(--m-gold-2);text-shadow:0 1px 1px rgba(0,0,0,.6);
+  box-shadow:0 0 6px rgba(79,209,197,.6);
+}
+.d100-system .sheet-header h1 input{color:var(--m-ink);font-family:var(--ss-font-head);letter-spacing:.06em}
+.d100-system .sheet-header h1 input:not(:disabled){border-bottom:1px dashed var(--m-gold-2)}
+
+/* ---- tabs: plaque style ---- */
+.d100-system nav.sheet-tabs{border-bottom:2px solid var(--m-gold-2);gap:.2rem}
+.d100-system nav.sheet-tabs .item{
+  color:#fbf1cf;background:linear-gradient(180deg,#1f7f80,#134e50);border:1px solid var(--m-gold-3);border-bottom:0;
+  border-radius:8px 8px 0 0;text-shadow:0 1px 1px rgba(0,0,0,.5);box-shadow:inset 0 1px 0 rgba(255,255,255,.25);
+}
+.d100-system nav.sheet-tabs .item:hover{background:linear-gradient(180deg,#27999a,#17696b)}
+.d100-system nav.sheet-tabs .item.active{
+  color:var(--m-ink);background:linear-gradient(180deg,#fff7da,#ecd48a);border-color:var(--m-gold-3);
+  box-shadow:inset 0 2px 0 var(--m-gold-1),0 0 8px rgba(196,154,58,.5);text-shadow:none;
+}
+
+/* ---- inputs ---- */
+.d100-system input[type=text],.d100-system input[type=number],.d100-system select,.d100-system textarea{
+  background:#fffdf6;border:1px solid #c9ad6a;border-radius:4px;box-shadow:inset 0 1px 2px rgba(20,50,52,.12);color:var(--m-ink);
+}
+.d100-system input:focus,.d100-system select:focus,.d100-system textarea:focus{
+  border-color:var(--m-teal-2);box-shadow:0 0 0 2px rgba(79,209,197,.35)
+}
+
+/* ---- buttons ---- */
+.d100-system button:not(.header-control):not(.item-control):not(.favorite-toggle):not(.unequipped-item-tab):not(.consumable-item-tab){
+  background:linear-gradient(180deg,#27999a,#145456);color:#fbf1cf;border:1px solid var(--m-gold-2);border-radius:5px;
+  text-shadow:0 1px 1px rgba(0,0,0,.45);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 1px 2px rgba(10,40,42,.35);
+}
+.d100-system button:not(.header-control):not(.item-control):not(.favorite-toggle):not(.unequipped-item-tab):not(.consumable-item-tab):hover{
+  background:linear-gradient(180deg,#34b4b3,#1b6c6e);box-shadow:0 0 8px rgba(79,209,197,.55),inset 0 1px 0 rgba(255,255,255,.35)
+}
+
+/* ---- sidebar / divider flourishes ---- */
+.d100-system hr{height:2px;background:var(--m-gold-grad);border:0;opacity:.8}
+.d100-system a{color:var(--m-teal)}
+
+/* ---- dialogs (Dialog, section info, portrait preview) ---- */
+.app.window-app.dialog:has(.d100-system),.app.window-app:has(.portrait-preview-dialog),.app.window-app:has(.section-info-dialog){
+  background:linear-gradient(180deg,#12303a,#0b1a22);
+}
+.app.window-app.dialog .dialog-buttons button{
+  background:linear-gradient(180deg,#27999a,#145456);color:#fbf1cf;border:1px solid var(--m-gold-2);border-radius:5px;
+}
+.d100-system .portrait-preview-dialog img{border:3px solid transparent;border-radius:6px;
+  background:linear-gradient(#f8f4e8,#f8f4e8) padding-box,var(--m-gold-grad) border-box;box-shadow:0 4px 14px rgba(10,40,42,.4)}
+
+/* ---- chat cards ---- */
+.d100-chat-card,.chat-message:has(.d100-chat-card){
+  background:linear-gradient(180deg,#143440,#0d222b) !important;color:#ece6d2;border:1px solid var(--m-gold-2) !important;border-radius:6px;
+}
+.d100-chat-card-header{background:linear-gradient(180deg,#1f7f80,#145456);color:#fbf1cf;border-radius:4px 4px 0 0;border-bottom:2px solid var(--m-gold-2)}
+.d100-chat-card-header *{color:#fbf1cf}
+
+/* ---- HUD ---- */
+#d100-token-hud{
+  background:linear-gradient(180deg,#143440,#0b1a22);color:#ece6d2;border:2px solid var(--m-gold-2);border-radius:8px;
+  box-shadow:0 0 0 1px var(--m-gold-3),0 6px 18px rgba(10,40,42,.5);
+}
