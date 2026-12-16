@@ -1,7 +1,7 @@
 <form class="d100-system actor-sheet {{#if isNpc}}npc-actor-sheet{{/if}} {{#unless isEditMode}}read-mode{{/unless}}{{#if sidebarCollapsed}} sidebar-collapsed{{/if}}" autocomplete="off">
   <header class="sheet-header">
     <div class="portrait-frame">
-      <img src="{{actor.img}}" data-edit="img" title="{{actor.name}}"/>
+      <img src="{{actor.img}}" {{#if isEditMode}}data-edit="img" title="Change portrait"{{else}}class="portrait-preview" data-action="preview-portrait" title="Click to preview {{actor.name}}"{{/if}} />
       <span class="level-badge" title="Level">{{system.level}}</span>
     </div>
     <div class="sheet-header-main">

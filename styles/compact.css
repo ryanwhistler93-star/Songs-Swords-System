@@ -246,3 +246,9 @@
 .d100-system summary[data-section-dialog]::before{content:"\25B8";font-size:.9rem;line-height:1;transition:transform .1s}
 .d100-system details[open] > summary[data-section-dialog]::before{transform:rotate(90deg)}
 .d100-system summary[data-section-dialog] h3{display:inline;margin:0;border:0;padding:0}
+
+/* --- Portrait preview --- */
+.d100-system .portrait-preview{cursor:zoom-in}
+.d100-system .portrait-preview-dialog{text-align:center}
+.d100-system .portrait-preview-dialog img{max-width:100%;max-height:70vh;border:0;object-fit:contain}
+.d100-system .d100-chat-portrait-img{display:block;max-width:100%;max-height:320px;margin:0 auto;border:0;object-fit:contain}

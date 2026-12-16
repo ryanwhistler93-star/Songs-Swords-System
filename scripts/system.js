@@ -3392,6 +3392,37 @@ Hooks.once('init', () => {
     dialog.render(true, { width: 420 });
   }
 
+  // Large preview of an actor's portrait (outside Edit Mode, where clicking it no longer opens the
+  // file picker) with a Send to Chat button, like the portrait pop-outs in other systems.
+  function showPortraitPreview(actor) {
+    const src = actor?.img;
+    if (!src) return;
+    const name = escapeHtmlAttr(actor.name ?? '');
+    const dialog = new Dialog({
+      title: actor.name ?? 'Portrait',
+      content: `<div class="d100-system portrait-preview-dialog"><img src="${escapeHtmlAttr(src)}" alt="${name}" /></div>`,
+      buttons: {
+        chat: {
+          icon: '<i class="fas fa-comment"></i>',
+          label: 'Send to Chat',
+          callback: async () => {
+            await ChatMessage.create({
+              speaker: ChatMessage.getSpeaker({ actor }),
+              content: `
+                <div class="d100-chat-card d100-chat-portrait">
+                  <div class="d100-chat-card-header"><div class="d100-chat-card-header-text"><span class="d100-chat-card-title">${name}</span></div></div>
+                  <div class="d100-chat-card-body"><img class="d100-chat-portrait-img" src="${escapeHtmlAttr(src)}" alt="${name}" /></div>
+                </div>`
+            });
+          }
+        },
+        close: { label: 'Close' }
+      },
+      default: 'close'
+    });
+    dialog.render(true, { width: 520 });
+  }
+
   function buildFeatureListHtml(features) {
     if (!features.length) return '<p>Nothing available at this level.</p>';
     return features.map((f) => `
@@ -4474,6 +4505,10 @@ Hooks.once('init', () => {
         event.preventDefault();
         event.stopPropagation();
         this._onSectionContext(event.currentTarget.dataset.sectionDialog, event.currentTarget.closest('details'));
+      });
+      html.find('[data-action="preview-portrait"]').click((event) => {
+        event.preventDefault();
+        showPortraitPreview(this.actor);
       });
       html.find('[data-action="toggle-sidebar"]').click((event) => {
         event.preventDefault();
@@ -9826,10 +9861,9 @@ Hooks.once('init', () => {
     return `<div class="hud-panel-body"><h5 class="hud-subheading">Conditions</h5>${conditionRows}</div>`;
   }
 
-  function buildHudProfessionRaceSection(actor) {
-    const { professionFeatures, raceFeatures, hasRace } = getProfessionAndRaceFeatures(actor);
+  function buildHudSpecializationSection(actor) {
     const specialization = getSpecializationFeatures(actor);
-    const featureRow = (f, kind) => kind === 'specialization' ? `
+    const featureRow = (f) => `
       <div class="hud-feature-row">
         <div class="hud-feature-row-header"><strong>${f.title || 'Feature'}</strong><span class="hud-feature-level">Lv ${f.level}</span></div>
         <div class="hud-feature-actions">
@@ -9838,7 +9872,21 @@ Hooks.once('init', () => {
           <button type="button" class="hud-action hud-feature-detail-target" data-spec-feature-id="${f.id}" data-feature-kind="specialization" data-proxy-selector='.specialization-feature-send[data-spec-feature-id="${f.id}"]' title="Right-click for full details">Send to Chat</button>
         </div>
       </div>
-    ` : `
+    `;
+    const featuresHtml = specialization.specializationFeatures.length
+      ? specialization.specializationFeatures.map(featureRow).join('')
+      : `<p class="hud-empty-note">${specialization.chosenSpecializationName ? 'No specialization features yet.' : 'No Specialization chosen. Pick one on the character sheet.'}</p>`;
+    return `
+      <div class="hud-panel-body">
+        <h5 class="hud-subheading">${specialization.chosenSpecializationName || 'Specialization'}</h5>
+        ${featuresHtml}
+      </div>
+    `;
+  }
+
+  function buildHudProfessionRaceSection(actor) {
+    const { professionFeatures, raceFeatures, hasRace } = getProfessionAndRaceFeatures(actor);
+    const featureRow = (f, kind) => `
       <div class="hud-feature-row">
         <div class="hud-feature-row-header"><strong>${f.title || 'Feature'}</strong><span class="hud-feature-level">Lv ${f.level}</span></div>
         ${kind === 'race' && f.uses ? `<p class="hud-feature-uses">Used ${f.usedCount} / ${f.uses}</p>` : ''}
@@ -9856,17 +9904,10 @@ Hooks.once('init', () => {
     const raceHtml = !hasRace
       ? '<p class="hud-empty-note">No race set.</p>'
       : (raceFeatures.length ? raceFeatures.map((f) => featureRow(f, 'race')).join('') : '<p class="hud-empty-note">No race features yet.</p>');
-    const specializationHtml = !specialization.showSpecializationPanel
-      ? ''
-      : `<h5 class="hud-subheading">Specialization${specialization.chosenSpecializationName ? `: ${specialization.chosenSpecializationName}` : ''}</h5>${
-        specialization.specializationFeatures.length
-          ? specialization.specializationFeatures.map((f) => featureRow(f, 'specialization')).join('')
-          : `<p class="hud-empty-note">${specialization.chosenSpecializationName ? 'No specialization features yet.' : 'No Specialization chosen. Pick one on the character sheet.'}</p>`}`;
     return `
       <div class="hud-panel-body">
         <h5 class="hud-subheading">Profession</h5>
         ${professionHtml}
-        ${specializationHtml}
         <h5 class="hud-subheading">Race</h5>
         ${raceHtml}
       </div>
@@ -10146,6 +10187,7 @@ Hooks.once('init', () => {
       : [
           { key: 'character', label: actor.name, builder: buildHudCharacterSection },
           { key: 'profession-race', label: 'Profession & Race', builder: buildHudProfessionRaceSection },
+          ...(getSpecializationFeatures(actor).showSpecializationPanel ? [{ key: 'specialization', label: 'Specialization', builder: buildHudSpecializationSection }] : []),
           { key: 'skills', label: 'Skills', builder: buildHudSkillsSection },
           { key: 'weapons', label: 'Weapons', builder: buildHudWeaponsSection },
           { key: 'spells', label: 'Spells', builder: buildHudSpellsSection },
