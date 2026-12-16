@@ -638,8 +638,12 @@
           <div class="feature-editor-group specialization-editor-group">
             {{#if isEditMode}}
               <label>Specializations <small>(chosen at level {{specializationUnlockLevel}})</small></label>
+              <nav class="spec-tab-nav">
+                {{#each specializationEditors as |tab|}}<button type="button" class="spec-tab {{#if tab.active}}active{{/if}}" data-spec-tab="{{tab.id}}">{{#if tab.name}}{{tab.name}}{{else}}Unnamed{{/if}}</button>{{/each}}
+                {{#if @root.isEditMode}}<button type="button" class="spec-tab spec-tab-add" data-add-specialization title="Add Specialization">+ Add</button>{{/if}}
+              </nav>
               {{#each specializationEditors as |spec|}}
-                <div class="specialization-editor" data-spec-id="{{spec.id}}">
+                <div class="specialization-editor spec-tab-panel {{#if spec.active}}active{{/if}}" data-spec-id="{{spec.id}}" data-spec-panel="{{spec.id}}">
                   <div class="specialization-editor-header">
                     <input name="system.specializations.{{spec.id}}.name" type="text" value="{{spec.name}}" placeholder="Specialization name" />
                     <button type="button" data-remove-specialization data-spec-id="{{spec.id}}">Remove</button>
@@ -674,13 +678,14 @@
                   <button type="button" data-add-specialization-feature data-spec-id="{{spec.id}}">Add Feature</button>
                 </div>
               {{/each}}
-              <button type="button" data-add-specialization>Add Specialization</button>
             {{else}}
               {{#if specializationEditors.length}}
                 <label>Specializations <small>(level {{specializationUnlockLevel}})</small></label>
+              <nav class="spec-tab-nav">
+                {{#each specializationEditors as |tab|}}<button type="button" class="spec-tab {{#if tab.active}}active{{/if}}" data-spec-tab="{{tab.id}}">{{#if tab.name}}{{tab.name}}{{else}}Unnamed{{/if}}</button>{{/each}}
+              </nav>
                 {{#each specializationEditors as |spec|}}
-                  <div class="specialization-summary">
-                    <h4>{{#if spec.name}}{{spec.name}}{{else}}Unnamed Specialization{{/if}}</h4>
+                  <div class="specialization-summary spec-tab-panel {{#if spec.active}}active{{/if}}" data-spec-panel="{{spec.id}}">
                     <div class="profession-feature-summary">
                       {{#each spec.features as |feature|}}
                         <div class="profession-feature-summary-card">

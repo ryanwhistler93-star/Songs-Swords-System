@@ -221,3 +221,28 @@
 .d100-system:not(.read-mode) .skill-group-entries{grid-template-columns:repeat(auto-fill,minmax(180px,1fr))}
 .d100-system:not(.read-mode) .skill-row-wrap .skill-row{align-items:center}
 .d100-system:not(.read-mode) .skill-row-wrap input[type="number"]{width:44px;flex:0 0 44px}
+
+/* --- Specialization tabs on the Profession sheet --- */
+.d100-system .spec-tab-nav{display:flex;flex-wrap:wrap;gap:2px;margin:.2rem 0 0;border-bottom:1px solid rgba(141,105,63,.6)}
+.d100-system .spec-tab{padding:.15rem .6rem;border:1px solid rgba(141,105,63,.6);border-bottom:0;border-radius:3px 3px 0 0;background:rgba(111,79,42,.15);color:inherit;cursor:pointer}
+.d100-system .spec-tab.active{background:rgba(250,238,205,.7);font-weight:700}
+.d100-system .spec-tab-add{margin-left:auto;font-style:italic}
+.d100-system .spec-tab-panel{display:none;border:1px solid rgba(141,105,63,.6);border-top:0;padding:.35rem;margin:0 0 .3rem}
+.d100-system .spec-tab-panel.active{display:block}
+
+/* --- Section info dialog (right-click a section header) --- */
+.d100-system .section-info-table{width:100%;border-collapse:collapse}
+.d100-system .section-info-table th,.d100-system .section-info-table td{padding:.1rem .3rem;border-bottom:1px solid rgba(141,105,63,.4);text-align:left}
+.d100-system .section-info-feature h4{margin:.3rem 0 .1rem}
+.d100-system .section-info-feature small{opacity:.7;font-weight:400}
+
+/* --- Collapsible sections in the Summary tab --- */
+.d100-system .detail-panel .detail-split{align-items:start}
+.d100-system .detail-half > summary h3{margin:0}
+.d100-system summary[data-section-dialog]{cursor:pointer}
+.d100-system .feature-panel > summary{margin-bottom:.15rem}
+.d100-system summary[data-section-dialog]{display:flex;align-items:center;gap:.35rem;list-style:none}
+.d100-system summary[data-section-dialog]::-webkit-details-marker{display:none}
+.d100-system summary[data-section-dialog]::before{content:"\25B8";font-size:.9rem;line-height:1;transition:transform .1s}
+.d100-system details[open] > summary[data-section-dialog]::before{transform:rotate(90deg)}
+.d100-system summary[data-section-dialog] h3{display:inline;margin:0;border:0;padding:0}

@@ -2784,7 +2784,7 @@ Hooks.once('init', () => {
     if (existing) {
       existing.times = (Number(existing.times) || 0) + 1;
     } else {
-      entries.push({ healer, source, times: 1, reset: 'short-rest' });
+      entries.push({ healer, source, times: 1 });
     }
     await actor.update({ 'system.healing': entries });
   }
@@ -2928,7 +2928,6 @@ Hooks.once('init', () => {
       messageRolls = [roll];
       const nextHealth = Math.min(healthMax, currentHealth + roll.total);
       updates['system.health.value'] = nextHealth;
-      updates['system.healing'] = healingEntries.filter((entry) => String(entry?.reset ?? '').trim() !== 'short-rest');
       subtitle = 'Short Rest';
       bodyHtml = `
         <p><strong>Healing:</strong> ${roll.total} (${formula})</p>
@@ -2937,7 +2936,7 @@ Hooks.once('init', () => {
     } else {
       updates['system.health.value'] = healthMax;
       updates['system.resource.value'] = 0;
-      updates['system.healing'] = healingEntries.filter((entry) => !['short-rest', 'long-rest'].includes(String(entry?.reset ?? '').trim()));
+      updates['system.healing'] = [];
       subtitle = 'Long Rest';
       bodyHtml = `
         <p>Health: ${currentHealth} → ${healthMax} / ${healthMax}</p>
@@ -3362,6 +3361,47 @@ Hooks.once('init', () => {
         ${footerHtml ? `<div class="d100-chat-card-footer">${footerHtml}</div>` : ''}
       </div>
     `;
+  }
+
+  // Right-click a sheet section header: shows its contents in a dialog with a Send to Chat button.
+  function showSectionInfoDialog({ actor, title, subtitle, bodyHtml }) {
+    const dialog = new Dialog({
+      title,
+      content: `<div class="d100-system section-info-dialog">${bodyHtml}</div>`,
+      buttons: {
+        chat: {
+          icon: '<i class="fas fa-comment"></i>',
+          label: 'Send to Chat',
+          callback: async () => {
+            await ChatMessage.create({
+              speaker: ChatMessage.getSpeaker({ actor }),
+              content: buildDescriptionChatCard({ actor, title, subtitle, bodyHtml })
+            });
+          }
+        },
+        close: { label: 'Close' }
+      },
+      default: 'close'
+    });
+    const hookId = Hooks.on('renderDialog', (app, html) => {
+      if (app !== dialog) return;
+      Hooks.off('renderDialog', hookId);
+      const el = (html?.[0] ?? html) instanceof HTMLElement ? (html[0] ?? html) : dialog.element?.[0];
+      if (el) bindInlineEffectButtons(el);
+    });
+    dialog.render(true, { width: 420 });
+  }
+
+  function buildFeatureListHtml(features) {
+    if (!features.length) return '<p>Nothing available at this level.</p>';
+    return features.map((f) => `
+      <div class="section-info-feature">
+        <h4>Level ${f.level}: ${escapeHtmlAttr(f.title || 'Feature')} <small>${f.actionTypeLabel ?? ''}</small></h4>
+        <div>${renderChatText(f.text, null)}</div>
+        ${f.resourceGain ? `<p><em>Gain ${f.resourceGain}</em></p>` : ''}${f.resourceLoss ? `<p><em>Lose ${f.resourceLoss}</em></p>` : ''}
+        ${f.hasArea ? `<p><em>${f.areaLabel}</em></p>` : ''}
+      </div>
+    `).join('');
   }
 
   function buildStatusChatCard({ icon = 'icons/svg/upgrade.svg', title, bodyHtml }) {
@@ -3821,8 +3861,7 @@ Hooks.once('init', () => {
         ? context.actor.system.healing.map((entry) => ({
             healer: String(entry?.healer ?? '').trim(),
             source: String(entry?.source ?? '').trim(),
-            times: Number(entry?.times) || 0,
-            reset: entry?.reset === 'long-rest' ? 'long-rest' : 'short-rest'
+            times: Number(entry?.times) || 0
           }))
         : [];
       const activeEffects = [...(context.actor.effects ?? [])]
@@ -4323,6 +4362,52 @@ Hooks.once('init', () => {
       }
     }
 
+    _onSectionContext(kind, sectionElement) {
+      const actor = this.actor;
+      if (kind === 'resistances') {
+        const rows = [...(sectionElement?.querySelectorAll('.resistance-row') ?? [])].map((row) => {
+          const inputs = row.querySelectorAll('input');
+          return `<tr><td>${escapeHtmlAttr(row.querySelector('.resistance-label')?.textContent?.trim() ?? '')}</td><td>${inputs[0]?.value ?? 0}</td><td>${inputs[1]?.value ?? 0}</td><td><strong>${row.querySelector('strong')?.textContent?.trim() ?? 0}</strong></td></tr>`;
+        }).join('');
+        showSectionInfoDialog({
+          actor, title: 'Resistances', subtitle: 'Resistances',
+          bodyHtml: `<table class="section-info-table"><thead><tr><th>Type</th><th>Base</th><th>Mod</th><th>Total</th></tr></thead><tbody>${rows}</tbody></table>`
+        });
+        return;
+      }
+      if (kind === 'healing') {
+        const entries = Array.isArray(actor.system.healing) ? actor.system.healing : [];
+        const rows = entries.map((entry) => `<tr><td>${escapeHtmlAttr(String(entry?.healer ?? ''))}</td><td>${escapeHtmlAttr(String(entry?.source ?? ''))}</td><td>${Number(entry?.times) || 0}</td></tr>`).join('');
+        showSectionInfoDialog({
+          actor, title: 'Healing Tracker', subtitle: 'Resets on a Long Rest',
+          bodyHtml: rows
+            ? `<table class="section-info-table"><thead><tr><th>Healed By</th><th>Ability</th><th>Times</th></tr></thead><tbody>${rows}</tbody></table>`
+            : '<p>No healing entries recorded.</p>'
+        });
+        return;
+      }
+      if (kind === 'profession' || kind === 'race') {
+        const { professionFeatures, raceFeatures, activeRace } = getProfessionAndRaceFeatures(actor);
+        const activeProfession = [...(actor.items ?? [])].find((item) => item.type === 'profession');
+        const features = kind === 'profession' ? professionFeatures : raceFeatures;
+        const name = kind === 'profession' ? (activeProfession?.name ?? 'Profession') : (activeRace?.name ?? 'Race');
+        showSectionInfoDialog({
+          actor, title: `${name} Features`, subtitle: kind === 'profession' ? 'Profession Features' : 'Race Features',
+          bodyHtml: buildFeatureListHtml(features)
+        });
+        return;
+      }
+      if (kind === 'specialization') {
+        const info = getSpecializationFeatures(actor);
+        showSectionInfoDialog({
+          actor,
+          title: info.chosenSpecializationName ? `${info.chosenSpecializationName} Features` : 'Specialization',
+          subtitle: 'Specialization Features',
+          bodyHtml: info.chosenSpecializationName ? buildFeatureListHtml(info.specializationFeatures) : '<p>No Specialization chosen.</p>'
+        });
+      }
+    }
+
     _rememberSpecializationFeatureOpen(event) {
       this._openSpecializationFeatures = this._openSpecializationFeatures ?? new Set();
       const id = event.currentTarget.dataset.specFeatureId;
@@ -4384,6 +4469,12 @@ Hooks.once('init', () => {
 
       // Collapsible stats sidebar and compact view (remembered per browser).
       const sheetForm = this.element?.[0]?.querySelector?.('form.d100-system');
+      // Right-clicking a section header opens its contents in a dialog that can be sent to chat.
+      html.find('summary[data-section-dialog]').on('contextmenu', (event) => {
+        event.preventDefault();
+        event.stopPropagation();
+        this._onSectionContext(event.currentTarget.dataset.sectionDialog, event.currentTarget.closest('details'));
+      });
       html.find('[data-action="toggle-sidebar"]').click((event) => {
         event.preventDefault();
         writeUiPref('sidebar', sheetForm?.classList.toggle('sidebar-collapsed'));
@@ -4401,7 +4492,7 @@ Hooks.once('init', () => {
           section.open = stored === '1';
         } else {
           const tab = section.closest('.tab');
-          section.open = !!tab && tab.querySelector('details.stat-block') === section;
+          section.open = section.hasAttribute('data-default-open') || (!!tab && tab.querySelector('details.stat-block') === section);
         }
         section.addEventListener('toggle', () => {
           try { window.localStorage.setItem(storageKey, section.open ? '1' : '0'); } catch (error) { /* ignore */ }
@@ -5973,7 +6064,7 @@ Hooks.once('init', () => {
 
       html.find('.add-healing-row').click(async () => {
         const entries = Array.isArray(this.actor.system.healing) ? [...this.actor.system.healing] : [];
-        entries.push({ healer: '', source: '', times: 0, reset: 'short-rest' });
+        entries.push({ healer: '', source: '', times: 0 });
         await this.actor.update({ 'system.healing': entries });
         this.render();
       });
@@ -5993,13 +6084,10 @@ Hooks.once('init', () => {
 
         const index = Number(row.dataset.healingIndex) || 0;
         const entries = Array.isArray(this.actor.system.healing) ? [...this.actor.system.healing] : [];
-        const current = entries[index] ?? { healer: '', source: '', times: 0, reset: 'short-rest' };
+        const current = entries[index] ?? { healer: '', source: '', times: 0 };
         const field = event.currentTarget.dataset.field;
 
         current[field] = field === 'times' ? Math.max(0, Number(event.currentTarget.value) || 0) : event.currentTarget.value;
-        if (field === 'reset') {
-          current.reset = event.currentTarget.value === 'long-rest' ? 'long-rest' : 'short-rest';
-        }
 
         entries[index] = current;
         await this.actor.update({ 'system.healing': entries });
@@ -6950,9 +7038,12 @@ Hooks.once('init', () => {
         .filter((labels) => labels.length)
         .map((labels) => `${labels.join(' or ')} +3`);
       context.hasProfessionSkillSummary = !!(context.professionFixedSkillGrantLabels.length || context.professionSkillChoiceLabels.length);
+      const specList = context.item.type === 'profession' ? getSpecializationList(system.specializations) : [];
+      const activeSpecId = specList.some((entry) => entry.id === this._activeSpecId) ? this._activeSpecId : (specList[0]?.id ?? '');
       context.specializationEditors = context.item.type === 'profession'
-        ? getSpecializationList(system.specializations).map((entry) => ({
+        ? specList.map((entry) => ({
           ...entry,
+          active: entry.id === activeSpecId,
           features: entry.features.map((feature) => ({
             ...feature,
             isCone: feature.areaShape === 'cone',
@@ -7116,9 +7207,17 @@ Hooks.once('init', () => {
         await this.item.update({ [event.currentTarget.name]: event.currentTarget.value });
         this.render();
       });
+      html.find('[data-spec-tab]').click((event) => {
+        event.preventDefault();
+        const id = event.currentTarget.dataset.specTab;
+        this._activeSpecId = id;
+        html.find('[data-spec-tab]').removeClass('active').filter((_, el) => el.dataset.specTab === id).addClass('active');
+        html.find('[data-spec-panel]').removeClass('active').filter((_, el) => el.dataset.specPanel === id).addClass('active');
+      });
       html.find('[data-add-specialization]').click(async (event) => {
         event.preventDefault();
         const id = foundry.utils.randomID(8);
+        this._activeSpecId = id;
         await this.item.update({ [`system.specializations.${id}`]: { name: 'New Specialization', sort: Date.now(), features: {} } });
         this.render();
       });
@@ -7126,6 +7225,7 @@ Hooks.once('init', () => {
         event.preventDefault();
         const id = event.currentTarget.dataset.specId;
         if (!id) return;
+        this._activeSpecId = null;
         await this.item.update({ [`system.specializations.-=${id}`]: null });
         this.render();
       });
@@ -9976,10 +10076,6 @@ Hooks.once('init', () => {
         <input class="hud-healing-field hud-healing-healer" data-field="healer" type="text" value="${String(entry?.healer ?? '').replace(/"/g, '&quot;')}" placeholder="Healed By" />
         <input class="hud-healing-field hud-healing-source" data-field="source" type="text" value="${String(entry?.source ?? '').replace(/"/g, '&quot;')}" placeholder="Ability / Spell" />
         <input class="hud-healing-field hud-healing-times" data-field="times" type="number" min="0" value="${Number(entry?.times) || 0}" />
-        <select class="hud-healing-field hud-healing-reset" data-field="reset">
-          <option value="short-rest" ${entry?.reset !== 'long-rest' ? 'selected' : ''}>SR</option>
-          <option value="long-rest" ${entry?.reset === 'long-rest' ? 'selected' : ''}>LR</option>
-        </select>
       </div>
     `).join('');
     return `
@@ -10489,7 +10585,7 @@ Hooks.once('init', () => {
     // Healing tab entries and logic.
     hud.querySelector('.hud-healing-add')?.addEventListener('click', async () => {
       const entries = Array.isArray(actor.system?.healing) ? [...actor.system.healing] : [];
-      entries.push({ healer: '', source: '', times: 0, reset: 'short-rest' });
+      entries.push({ healer: '', source: '', times: 0 });
       await actor.update({ 'system.healing': entries });
       renderTokenHud(actor);
     });
@@ -10509,10 +10605,9 @@ Hooks.once('init', () => {
         if (!row) return;
         const index = Number(row.dataset.healingIndex) || 0;
         const entries = Array.isArray(actor.system?.healing) ? [...actor.system.healing] : [];
-        const current = entries[index] ?? { healer: '', source: '', times: 0, reset: 'short-rest' };
+        const current = entries[index] ?? { healer: '', source: '', times: 0 };
         const field = event.currentTarget.dataset.field;
         current[field] = field === 'times' ? Math.max(0, Number(event.currentTarget.value) || 0) : event.currentTarget.value;
-        if (field === 'reset') current.reset = event.currentTarget.value === 'long-rest' ? 'long-rest' : 'short-rest';
         entries[index] = current;
         await actor.update({ 'system.healing': entries });
         renderTokenHud(actor);
