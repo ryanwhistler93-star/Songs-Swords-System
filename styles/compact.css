@@ -1,0 +1,177 @@
+/* ==========================================================================
+   Songs & Swords — dense layer (loads last). Goal: fit more on screen with
+   fewer clicks. Every value here only tightens spacing/type of earlier rules.
+   ========================================================================== */
+.d100-system{font-size:.88rem;line-height:1.25}
+.app.window-app:has(.d100-system) .window-content{font-size:.88rem;padding:3px 6px}
+.app.window-app:has(.d100-system) .window-header{margin:-2px 0 0;font-size:.8rem;line-height:1.4}
+
+/* header: portrait + name + meta on a short strip */
+.d100-system .sheet-header{gap:.5rem;margin-bottom:.25rem;padding-bottom:.2rem}
+.d100-system .portrait-frame > img{width:52px;height:52px}
+.d100-system .level-badge{min-width:20px;height:20px;font-size:.72rem;right:-6px;bottom:-6px}
+.d100-system .sheet-header input[name="name"]{font-size:1.3rem}
+.d100-system h1,.d100-system .char-name{font-size:1.3rem}
+.d100-system .sheet-controls .icon-btn,.d100-system .sheet-controls .icon-toggle{width:24px;height:24px;min-width:24px}
+
+/* layout: slimmer sidebar, tighter gaps */
+.d100-system .sheet-layout{gap:.45rem}
+.d100-system .sheet-sidebar{flex-basis:140px;width:140px;padding:.3rem .35rem;gap:.3rem}
+.d100-system .sidebar-title{font-size:.7rem;margin:.1rem 0 .15rem}
+.d100-system .sidebar-stats{gap:.2rem}
+.d100-system .sidebar-stats > *{padding:.1rem .2rem}
+.d100-system .sidebar-stats strong,.d100-system .sidebar-stats .stat-value{font-size:1.05rem}
+.d100-system .condition-chip{padding:.05rem .2rem;font-size:.78rem}
+
+/* tabs */
+.d100-system nav.sheet-tabs{margin-bottom:.25rem;gap:2px}
+.d100-system nav.sheet-tabs .item{padding:.15rem .45rem;font-size:.8rem;letter-spacing:.03em}
+
+/* panels and headings */
+.d100-system .stat-block,.d100-system details.stat-block{padding:.25rem .4rem;margin-bottom:.3rem;border-radius:3px}
+.d100-system .stat-block > h3,.d100-system summary h3,.d100-system h3{font-size:.85rem;margin:0 0 .15rem;padding-bottom:0}
+.d100-system h4{font-size:.8rem;margin:.15rem 0}
+.d100-system .sheet-grid{gap:.3rem}
+.d100-system p{margin:.15rem 0}
+.d100-system hr{margin:.2rem 0}
+
+/* controls */
+.d100-system input[type="text"],.d100-system input[type="number"],.d100-system select{height:20px;min-height:0;padding:0 .25rem;font-size:.82rem}
+.d100-system textarea{padding:.15rem .3rem;font-size:.85rem}
+.d100-system button{padding:.08rem .4rem;font-size:.76rem;line-height:1.2;min-height:0}
+.d100-system .detail-tab{padding:.1rem .4rem;font-size:.78rem}
+
+/* attributes: one tight row */
+.d100-system .attribute-panel{gap:.2rem}
+.d100-system .attribute-panel > *{padding:.15rem .2rem}
+.d100-system .attribute-panel input{width:34px;height:24px;font-size:1rem}
+
+/* rows: skills, items, weapons, spells, actions, favourites */
+.d100-system .skill-row-wrap,.d100-system .skill-display-row{margin:0}
+.d100-system .skill-display-roll{padding:.05rem .4rem;min-height:0}
+.d100-system .weapon-display-row,.d100-system .spell-table-row,.d100-system .npc-action-row{padding:.12rem .25rem}
+.d100-system .weapon-display-actions button{padding:.03rem .3rem}
+.d100-system table td,.d100-system table th{padding:.1rem .25rem;font-size:.82rem}
+.d100-system .favorite-card{padding:.15rem .3rem;margin:0 0 .15rem}
+.d100-system .armor-shield-displayers h4,.d100-system .tab h4{margin:.2rem 0 .05rem}
+
+/* compact toggle: drop descriptions and empty-state text */
+.d100-system.compact-mode .stat-block p:not(.keep),.d100-system.compact-mode .empty-note{display:none}
+.d100-system.compact-mode{font-size:.82rem}
+
+/* other sheets (item, group, hazard, shop) */
+.d100-system.item .sheet-body,.d100-system.group .sheet-body{padding:.2rem}
+.d100-system .form-group{margin:.1rem 0;gap:.3rem}
+.d100-system label{font-size:.8rem}
+
+/* tweaks after first render */
+.d100-system .sheet-sidebar{flex-basis:152px;width:152px}
+.d100-system .sidebar-stats{grid-template-columns:1fr 1fr;min-width:0}
+.d100-system .sidebar-stats > *{min-width:0;overflow:hidden}
+.d100-system .sidebar-stats label,.d100-system .sidebar-stats span:not(.stat-value){font-size:.62rem;letter-spacing:0;white-space:nowrap}
+.d100-system .condition-chip{flex-wrap:nowrap;white-space:nowrap}
+.d100-system .condition-chip-name{overflow:hidden;text-overflow:ellipsis;font-size:.74rem}
+.d100-system .portrait-frame > img{font-size:0}
+.d100-system .tab h4,.d100-system .tab .armor-shield-displayers h4,.d100-system .tab h2{font-size:.78rem;text-align:left;margin:.15rem 0 0;letter-spacing:.04em}
+.d100-system .tab .section-title,.d100-system .tab [class*="-title"]{font-size:.8rem}
+.d100-system .sheet-header .header-meta,.d100-system .sheet-header .identity-row{margin-top:0}
+
+/* skills: multi-column, short pills */
+.d100-system .skill-group-entries{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:2px .5rem;align-items:start}
+.d100-system .skill-group-entries .skill-talent-slots{grid-column:1/-1}
+.d100-system .skill-row-wrap{margin:0;padding:0;min-width:0}
+.d100-system .skill-row-wrap .skill-row{gap:.15rem}
+.d100-system .skill-row-wrap .skill-row > *{margin:0}
+.d100-system .skill-row-wrap .skill-display-roll{flex:1 1 auto;min-width:0;height:22px;padding:0 .4rem;font-size:.8rem;display:flex;align-items:center;justify-content:space-between}
+.d100-system .skill-row-wrap [class*="toggle"],.d100-system .skill-favorite-toggle{width:18px;min-width:18px;height:18px;padding:0}
+.d100-system .skill-row-wrap [style*="margin-left"],.d100-system .skill-row-wrap.indent,.d100-system .skill-row-wrap .skill-row.sub{margin-left:0 !important}
+.d100-system .skill-group-block{margin-bottom:.25rem}
+.d100-system .skill-group-block > .skill-group-entries{padding:0}
+.d100-system .skill-group-block h3{font-size:.8rem}
+.d100-system .skill-row-wrap .skill-favorite-toggle,.d100-system .skill-row-wrap .skill-expand{flex:0 0 18px !important;width:18px !important;min-width:18px !important;max-width:18px;height:18px !important;padding:0 !important}
+.d100-system .skill-row-wrap .skill-row{width:100%;min-width:0}
+.d100-system .skill-group-entries{grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}
+.d100-system .skill-display-value{min-width:20px;height:16px;line-height:16px;font-size:.72rem}
+.d100-system .skill-row-wrap .skill-row{justify-content:flex-start !important}
+.d100-system summary h3,.d100-system details.stat-block > summary h3,.d100-system .stat-block h3{font-size:.85rem !important;margin:0 !important}
+.d100-system summary{padding:0}
+
+/* skills v2: groups flow in two columns, favourite star only on hover, tight pills */
+.d100-system .skill-groups{column-count:2;column-gap:.4rem}
+.d100-system .skill-groups > .skill-group-block{break-inside:avoid;margin-bottom:.3rem;display:block}
+.d100-system .skill-group-entries{grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:2px 3px}
+.d100-system .skill-row-wrap{position:relative}
+.d100-system .skill-row-wrap .skill-favorite-toggle{position:absolute !important;right:30px;top:2px;z-index:2;opacity:0;transition:opacity .1s;background:transparent !important;border:0 !important;box-shadow:none !important;color:#f6ead0}
+.d100-system .skill-row-wrap:hover .skill-favorite-toggle,.d100-system .skill-row-wrap .skill-favorite-toggle.active{opacity:1}
+.d100-system .skill-row-wrap .skill-display-roll{height:20px;font-size:.76rem;padding:0 .3rem}
+.d100-system .skill-row-wrap .skill-expand{position:absolute !important;left:-1px;top:1px;z-index:2}
+.d100-system .skill-row-wrap.has-slots .skill-display-roll{padding-left:1rem}
+.d100-system .skill-points-block{padding:.15rem .4rem;margin-bottom:.25rem}
+.d100-system .skill-group-block > summary{display:flex;justify-content:space-between;align-items:center;min-height:0}
+.d100-system .skill-group-block .skill-group-toggle,.d100-system .skill-group-block summary .toggle-label{font-size:.68rem}
+.d100-system .favorite-skills-block{column-span:all}
+.d100-system .skill-groups{display:block !important;columns:2;column-gap:.4rem}
+.d100-system .skill-row-wrap .skill-display-roll{width:100% !important;max-width:100% !important;min-width:0 !important;flex:1 1 0 !important}
+.d100-system .skill-row-wrap .skill-row{display:flex;width:100%}
+.d100-system .tab[data-tab="skills"] .skill-row,
+.d100-system .tab[data-tab="skills"] .skill-row-wrap:has(.skill-talent-slots) .skill-row{flex:1 1 auto !important;width:100% !important;min-width:0 !important}
+.d100-system .tab[data-tab="skills"] .skill-display-roll{flex:1 1 0 !important;width:100% !important}
+.d100-system .tab[data-tab="skills"] .skill-row-wrap:has(.skill-talent-slots){flex-direction:column;gap:0}
+
+/* ==========================================================================
+   Chat cards: tighter, one-line header, result inline
+   ========================================================================== */
+.chat-message:has(.d100-chat-card){padding:3px 5px;margin:0 0 3px;font-size:.82rem;line-height:1.2}
+.chat-message:has(.d100-chat-card) .message-header{padding:0;margin:0 0 1px;min-height:0;font-size:.7rem;line-height:1.1;opacity:.75}
+.chat-message:has(.d100-chat-card) .message-sender{font-size:.7rem}
+.chat-message:has(.d100-chat-card) .message-content{padding:0;margin:0}
+.d100-chat-card{border-radius:3px;font-family:var(--ss-font-body,Georgia,serif);font-size:.82rem;line-height:1.2;background:rgba(244,230,196,.9)}
+.d100-chat-card + .d100-chat-card{margin-top:.2rem}
+.d100-chat-card-header{padding:.15rem .35rem;gap:.35rem;min-height:0}
+.d100-chat-card-header img{width:22px;height:22px;border-radius:2px;flex:0 0 22px}
+.d100-chat-card-title{font-size:.88rem;line-height:1.1}
+.d100-chat-card-subtitle{font-size:.68rem;line-height:1.1}
+.d100-chat-card-body{padding:.2rem .35rem;gap:.15rem}
+.d100-chat-card-body > *{margin-top:0;margin-bottom:.15rem}
+.d100-chat-card-breakdown{font-size:.7rem;margin:0}
+.d100-chat-card-text{margin:0;font-size:.82rem}
+.d100-chat-card-result{padding:.1rem .35rem;gap:.4rem;margin:.1rem 0;border-radius:3px}
+.d100-chat-card-roll-total{font-size:1.1rem;line-height:1.1}
+.d100-chat-card-outcome-label{font-size:.78rem}
+.d100-chat-card-footer{padding:.15rem .35rem}
+.d100-chat-card button,.d100-chat-card-footer button{padding:.05rem .4rem;font-size:.72rem;min-height:0;line-height:1.2;margin:0 .15rem .1rem 0}
+.d100-chat-card-body > details summary{font-size:.72rem;padding:0}
+.d100-chat-card-body > details p{font-size:.78rem;margin:.1rem 0}
+
+/* ==========================================================================
+   Token HUD (bottom of the screen): smaller tabs and narrower panels
+   ========================================================================== */
+#d100-token-hud{gap:.15rem}
+#d100-token-hud .hud-section-label{padding:.15rem .5rem;font-size:.72rem;border-radius:3px;box-shadow:0 1px 4px rgba(0,0,0,.35)}
+#d100-token-hud .hud-section-panel{width:230px;max-height:55vh;padding:.3rem .4rem;border-radius:4px;bottom:calc(100% + 3px)}
+#d100-token-hud .hud-section[data-section-key="healing"] .hud-section-panel{width:270px}
+#d100-token-hud .hud-section-group{margin-bottom:.25rem}
+#d100-token-hud .hud-row{gap:.2rem;padding:.08rem 0;font-size:.72rem}
+#d100-token-hud .hud-row-label{min-width:3.4rem}
+#d100-token-hud .hud-field{width:2.4rem;height:18px}
+#d100-token-hud .hud-mod-field{width:2.1rem;height:18px}
+#d100-token-hud .hud-action{padding:.05rem .35rem;font-size:.68rem}
+
+/* ==========================================================================
+   Item / group / hazard / shop sheets: smaller defaults for the same look
+   ========================================================================== */
+.d100-system.sheet.item,.d100-system.sheet.item form{font-size:.86rem}
+.d100-system.sheet.item .sheet-header{gap:.4rem}
+.d100-system.sheet.item .sheet-header img,.d100-system.sheet.item .profile-img{width:44px;height:44px}
+.d100-system.sheet.item .stat-block,.d100-system.sheet.item fieldset{padding:.25rem .4rem;margin:0 0 .25rem}
+.d100-system.sheet.item .form-group,.d100-system.sheet.item .form-fields{gap:.25rem;margin:.1rem 0}
+.d100-system.sheet.item textarea{min-height:60px}
+.d100-system.sheet.actor:not(.character) .stat-block{margin-bottom:.25rem}
+
+/* --- Specializations --- */
+.d100-system .specialization-select{width:100%;margin:.15rem 0 .3rem}
+.d100-system .specialization-editor{border:1px solid rgba(141,105,63,.55);border-radius:3px;padding:.3rem;margin:.3rem 0}
+.d100-system .specialization-editor-header{display:flex;gap:.3rem;align-items:center;margin-bottom:.25rem}
+.d100-system .specialization-editor-header input{flex:1 1 auto}
+.d100-system .specialization-feature-editor{margin-bottom:.3rem}
+.d100-system .specialization-summary h4{margin:.3rem 0 .15rem}

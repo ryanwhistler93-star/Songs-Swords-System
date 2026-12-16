@@ -1,0 +1,75 @@
+<form class="d100-system actor-sheet shop-sheet" autocomplete="off">
+  <header class="sheet-header">
+    <img class="profile-img" src="{{actor.img}}" data-edit="img" title="{{actor.name}}" />
+    <div class="header-fields">
+      <input class="shop-name-input" name="name" type="text" value="{{actor.name}}" placeholder="Shop Name" {{#unless isGM}}disabled{{/unless}} />
+    </div>
+  </header>
+
+  <section class="sheet-body">
+    <div class="resource-box compact-resource-box shop-price-modifier-box">
+      <div class="resource-header">
+        <label>Price Modifier</label>
+        <span>{{priceModifier}}%</span>
+      </div>
+      {{#if isGM}}
+        <div class="resource-adjuster">
+          <input class="vital-field" data-vital-path="system.priceModifier" type="number" value="{{priceModifier}}" min="0" title="100 = normal price. Above 100 marks prices up, below 100 marks them down." />
+        </div>
+      {{/if}}
+    </div>
+
+    {{#if isGM}}
+      <div class="form-group shop-description-field">
+        <label>Description</label>
+        <textarea name="system.description" rows="2">{{system.description}}</textarea>
+      </div>
+    {{else}}
+      {{#if system.description}}
+        <p class="shop-description-text">{{system.description}}</p>
+      {{/if}}
+    {{/if}}
+
+    <div class="stat-block shop-items-block">
+      <h3>Items For Sale</h3>
+      <div class="shop-item-table">
+        <div class="shop-item-table-header">
+          <span>Item</span>
+          <span>Price</span>
+          <span>Stock</span>
+          <span>Buy</span>
+        </div>
+        {{#each shopItems as |shopItem|}}
+          <div class="shop-item-row" data-item-id="{{shopItem.id}}">
+            <a class="shop-item-name" data-item-id="{{shopItem.id}}" title="Open item sheet">
+              <img src="{{shopItem.img}}" alt="" />
+              <span>{{shopItem.name}}</span>
+            </a>
+            <span class="shop-item-price">{{shopItem.priceLabel}}</span>
+            <span class="shop-item-stock">
+              {{#if ../isGM}}
+                <input class="shop-item-quantity" data-item-id="{{shopItem.id}}" type="number" value="{{shopItem.quantity}}" min="0" />
+              {{else}}
+                {{shopItem.quantity}}
+              {{/if}}
+            </span>
+            <span class="shop-item-buy-controls">
+              <span class="shop-buy-quantity-stepper {{#unless shopItem.quantity}}is-disabled{{/unless}}">
+                <a class="shop-buy-quantity-decrease">-</a>
+                <span class="shop-buy-quantity-value" data-quantity="1">1</span>
+                <a class="shop-buy-quantity-increase">+</a>
+              </span>
+              <a class="shop-item-buy {{#unless shopItem.quantity}}is-disabled{{/unless}}" data-item-id="{{shopItem.id}}">Buy</a>
+              {{#if ../isGM}}
+                <a class="shop-item-remove" data-item-id="{{shopItem.id}}" title="Remove from shop">×</a>
+              {{/if}}
+            </span>
+          </div>
+        {{/each}}
+        {{#unless shopItems.length}}
+          <p class="shop-empty-note">No items for sale yet.{{#if isGM}} Drag items onto this sheet to add them.{{/if}}</p>
+        {{/unless}}
+      </div>
+    </div>
+  </section>
+</form>

@@ -1,0 +1,147 @@
+<form class="d100-system actor-sheet group-sheet" autocomplete="off">
+  <header class="sheet-header">
+    <img class="profile-img" src="{{actor.img}}" data-edit="img" title="{{actor.name}}" />
+    <div class="header-fields">
+      <input class="shop-name-input" name="name" type="text" value="{{actor.name}}" placeholder="Group Name" {{#unless isGM}}disabled{{/unless}} />
+    </div>
+  </header>
+
+  <section class="sheet-body">
+    {{#if isGM}}
+      <div class="form-group group-description-field">
+        <label>Description</label>
+        <textarea name="system.description" rows="2">{{system.description}}</textarea>
+      </div>
+    {{else}}
+      {{#if system.description}}
+        <p class="group-description-text">{{system.description}}</p>
+      {{/if}}
+    {{/if}}
+
+    <nav class="group-tab-nav">
+      <a data-tab="members" class="{{#if (eq activeGroupTab "members")}}active{{/if}}">Members</a>
+      <a data-tab="inventory" class="{{#if (eq activeGroupTab "inventory")}}active{{/if}}">Shared Inventory</a>
+      <a data-tab="projects" class="{{#if (eq activeGroupTab "projects")}}active{{/if}}">Projects</a>
+    </nav>
+
+    <div class="group-tab-content" {{#unless (eq activeGroupTab "members")}}style="display:none;"{{/unless}}>
+      {{#if isGM}}
+        <div class="group-rest-controls">
+          <button type="button" class="group-rest" data-rest-type="short" title="Force all members to take a Short Rest">Short Rest</button>
+          <button type="button" class="group-rest" data-rest-type="long" title="Force all members to take a Long Rest">Long Rest</button>
+          <button type="button" class="group-place-on-scene" title="Place each member's token on the current scene, one at a time">Place on Scene</button>
+        </div>
+      {{/if}}
+      <div class="stat-block group-members-block">
+        <h3>Members{{#if isGM}} <span class="group-drop-hint">(drag an Actor here to add)</span>{{/if}}</h3>
+        <div class="group-member-table">
+          <div class="group-member-table-header">
+            <span>Name</span>
+            <span>Lvl</span>
+            <span title="Profession (characters) or Category (NPCs)">Profession / Category</span>
+            <span title="Race (characters) or Role (NPCs)">Race / Role</span>
+            <span>Health</span>
+            <span>Scars</span>
+            <span></span>
+          </div>
+          {{#each members as |member|}}
+            <div class="group-member-row" data-member-id="{{member.id}}">
+              <a class="group-member-open" data-member-id="{{member.id}}">
+                <img src="{{member.img}}" alt="" />
+                <span>{{member.name}}</span>
+              </a>
+              <span>{{#if member.level}}{{member.level}}{{else}}—{{/if}}</span>
+              <span>{{#if member.professionName}}{{member.professionName}}{{else}}—{{/if}}</span>
+              <span>{{#if member.raceName}}{{member.raceName}}{{else}}—{{/if}}</span>
+              <span>{{member.healthValue}} / {{member.healthMax}}</span>
+              <span>{{#if member.scars}}{{member.scars}}{{else}}—{{/if}}</span>
+              <span>
+                {{#if ../isGM}}
+                  <button type="button" class="group-member-remove" data-member-id="{{member.id}}" title="Remove from group">×</button>
+                {{/if}}
+              </span>
+            </div>
+          {{/each}}
+          {{#unless members.length}}
+            <p class="group-empty-note">No members yet.{{#if isGM}} Drag an Actor onto this sheet to add them.{{/if}}</p>
+          {{/unless}}
+        </div>
+      </div>
+    </div>
+
+    <div class="group-tab-content" {{#unless (eq activeGroupTab "inventory")}}style="display:none;"{{/unless}}>
+      <div class="stat-block group-inventory-block">
+        <h3>Shared Inventory</h3>
+        <div class="group-item-table">
+          {{#each inventoryItems as |groupItem|}}
+            <div class="group-item-row" data-item-id="{{groupItem.id}}">
+              <span class="group-item-name">
+                <img src="{{groupItem.img}}" alt="" />
+                <span>{{groupItem.name}}</span>
+              </span>
+              <span class="group-item-quantity">{{groupItem.quantity}}</span>
+              <span class="group-item-actions">
+                <a class="group-item-take {{#unless groupItem.quantity}}is-disabled{{/unless}}" data-item-id="{{groupItem.id}}">Take</a>
+                {{#if isGM}}
+                  <button type="button" class="group-item-remove" data-item-id="{{groupItem.id}}" title="Remove from inventory">×</button>
+                {{/if}}
+              </span>
+            </div>
+          {{/each}}
+          {{#unless inventoryItems.length}}
+            <p class="group-empty-note">No items in the shared inventory.{{#if isGM}} Drag items onto this sheet to add them.{{/if}}</p>
+          {{/unless}}
+        </div>
+      </div>
+    </div>
+
+    <div class="group-tab-content" {{#unless (eq activeGroupTab "projects")}}style="display:none;"{{/unless}}>
+      <div class="stat-block group-projects-block">
+        <h3>Projects</h3>
+        {{#if isGM}}
+          <div class="group-rest-controls">
+            <button type="button" class="group-project-add">Add Project</button>
+          </div>
+        {{/if}}
+        <div class="group-project-table">
+          <div class="group-project-table-header">
+            <span>Conductor</span>
+            <span>Project</span>
+            <span>Progress</span>
+            <span></span>
+          </div>
+          {{#each projects as |project|}}
+            <div class="group-project-row" data-project-id="{{project.id}}">
+              {{#if ../isGM}}
+                <select class="group-project-field" data-project-id="{{project.id}}" data-field="conductorId">
+                  <option value="">—</option>
+                  {{#each ../memberOptions as |member|}}
+                    <option value="{{member.id}}" {{#if (eq member.id project.conductorId)}}selected{{/if}}>{{member.name}}</option>
+                  {{/each}}
+                </select>
+                <input type="text" class="group-project-field" data-project-id="{{project.id}}" data-field="name" value="{{project.name}}" placeholder="Project Name" />
+                <span class="group-project-progress">
+                  <input type="number" class="group-project-field" data-project-id="{{project.id}}" data-field="progress" value="{{project.progress}}" min="0" />
+                  /
+                  <input type="number" class="group-project-field" data-project-id="{{project.id}}" data-field="progressMax" value="{{project.progressMax}}" min="1" />
+                </span>
+                <button type="button" class="group-project-remove" data-project-id="{{project.id}}" title="Remove project">×</button>
+              {{else}}
+                <span>{{#if project.conductorName}}{{project.conductorName}}{{else}}—{{/if}}</span>
+                <span>{{project.name}}</span>
+                <span class="group-project-progress-display">
+                  <span class="group-project-progress-bar"><span class="group-project-progress-fill" style="width:{{project.percent}}%;"></span></span>
+                  {{project.progress}} / {{project.progressMax}}
+                </span>
+                <span></span>
+              {{/if}}
+            </div>
+          {{/each}}
+          {{#unless projects.length}}
+            <p class="group-empty-note">No projects yet.{{#if isGM}} Click "Add Project" to start tracking one.{{/if}}</p>
+          {{/unless}}
+        </div>
+      </div>
+    </div>
+  </section>
+</form>

@@ -1,0 +1,146 @@
+/* ==========================================================================
+   Songs & Swords — Parchment theme (loads after system.css)
+   A rectangular window with a generated aged-paper texture (assets/paper-texture.webp,
+   seamless tile), iron-gall ink, oxblood wax.
+   ========================================================================== */
+.d100-system{
+  --ss-parchment:#f0e2bd; --ss-edge:#a98a52;
+  --ss-ink:#2f2010; --ss-ink-soft:#5a4128; --ss-oxblood:#7b2a22; --ss-leather:#5b3a1e;
+  --ss-gilt:#b08a2e; --ss-forest:#3f6b3a; --ss-crimson:#8e2a22;
+  --ss-wax:#74291f;
+  --ss-font-body:"Amiri","Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;
+  --ss-font-head:"Modesto Condensed","Amiri","Palatino Linotype",Georgia,serif;
+}
+
+/* ---- window: a plain rectangular sheet with a paper texture ----------------- */
+.app.window-app:has(.d100-system){
+  background:#ecd6ac url("../assets/paper-texture.webp") repeat;
+  background-size:512px 512px;
+  border:1px solid #8a6a3a;
+  border-radius:3px;
+  box-shadow:inset 0 0 36px rgba(120,80,30,.20), inset 0 0 8px rgba(90,55,20,.35), 0 6px 18px rgba(25,12,0,.5);
+}
+.app.window-app:has(.d100-system) .window-header{
+  background:transparent;border:0;box-shadow:none;
+  color:var(--ss-oxblood);font-family:var(--ss-font-head);letter-spacing:.08em;text-transform:uppercase;
+  text-shadow:none;margin:-6px 0 2px;
+}
+.app.window-app:has(.d100-system) .window-header a,
+.app.window-app:has(.d100-system) .window-header button,
+.app.window-app:has(.d100-system) .window-header i{color:var(--ss-ink-soft)}
+.app.window-app:has(.d100-system) .window-content{
+  background:transparent;box-shadow:none;
+  color:var(--ss-ink);font-family:var(--ss-font-body);font-size:1.02rem;padding:6px 8px;
+}
+
+/* ---- typography ------------------------------------------------------------ */
+.d100-system, .d100-system input, .d100-system select, .d100-system textarea, .d100-system button{font-family:var(--ss-font-body)}
+.d100-system{color:var(--ss-ink)}
+.d100-system h1,.d100-system h2,.d100-system h3,.d100-system h4,
+.d100-system .stat-block > h3, .d100-system summary h3{
+  font-family:var(--ss-font-head);color:var(--ss-oxblood);letter-spacing:.07em;text-transform:uppercase;font-weight:700;
+}
+.d100-system h3{border-bottom:1px solid rgba(120,84,26,.55);padding-bottom:.1rem}
+.d100-system label,.d100-system .label{color:var(--ss-ink-soft);letter-spacing:.03em}
+.d100-system a{color:var(--ss-oxblood)}
+.d100-system hr{border:0;height:1px;background:linear-gradient(90deg,transparent,var(--ss-gilt),transparent)}
+
+/* ---- panels: light ink-ruled boxes; the paper shows through ---------------- */
+.d100-system .stat-block,
+.d100-system .resource-box,
+.d100-system .detail-panel,
+.d100-system .attribute-panel,
+.d100-system .sheet-sidebar{
+  background:rgba(250,238,205,.28);
+  border:1px solid rgba(92,58,22,.55);
+  border-radius:3px;
+  box-shadow:inset 0 0 0 2px rgba(250,238,205,.35);
+  color:var(--ss-ink);
+}
+.d100-system .resource-box{background:rgba(250,238,205,.2)}
+
+/* ---- header ------------------------------------------------------------------ */
+.d100-system .sheet-header{border-bottom:1px solid rgba(92,58,22,.6);padding-bottom:.5rem}
+.d100-system .sheet-header > .portrait-frame > img,
+.d100-system .sheet-header > img{
+  border:3px solid var(--ss-leather);outline:1px solid var(--ss-gilt);outline-offset:2px;border-radius:2px;
+  box-shadow:0 2px 6px rgba(40,20,0,.4);background:#d9c08a;filter:sepia(.25);
+}
+.d100-system .sheet-header h1 input{
+  font-family:var(--ss-font-head);font-size:1.7rem;color:var(--ss-ink);letter-spacing:.05em;
+  background:transparent;border:0;border-bottom:1px solid transparent;box-shadow:none;
+}
+.d100-system .sheet-header h1 input:not(:disabled){border-bottom:1px dashed var(--ss-edge)}
+
+/* ---- tabs -------------------------------------------------------------------- */
+.d100-system nav.sheet-tabs{border-bottom:2px solid var(--ss-leather);gap:.15rem;margin-top:.4rem}
+.d100-system nav.sheet-tabs .item{
+  font-family:var(--ss-font-head);letter-spacing:.08em;text-transform:uppercase;
+  color:#f3e6c4;background:linear-gradient(#7a5530,#5b3a1e);
+  border:1px solid #2a1a0a;border-bottom:0;border-radius:5px 5px 0 0;padding:.3rem .8rem;
+  text-shadow:0 1px 0 rgba(0,0,0,.5);
+}
+.d100-system nav.sheet-tabs .item:hover{background:linear-gradient(#8a6038,#69441f)}
+.d100-system nav.sheet-tabs .item.active{
+  color:var(--ss-ink);background:linear-gradient(#f3e6c4,#e6d2a2);text-shadow:none;
+  border-color:var(--ss-leather);box-shadow:inset 0 2px 0 var(--ss-gilt);position:relative;top:1px;
+}
+
+/* ---- inputs ------------------------------------------------------------------ */
+.d100-system input[type=text],.d100-system input[type=number],.d100-system select,.d100-system textarea{
+  background:rgba(255,250,232,.5);color:var(--ss-ink);
+  border:1px solid rgba(92,58,22,.55);border-radius:2px;box-shadow:inset 0 1px 3px rgba(90,60,20,.22);
+}
+.d100-system input:disabled,.d100-system select:disabled,.d100-system textarea:disabled{
+  background:transparent;border-color:transparent;box-shadow:none;color:var(--ss-ink);opacity:1;
+}
+.d100-system input[type=number]:disabled::-webkit-inner-spin-button{display:none}
+.d100-system input:focus,.d100-system select:focus,.d100-system textarea:focus{
+  outline:none;border-color:var(--ss-oxblood);box-shadow:0 0 0 2px rgba(123,42,34,.22)
+}
+
+/* ---- buttons: ghost by default, wax seal only for rolls --------------------------- */
+.d100-system button{
+  color:var(--ss-ink);background:transparent;border:1px solid rgba(92,58,22,.5);border-radius:3px;
+  text-shadow:none;box-shadow:none;
+}
+.d100-system button:hover:not(:disabled){background:rgba(123,42,34,.12);border-color:var(--ss-oxblood);color:var(--ss-oxblood)}
+.d100-system button:disabled{opacity:.45}
+.d100-system .save-roll,.d100-system .attribute-check-roll,.d100-system .skill-display-roll,
+.d100-system .weapon-skill-roll,.d100-system .spell-magic-roll,.d100-system .npc-action-use,
+.d100-system .inline-effect-roll,.d100-system .detail-tab.active,.d100-system .weapon-technique-start{
+  color:#f6ead0;background-color:var(--ss-wax);background-image:linear-gradient(#85382c,#62201a);
+  border:1px solid #3d120d;text-shadow:0 1px 0 rgba(0,0,0,.45);
+  box-shadow:inset 0 1px 0 rgba(255,210,170,.22),0 1px 2px rgba(40,10,0,.35);
+}
+.d100-system .save-roll:hover:not(:disabled),.d100-system .attribute-check-roll:hover:not(:disabled),
+.d100-system .skill-display-roll:hover:not(:disabled),.d100-system .weapon-skill-roll:hover:not(:disabled),
+.d100-system .spell-magic-roll:hover:not(:disabled),.d100-system .npc-action-use:hover:not(:disabled),
+.d100-system .inline-effect-roll:hover:not(:disabled){
+  color:#fff6e0;background-image:linear-gradient(#9a463a,#78291f);box-shadow:0 0 0 1px var(--ss-gilt),0 1px 3px rgba(40,10,0,.4)
+}
+.d100-system .skill-display-roll .skill-display-name,
+.d100-system .skill-display-roll .skill-display-value{color:#f6ead0}
+.d100-system .skill-display-roll .skill-display-value{background:rgba(0,0,0,.22);border-radius:8px}
+.d100-system .detail-tab{background:rgba(214,188,132,.35);color:var(--ss-ink);border:1px solid rgba(92,58,22,.5)}
+
+/* ---- resource bars --------------------------------------------------------------- */
+.d100-system .resource-bar{
+  background:rgba(60,40,15,.22);border:1px solid var(--ss-leather);border-radius:2px;
+  box-shadow:inset 0 1px 3px rgba(40,20,0,.4);overflow:hidden;
+}
+.d100-system .resource-bar > span{background:linear-gradient(#5f8f4a,#3f6b3a);box-shadow:inset 0 1px 0 rgba(255,255,255,.3)}
+.d100-system .resource-bar-adrenaline > span,.d100-system .resource-type-adrenaline .resource-bar > span{background:linear-gradient(#b8453a,#8e2a22)}
+
+/* ---- scrollbars -------------------------------------------------------------------- */
+.d100-system ::-webkit-scrollbar{width:9px;height:9px}
+.d100-system ::-webkit-scrollbar-track{background:rgba(120,80,25,.12)}
+.d100-system ::-webkit-scrollbar-thumb{background:var(--ss-leather);border-radius:5px;border:2px solid #e6d2a2}
+.d100-system details > summary{cursor:pointer}
+
+/* ---- tooltip ------------------------------------------------------------------------ */
+#tooltip.ss-item-tooltip{background:linear-gradient(#f2e4bd,#e2cb92)}
+
+/* the owner's chosen sheet colour survives as a ribbon under the header and on the portrait */
+.d100-system .sheet-header{border-bottom:3px double var(--d100-sheet-border-color,rgba(92,58,22,.6))}
+.d100-system .sheet-header > .portrait-frame > img{outline-color:var(--d100-sheet-border-color,var(--ss-gilt))}

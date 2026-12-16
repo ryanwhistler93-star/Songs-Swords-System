@@ -3,12 +3,19 @@
     "types": [
       "character",
       "npc",
-      "hazard"
+      "hazard",
+      "shop",
+      "group"
     ],
     "templates": {
       "base": {
         "biography": "",
         "notes": "",
+        "currency": {
+          "gold": 0,
+          "silver": 0,
+          "copper": 0
+        },
         "fieldsOfStudy": {
           "1": { "name": "", "trained": false },
           "2": { "name": "", "trained": false },
@@ -21,6 +28,7 @@
           "9": { "name": "", "trained": false }
         },
         "profession": "",
+        "specialization": "",
         "race": "",
         "raceFeatureUsage": {
           "1": 0,
@@ -31,7 +39,8 @@
         "resource": {
           "type": "adrenaline",
           "value": 0,
-          "modifier": 0
+          "modifier": 0,
+          "effectBonus": 0
         },
         "scars": 0,
         "resistance": {},
@@ -64,10 +73,13 @@
           "primordial": false,
           "faelori": false
         },
+        "size": 1,
+        "sizeEffectBonus": 0,
         "defense": 0,
         "defenseModifier": 0,
         "movement": 0,
         "movementModifier": 0,
+        "forcedMovementResistance": 0,
         "attributes": {
           "strength": 1,
           "toughness": 1,
@@ -119,7 +131,8 @@
       "health": {
         "value": 0,
         "max": 0,
-        "modifier": 0
+        "modifier": 0,
+        "effectBonus": 0
       }
     },
     "npc": {
@@ -136,10 +149,13 @@
       "auraActionCount": 1,
       "traitPointModifier": 0,
       "turnsPerRound": 1,
+      "magicSkillBonus": 0,
+      "defaultEmpowermentLevel": 0,
       "health": {
         "value": 0,
         "max": 0,
-        "modifier": 0
+        "modifier": 0,
+        "effectBonus": 0
       }
     },
     "hazard": {
@@ -152,10 +168,20 @@
       "health": {
         "value": 0,
         "max": 0,
-        "modifier": 0
+        "modifier": 0,
+        "effectBonus": 0
       },
       "resistance": {},
       "resistanceMod": {}
+    },
+    "shop": {
+      "description": "",
+      "priceModifier": 100
+    },
+    "group": {
+      "description": "",
+      "memberIds": [],
+      "projects": []
     }
   },
   "Item": {
@@ -272,6 +298,7 @@
         "base"
       ],
       "armorType": "armor",
+      "armorWeight": "cloth",
       "gold": 0,
       "silver": 0,
       "copper": 0,
@@ -379,6 +406,7 @@
       "skillChoices": {},
       "skillChoiceCount": 0,
       "skillChoiceGroups": {},
+      "specializations": {},
       "origin": "",
       "features": {
         "1": {
@@ -546,8 +574,25 @@
       "effectType": "healing",
       "recharge": 0,
       "requiresCheck": false,
+      "checkType": "attribute",
+      "checkBonus": 0,
       "isHazardAction": false,
-      "trigger": ""
+      "trigger": "",
+      "damageBonuses": {
+        "bludgeoning": 0,
+        "piercing": 0,
+        "slashing": 0,
+        "acid": 0,
+        "cold": 0,
+        "fire": 0,
+        "force": 0,
+        "lightning": 0,
+        "necrotic": 0,
+        "poison": 0,
+        "psychic": 0,
+        "radiant": 0,
+        "thunder": 0
+      }
     },
     "category": {
       "templates": [

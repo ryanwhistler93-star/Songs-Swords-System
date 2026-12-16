@@ -33,7 +33,7 @@
             <p>{{system.description}}</p>
           </section>
         {{/if}}
-        {{#if system.empowermentDescription}}
+        {{#if (and system.empowermentDescription (gt system.empowermentCost 0))}}
           <section class="item-read-summary-text">
             <h3>Empowerment</h3>
             <p>{{system.empowermentDescription}}</p>
@@ -86,6 +86,15 @@
           <label><span>Recharge</span><input name="system.recharge" type="number" value="{{system.recharge}}" min="0" /></label>
           <label><span>Dice String</span><input name="system.dice" type="text" value="{{system.dice}}" placeholder="1d8" /></label>
           <label><span>Requires Check</span><input name="system.requiresCheck" type="checkbox" {{#if system.requiresCheck}}checked{{/if}} /></label>
+          {{#if system.requiresCheck}}
+            <label><span>Check Type</span><select name="system.checkType">
+              <option value="attribute" {{#if (eq system.checkType "attribute")}}selected{{/if}}>Attribute Check</option>
+              <option value="skill" {{#if (eq system.checkType "skill")}}selected{{/if}}>Skill Check (Spells, etc.)</option>
+            </select></label>
+            {{#if (eq system.checkType "skill")}}
+              <label><span>Skill Bonus</span><input name="system.checkBonus" type="number" value="{{system.checkBonus}}" title="NPCs don't have individual Skill values — set the equivalent bonus for this check directly." /></label>
+            {{/if}}
+          {{/if}}
           <label><span>Effect Type</span><select name="system.effectType">
             <option value="healing" {{#if (eq system.effectType "healing")}}selected{{/if}}>Healing</option>
             <option value="bludgeoning" {{#if (eq system.effectType "bludgeoning")}}selected{{/if}}>Bludgeoning Damage</option>
@@ -222,6 +231,9 @@
           </div>
           <div class="armor-details-fields">
             <label><span>Type</span><select name="system.armorType" {{#unless isEditMode}}disabled{{/unless}}><option value="armor" {{#if (eq system.armorType "armor")}}selected{{/if}}>Armor</option><option value="shield" {{#if (eq system.armorType "shield")}}selected{{/if}}>Shield</option></select></label>
+            {{#unless (eq system.armorType "shield")}}
+              <label><span>Weight Class</span><select name="system.armorWeight" {{#unless isEditMode}}disabled{{/unless}}><option value="cloth" {{#if (eq system.armorWeight "cloth")}}selected{{/if}}>Cloth</option><option value="light" {{#if (eq system.armorWeight "light")}}selected{{/if}}>Light</option><option value="medium" {{#if (eq system.armorWeight "medium")}}selected{{/if}}>Medium</option><option value="heavy" {{#if (eq system.armorWeight "heavy")}}selected{{/if}}>Heavy</option></select></label>
+            {{/unless}}
             <label><span>Tier</span><select name="system.tier" {{#unless isEditMode}}disabled{{/unless}}><option value="0" {{#if (eq system.tier "0")}}selected{{/if}}>0</option><option value="1" {{#if (eq system.tier "1")}}selected{{/if}}>1</option><option value="2" {{#if (eq system.tier "2")}}selected{{/if}}>2</option><option value="3" {{#if (eq system.tier "3")}}selected{{/if}}>3</option><option value="4" {{#if (eq system.tier "4")}}selected{{/if}}>4</option></select></label>
             <label><span>Defense Score</span><input name="system.defense" type="number" value="{{system.defense}}" min="0" {{#unless isEditMode}}disabled{{/unless}} /></label>
             <label><span>Break Points</span><input name="system.breakPoints" type="number" value="{{system.breakPoints}}" min="0" {{#unless isEditMode}}disabled{{/unless}} /></label>
@@ -623,6 +635,76 @@
               {{/each}}
             </div>
           {{/if}}
+          <div class="feature-editor-group specialization-editor-group">
+            {{#if isEditMode}}
+              <label>Specializations <small>(chosen at level {{specializationUnlockLevel}})</small></label>
+              {{#each specializationEditors as |spec|}}
+                <div class="specialization-editor" data-spec-id="{{spec.id}}">
+                  <div class="specialization-editor-header">
+                    <input name="system.specializations.{{spec.id}}.name" type="text" value="{{spec.name}}" placeholder="Specialization name" />
+                    <button type="button" data-remove-specialization data-spec-id="{{spec.id}}">Remove</button>
+                  </div>
+                  {{#each spec.features as |feature|}}
+                    <div class="feature-level-editor profession-feature-level-editor specialization-feature-editor">
+                      <label><span>Level</span><input name="system.specializations.{{spec.id}}.features.{{feature.id}}.level" type="number" value="{{feature.level}}" min="1" max="20" /></label>
+                      <label><span>Feature</span><input name="system.specializations.{{spec.id}}.features.{{feature.id}}.title" type="text" value="{{feature.title}}" placeholder="Feature Title" /></label>
+                      <label><span>Action</span><select name="system.specializations.{{spec.id}}.features.{{feature.id}}.actionType">{{#each @root.actionTypeOptions as |action|}}<option value="{{action.value}}" {{#if (eq feature.actionType action.value)}}selected{{/if}}>{{action.label}}</option>{{/each}}</select></label>
+                      <textarea name="system.specializations.{{spec.id}}.features.{{feature.id}}.text" placeholder="Feature description">{{feature.text}}</textarea>
+                      <div class="profession-feature-resource-fields">
+                        <label><span>Resource Gain</span><input name="system.specializations.{{spec.id}}.features.{{feature.id}}.resourceGain" type="number" value="{{feature.resourceGain}}" min="0" /></label>
+                        <label><span>Resource Loss</span><input name="system.specializations.{{spec.id}}.features.{{feature.id}}.resourceLoss" type="number" value="{{feature.resourceLoss}}" min="0" /></label>
+                      </div>
+                      <label><span>Placeable Area</span><input name="system.specializations.{{spec.id}}.features.{{feature.id}}.areaOfEffect" type="checkbox" {{#if feature.areaOfEffect}}checked{{/if}} /></label>
+                      {{#if feature.areaOfEffect}}
+                        <div class="magic-item-area-fields">
+                          <label><span>Shape</span><select name="system.specializations.{{spec.id}}.features.{{feature.id}}.areaShape"><option value="cone" {{#if feature.isCone}}selected{{/if}}>Cone</option><option value="rect" {{#if feature.isRect}}selected{{/if}}>Circle / Cube</option><option value="ray" {{#if feature.isRay}}selected{{/if}}>Ray</option><option value="radius" {{#if feature.isRadius}}selected{{/if}}>Radius</option></select></label>
+                          <label><span>Area Color</span><input name="system.specializations.{{spec.id}}.features.{{feature.id}}.areaColor" type="color" value="{{feature.areaColor}}" /></label>
+                          <label><span>Area Size</span><input name="system.specializations.{{spec.id}}.features.{{feature.id}}.areaSize" type="number" value="{{feature.areaSize}}" min="1" /></label>
+                        </div>
+                        {{#if feature.isRay}}
+                          <div class="magic-item-area-fields">
+                            <label><span>Ray Length</span><input name="system.specializations.{{spec.id}}.features.{{feature.id}}.areaRayLength" type="number" value="{{feature.areaRayLength}}" min="1" /></label>
+                            <label><span>Ray Width</span><input name="system.specializations.{{spec.id}}.features.{{feature.id}}.areaRayWidth" type="number" value="{{feature.areaRayWidth}}" min="1" /></label>
+                          </div>
+                        {{/if}}
+                      {{/if}}
+                      <button type="button" data-remove-specialization-feature data-spec-id="{{spec.id}}" data-feature-id="{{feature.id}}">Remove Feature</button>
+                    </div>
+                  {{/each}}
+                  <button type="button" data-add-specialization-feature data-spec-id="{{spec.id}}">Add Feature</button>
+                </div>
+              {{/each}}
+              <button type="button" data-add-specialization>Add Specialization</button>
+            {{else}}
+              {{#if specializationEditors.length}}
+                <label>Specializations <small>(level {{specializationUnlockLevel}})</small></label>
+                {{#each specializationEditors as |spec|}}
+                  <div class="specialization-summary">
+                    <h4>{{#if spec.name}}{{spec.name}}{{else}}Unnamed Specialization{{/if}}</h4>
+                    <div class="profession-feature-summary">
+                      {{#each spec.features as |feature|}}
+                        <div class="profession-feature-summary-card">
+                          <div class="profession-feature-summary-header">
+                            <strong>Level {{feature.level}}</strong>
+                            <span>{{#if feature.title}}{{feature.title}}{{else}}Feature{{/if}}</span>
+                          </div>
+                          {{#if feature.text}}<p>{{feature.text}}</p>{{/if}}
+                          <div class="profession-feature-summary-resources">
+                            <span>{{feature.actionTypeLabel}}</span>
+                            <span>Gain {{feature.resourceGain}}</span>
+                            <span>Use {{feature.resourceLoss}}</span>
+                            {{#if feature.hasArea}}<span>{{feature.areaLabel}}</span>{{/if}}
+                          </div>
+                        </div>
+                      {{else}}
+                        <div class="profession-feature-summary-card">No features yet.</div>
+                      {{/each}}
+                    </div>
+                  </div>
+                {{/each}}
+              {{/if}}
+            {{/if}}
+          </div>
         {{/if}}
 
         {{#if (and isEditMode (eq item.type "race"))}}
@@ -746,10 +828,12 @@
         <textarea name="system.description" {{#unless isEditMode}}disabled{{/unless}}>{{system.description}}</textarea>
 
         {{#if (eq item.type "spell")}}
-          <div class="flex-row">
-            <label>Empowerment Description</label>
-          </div>
-          <textarea name="system.empowermentDescription" {{#unless isEditMode}}disabled{{/unless}}>{{system.empowermentDescription}}</textarea>
+          {{#if (gt system.empowermentCost 0)}}
+            <div class="flex-row">
+              <label>Empowerment Description</label>
+            </div>
+            <textarea name="system.empowermentDescription" {{#unless isEditMode}}disabled{{/unless}}>{{system.empowermentDescription}}</textarea>
+          {{/if}}
           <div class="item-area-editor">
             <label><span>Placeable Area</span><input name="system.areaOfEffect" type="checkbox" {{#if system.areaOfEffect}}checked{{/if}} /></label>
             {{#if system.areaOfEffect}}
