@@ -1,4 +1,4 @@
-<form class="d100-system actor-sheet {{#if isNpc}}npc-actor-sheet{{/if}} {{#unless isEditMode}}read-mode{{/unless}}{{#if compactMode}} compact-mode{{/if}}{{#if sidebarCollapsed}} sidebar-collapsed{{/if}}" autocomplete="off">
+<form class="d100-system actor-sheet {{#if isNpc}}npc-actor-sheet{{/if}} {{#unless isEditMode}}read-mode{{/unless}}{{#if sidebarCollapsed}} sidebar-collapsed{{/if}}" autocomplete="off">
   <header class="sheet-header">
     <div class="portrait-frame">
       <img src="{{actor.img}}" data-edit="img" title="{{actor.name}}"/>
@@ -84,7 +84,6 @@
       <button type="button" class="rest-button icon-btn" data-rest-type="short" title="Short Rest"><i class="fas fa-mug-hot"></i><span class="btn-text">Short Rest</span></button>
       <button type="button" class="rest-button icon-btn" data-rest-type="long" title="Long Rest"><i class="fas fa-bed"></i><span class="btn-text">Long Rest</span></button>
       {{/if}}
-      <button type="button" class="icon-btn" data-action="toggle-compact" title="Compact view"><i class="fas fa-compress-alt"></i><span class="btn-text">Compact</span></button>
     </div>
   </header>
 
@@ -110,6 +109,19 @@
           <div class="sidebar-stat"><span>Defense</span><strong>{{defenseValue}}</strong></div>
           <div class="sidebar-stat"><span>Movement</span><strong>{{movementValue}}</strong></div>
         </div>
+        <div class="sidebar-mods" title="Modifiers added to the totals above">
+          <div class="sidebar-title">Modifiers</div>
+          <label><span>Health</span><input class="vital-field" data-vital-path="system.health.modifier" type="number" value="{{system.health.modifier}}" /></label>
+          {{#if isCharacter}}<label><span>{{resourceLabel}}</span><input class="vital-field" data-vital-path="system.resource.modifier" type="number" value="{{system.resource.modifier}}" /></label>{{/if}}
+          <label><span>Defense</span><input class="vital-field" data-vital-path="system.defenseModifier" type="number" value="{{system.defenseModifier}}" /></label>
+          <label><span>Movement</span><input class="vital-field" data-vital-path="system.movementModifier" type="number" value="{{system.movementModifier}}" /></label>
+        </div>
+        {{#if hasActiveCombat}}
+        <button type="button" class="reaction-toggle sidebar-reaction {{#if reactionUsed}}reaction-is-used{{else}}reaction-is-available{{/if}}" data-combatant-id="{{combatantId}}" title="{{#if reactionUsed}}Reaction Used (click to reset){{else}}Reaction Available (click to use){{/if}}">Reaction</button>
+        {{/if}}
+        {{#if isNpc}}{{#if isEditMode}}
+        <label class="sidebar-field"><span>Turns / Round</span><input class="vital-field" data-vital-path="system.turnsPerRound" type="number" value="{{system.turnsPerRound}}" min="1" /></label>
+        {{/if}}{{/if}}
       </section>
       <section class="sidebar-section sidebar-conditions-section">
         <div class="sidebar-title">Conditions</div>
@@ -181,128 +193,16 @@
         </div>
 
         <div class="stat-block detail-panel">
-          <div class="detail-tab-nav">
-            {{#if isEditMode}}<button type="button" class="detail-tab {{#if (eq activeDetailTab "vitals")}}active{{/if}}" data-tab="vitals">Adjust Vitals</button>{{/if}}
-            <button type="button" class="detail-tab {{#if (eq activeDetailTab "resistances")}}active{{/if}}" data-tab="resistances">Resistances</button>
-            {{#if isCharacter}}
-            <button type="button" class="detail-tab {{#if (eq activeDetailTab "healing")}}active{{/if}}" data-tab="healing">Healing</button>
-            {{/if}}
-          </div>
-
-          {{#if isEditMode}}
-          <div class="detail-tab-content {{#if (eq activeDetailTab "vitals")}}active{{/if}}" data-tab-content="vitals">
-            <div class="vital-panel">
-              <div class="resource-box">
-                <div class="resource-header">
-                  <label>Health</label>
-                  <span>{{healthValue}} / {{healthMax}}</span>
-                  {{#if (gt system.health.modifier 0)}}<span class="vital-modifier-indicator positive" title="Modifier: +{{system.health.modifier}}">&#9650;{{system.health.modifier}}</span>{{/if}}{{#if (lt system.health.modifier 0)}}<span class="vital-modifier-indicator negative" title="Modifier: {{system.health.modifier}}">&#9660;{{system.health.modifier}}</span>{{/if}}{{#if (gt system.health.effectBonus 0)}}<span class="vital-modifier-indicator effect positive" title="Effect Bonus: +{{system.health.effectBonus}}">&#10022;{{system.health.effectBonus}}</span>{{/if}}{{#if (lt system.health.effectBonus 0)}}<span class="vital-modifier-indicator effect negative" title="Effect Bonus: {{system.health.effectBonus}}">&#10022;{{system.health.effectBonus}}</span>{{/if}}
-                </div>
-                <div class="resource-bar" aria-label="Health Resource">
-                  <span style="width: {{healthPercent}}%"></span>
-                </div>
-                <div class="resource-adjuster">
-                  <label>Current</label>
-                  <input class="vital-field" data-vital-path="system.health.value" type="number" value="{{healthValue}}" min="0" max="{{healthMax}}" />
-                  {{#if @root.isNpc}}
-                    {{#if @root.isEditMode}}
-                    <label>Max</label>
-                    <input class="vital-field" data-vital-path="system.health.max" type="number" value="{{system.health.max}}" min="0" />
-                    {{/if}}
-                  {{/if}}
-                  <label>Modifier</label>
-                  <input class="vital-field" data-vital-path="system.health.modifier" type="number" value="{{system.health.modifier}}" />
-                </div>
-              </div>
-              {{#if isCharacter}}
-              <div class="resource-box resource-type-{{resourceType}}">
-                <div class="resource-header">
-                  <label>{{resourceLabel}}</label>
-                  <span>{{resourceValue}} / {{resourceMax}}</span>
-                  {{#if (gt system.resource.modifier 0)}}<span class="vital-modifier-indicator positive" title="Modifier: +{{system.resource.modifier}}">&#9650;{{system.resource.modifier}}</span>{{/if}}{{#if (lt system.resource.modifier 0)}}<span class="vital-modifier-indicator negative" title="Modifier: {{system.resource.modifier}}">&#9660;{{system.resource.modifier}}</span>{{/if}}{{#if (gt system.resource.effectBonus 0)}}<span class="vital-modifier-indicator effect positive" title="Effect Bonus: +{{system.resource.effectBonus}}">&#10022;{{system.resource.effectBonus}}</span>{{/if}}{{#if (lt system.resource.effectBonus 0)}}<span class="vital-modifier-indicator effect negative" title="Effect Bonus: {{system.resource.effectBonus}}">&#10022;{{system.resource.effectBonus}}</span>{{/if}}
-                </div>
-                <div class="resource-bar resource-bar-{{resourceType}}" aria-label="{{resourceLabel}} Resource">
-                  <span style="width: {{resourcePercent}}%"></span>
-                </div>
-                <div class="resource-adjuster">
-                  <label>Current</label>
-                  <input class="vital-field" data-vital-path="system.resource.value" type="number" value="{{resourceValue}}" min="0" max="{{resourceMax}}" />
-                  <label>Modifier</label>
-                  <input class="vital-field" data-vital-path="system.resource.modifier" type="number" value="{{system.resource.modifier}}" />
-                </div>
-              </div>
-              {{/if}}
-              <div class="vital-grid">
-                <div class="resource-box compact-resource-box vitals-dup">
-                  <div class="resource-header">
-                    <label>Defense</label>
-                    <span>{{defenseValue}}</span>
-                  </div>
-                  <div class="resource-adjuster">
-                    {{#if @root.isNpc}}
-                      {{#if @root.isEditMode}}
-                        <label>Base</label>
-                        <input class="vital-field" data-vital-path="system.defense" type="number" value="{{system.defense}}" />
-                      {{/if}}
-                    {{/if}}
-                    <label>Modifier</label>
-                    <input class="vital-field" data-vital-path="system.defenseModifier" type="number" value="{{system.defenseModifier}}" />
-                  </div>
-                </div>
-
-                <div class="resource-box compact-resource-box vitals-dup">
-                  <div class="resource-header">
-                    <label>Movement</label>
-                    <span>{{movementValue}}</span>
-                  </div>
-                  <div class="resource-adjuster">
-                    {{#if @root.isNpc}}
-                      {{#if @root.isEditMode}}
-                        <label>Base</label>
-                        <input class="vital-field" data-vital-path="system.movement" type="number" value="{{system.movement}}" min="0" />
-                      {{/if}}
-                    {{/if}}
-                    <label>Modifier</label>
-                    <input class="vital-field" data-vital-path="system.movementModifier" type="number" value="{{system.movementModifier}}" />
-                  </div>
-                </div>
-                {{#if hasActiveCombat}}
-                <div class="resource-box compact-resource-box reaction-box {{#if reactionUsed}}reaction-used{{/if}}">
-                  <div class="resource-header">
-                    <label>Reaction</label>
-                  </div>
-                  <div class="resource-adjuster">
-                    <button type="button" class="reaction-toggle {{#if reactionUsed}}reaction-is-used{{else}}reaction-is-available{{/if}}" data-combatant-id="{{combatantId}}" title="{{#if reactionUsed}}Reaction Used (click to reset){{else}}Reaction Available (click to use){{/if}}">Reaction</button>
-                  </div>
-                </div>
-                {{/if}}
-                {{#if @root.isNpc}}
-                <div class="resource-box compact-resource-box">
-                  <div class="resource-header">
-                    <label>Turns per Round</label>
-                    <span>{{system.turnsPerRound}}</span>
-                  </div>
-                  {{#if @root.isEditMode}}
-                  <div class="resource-adjuster">
-                    <label>Turns</label>
-                    <input class="vital-field" data-vital-path="system.turnsPerRound" type="number" value="{{system.turnsPerRound}}" min="1" />
-                  </div>
-                  {{/if}}
-                </div>
-                {{/if}}
-              </div>
-            </div>
-          </div>
-
-          {{/if}}
-          <div class="detail-tab-content {{#if (eq activeDetailTab "resistances")}}active{{/if}}" data-tab-content="resistances">
+          <div class="detail-split {{#unless isCharacter}}single{{/unless}}">
+          <div class="detail-tab-content detail-half active" data-tab-content="resistances">
+            <h4 class="detail-half-title">Resistances</h4>
             <div class="resistance-table-wrap">
               <table class="resistance-table">
                 <thead>
                   <tr>
-                    <th>Damage Type</th>
+                    <th>Type</th>
                     <th>Base</th>
-                    <th>Modifier</th>
+                    <th>Mod</th>
                     <th>Total</th>
                   </tr>
                 </thead>
@@ -329,7 +229,8 @@
           </div>
 
           {{#if isCharacter}}
-          <div class="detail-tab-content {{#if (eq activeDetailTab "healing")}}active{{/if}}" data-tab-content="healing">
+          <div class="detail-tab-content detail-half active" data-tab-content="healing">
+            <h4 class="detail-half-title">Healing</h4>
             <div class="healing-table-wrap">
               <table class="healing-table">
                 <colgroup>
@@ -341,7 +242,7 @@
                 <thead>
                   <tr>
                     <th>Healed By</th>
-                    <th>Ability / Spell</th>
+                    <th>Ability</th>
                     <th>Times</th>
                     <th>Reset</th>
                   </tr>
@@ -378,6 +279,7 @@
             </div>
           </div>
           {{/if}}
+          </div>
         </div>
       </div>
 
@@ -619,7 +521,7 @@
           <div class="skill-group-entries">
             {{#each favoriteSkillEntries as |skill|}}
             <div class="skill-row">
-              <button type="button" class="skill-favorite-toggle active" data-skill="{{skill.key}}" aria-label="Remove {{skill.label}} from favorites" title="Remove Favorite"><i class="fas fa-star"></i></button>
+              {{#if @root.isEditMode}}<button type="button" class="skill-favorite-toggle active" data-skill="{{skill.key}}" aria-label="Remove {{skill.label}} from favorites" title="Remove Favorite"><i class="fas fa-star"></i></button>{{/if}}
               <button type="button" class="skill-display-roll" draggable="true" data-skill="{{skill.key}}" data-skill-label="{{skill.label}}" data-actor-id="{{@root.actor.id}}" title="Roll d100"><span class="skill-display-name">{{skill.label}}</span><span class="skill-display-value">{{skill.value}}</span></button>
             </div>
             {{/each}}
@@ -683,7 +585,7 @@
             {{#each favoriteSkillEntries as |skill|}}
             <div class="skill-row-wrap">
               <div class="skill-row">
-                <button type="button" class="skill-favorite-toggle active" data-skill="{{skill.key}}" aria-label="Remove {{skill.label}} from favorites" title="Remove Favorite"><i class="fas fa-star"></i></button>
+                {{#if @root.isEditMode}}<button type="button" class="skill-favorite-toggle active" data-skill="{{skill.key}}" aria-label="Remove {{skill.label}} from favorites" title="Remove Favorite"><i class="fas fa-star"></i></button>{{/if}}
                 <button type="button" class="skill-display-roll" draggable="true" data-skill="{{skill.key}}" data-skill-label="{{skill.label}}" data-actor-id="{{@root.actor.id}}" aria-label="Roll d100 for {{skill.label}}" title="Roll d100 or drag to macro bar">
                   <span class="skill-display-name">{{skill.label}}</span>
                   <span class="skill-display-value">{{skill.value}}</span>
@@ -722,7 +624,7 @@
                       <input name="system.skills.{{skill.key}}" type="number" value="{{skill.value}}" min="0" max="9" />
                     {{else}}
                       {{#if skill.talentSlots.length}}<button type="button" class="skill-expand" title="Show talents"><i class="fas fa-chevron-right"></i></button>{{/if}}
-                      <button type="button" class="skill-favorite-toggle {{#if skill.favorite}}active{{/if}}" data-skill="{{skill.key}}" aria-label="{{#if skill.favorite}}Remove {{skill.label}} from favorites{{else}}Add {{skill.label}} to favorites{{/if}}" title="{{#if skill.favorite}}Remove Favorite{{else}}Add Favorite{{/if}}"><i class="fas fa-star"></i></button>
+                      {{#if @root.isEditMode}}<button type="button" class="skill-favorite-toggle {{#if skill.favorite}}active{{/if}}" data-skill="{{skill.key}}" aria-label="{{#if skill.favorite}}Remove {{skill.label}} from favorites{{else}}Add {{skill.label}} to favorites{{/if}}" title="{{#if skill.favorite}}Remove Favorite{{else}}Add Favorite{{/if}}"><i class="fas fa-star"></i></button>{{/if}}
                       <button type="button" class="skill-display-roll" draggable="true" data-skill="{{skill.key}}" data-skill-label="{{skill.label}}" data-actor-id="{{@root.actor.id}}" aria-label="Roll d100 for {{skill.label}}" title="Roll d100 or drag to macro bar">
                         <span class="skill-display-name">{{skill.label}}</span>
                         <span class="skill-display-value">{{skill.value}}</span>
@@ -1164,7 +1066,6 @@
               <section><h4>Weapons</h4>{{#if equippedWeapons.length}}{{#each equippedWeapons as |item|}}<button type="button" class="item-list-entry {{#if item.isBroken}}is-broken{{/if}}" data-item-id="{{item.id}}">
                 <span class="item-list-entry-name">{{item.name}}</span>
                 <span class="item-list-entry-meta">
-                  <span>Tier {{item.tier}}</span>
                   {{#if item.hasDamage}}<span>{{#if item.damage}}{{item.damage}}{{else}}No dice set{{/if}}</span>{{/if}}
                   {{#if item.hasDefense}}<span>Defense {{item.defense}}</span>{{/if}}
                   <span>BP {{#if item.isBroken}}Broken{{else}}{{item.breakPoints}}/{{item.maxBreakPoints}}{{/if}}</span>
@@ -1173,7 +1074,6 @@
               <section><h4>Shields</h4>{{#if equippedShields.length}}{{#each equippedShields as |item|}}<button type="button" class="item-list-entry {{#if item.isBroken}}is-broken{{/if}}" data-item-id="{{item.id}}">
                 <span class="item-list-entry-name">{{item.name}}</span>
                 <span class="item-list-entry-meta">
-                  <span>Tier {{item.tier}}</span>
                   {{#if item.hasDamage}}<span>{{#if item.damage}}{{item.damage}}{{else}}No dice set{{/if}}</span>{{/if}}
                   {{#if item.hasDefense}}<span>Defense {{item.defense}}</span>{{/if}}
                   <span>BP {{#if item.isBroken}}Broken{{else}}{{item.breakPoints}}/{{item.maxBreakPoints}}{{/if}}</span>
@@ -1182,7 +1082,6 @@
               <section><h4>Armor</h4>{{#if equippedArmor.length}}{{#each equippedArmor as |item|}}<button type="button" class="item-list-entry {{#if item.isBroken}}is-broken{{/if}}" data-item-id="{{item.id}}">
                 <span class="item-list-entry-name">{{item.name}}</span>
                 <span class="item-list-entry-meta">
-                  <span>Tier {{item.tier}}</span>
                   {{#if item.hasDamage}}<span>{{#if item.damage}}{{item.damage}}{{else}}No dice set{{/if}}</span>{{/if}}
                   {{#if item.hasDefense}}<span>Defense {{item.defense}}</span>{{/if}}
                   <span>BP {{#if item.isBroken}}Broken{{else}}{{item.breakPoints}}/{{item.maxBreakPoints}}{{/if}}</span>
@@ -1191,7 +1090,6 @@
               <section><h4>Magic Items</h4>{{#if equippedMagicItems.length}}{{#each equippedMagicItems as |item|}}<button type="button" class="item-list-entry {{#if item.isBroken}}is-broken{{/if}}" data-item-id="{{item.id}}">
                 <span class="item-list-entry-name">{{item.name}}</span>
                 <span class="item-list-entry-meta">
-                  <span>Tier {{item.tier}}</span>
                   {{#if item.hasDamage}}<span>{{#if item.damage}}{{item.damage}}{{else}}No dice set{{/if}}</span>{{/if}}
                   {{#if item.hasDefense}}<span>Defense {{item.defense}}</span>{{/if}}
                   <span>BP {{#if item.isBroken}}Broken{{else}}{{item.breakPoints}}/{{item.maxBreakPoints}}{{/if}}</span>

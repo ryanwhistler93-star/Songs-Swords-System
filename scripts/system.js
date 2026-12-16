@@ -4305,7 +4305,6 @@ Hooks.once('init', () => {
       context.favoriteSpells = favoriteDocs.filter((item) => item.type === 'spell').map((item) => mapSpellEntry(item));
       context.favoriteActions = (context.npcCombatActions ?? []).filter((entry) => entry.isFavorite);
       context.hasFavorites = !!((context.favoriteSkillEntries?.length ?? 0) || context.favoriteWeapons.length || context.favoriteSpells.length || context.favoriteActions.length);
-      context.compactMode = readUiPref(`compact.${context.actor.id}`, isNpc);
       context.sidebarCollapsed = readUiPref('sidebar', false);
 
       return context;
@@ -4388,10 +4387,6 @@ Hooks.once('init', () => {
       html.find('[data-action="toggle-sidebar"]').click((event) => {
         event.preventDefault();
         writeUiPref('sidebar', sheetForm?.classList.toggle('sidebar-collapsed'));
-      });
-      html.find('[data-action="toggle-compact"]').click((event) => {
-        event.preventDefault();
-        writeUiPref(`compact.${this.actor.id}`, sheetForm?.classList.toggle('compact-mode'));
       });
 
       // Sections start collapsed; each one remembers whether you last left it open (per actor, per browser).
@@ -4528,6 +4523,7 @@ Hooks.once('init', () => {
         wrapper.appendChild(entry);
         const item = this.actor.items.get(entry.dataset.itemId);
         const isGear = ['gear', 'armor', 'weapon'].includes(item?.type);
+        const inEquippedBlock = !!entry.closest('.equipped-items-block');
         const equipped = item?.system?.equipped !== false;
         const isConsumable = isGear && item.system?.category === 'consumable';
         const isMagicItem = isGear && item.system?.category === 'magic_item';
@@ -4542,7 +4538,7 @@ Hooks.once('init', () => {
           ${isConsumable ? `<input type="number" class="item-quantity" data-item-id="${item.id}" value="${Math.max(0, Number(item.system?.quantity) || 0)}" min="0" aria-label="${item.name} quantity" /><button type="button" class="item-list-use" data-item-id="${item.id}" title="Use item" aria-label="Use ${item.name}">Use</button>` : ''}
           ${isMagicItem ? `<button type="button" class="item-list-magic-use" data-item-id="${item.id}" title="Use magic item" aria-label="Use ${item.name}">Use</button>` : ''}
           <button type="button" class="item-list-description" data-item-id="${item.id}" title="Send description to chat" aria-label="Send ${item.name} description to chat"><i class="fas fa-comment"></i></button>
-          <button type="button" class="item-list-remove" data-item-id="${entry.dataset.itemId}" title="Remove item" aria-label="Remove ${entry.textContent.trim()}"><i class="fas fa-trash"></i></button>
+          ${inEquippedBlock ? '' : `<button type="button" class="item-list-remove" data-item-id="${entry.dataset.itemId}" title="Remove item" aria-label="Remove ${entry.textContent.trim()}"><i class="fas fa-trash"></i></button>`}
         `);
       });
       html.find('.item-quantity').change(async (event) => {

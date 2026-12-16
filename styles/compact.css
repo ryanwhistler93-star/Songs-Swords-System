@@ -175,3 +175,49 @@
 .d100-system .specialization-editor-header input{flex:1 1 auto}
 .d100-system .specialization-feature-editor{margin-bottom:.3rem}
 .d100-system .specialization-summary h4{margin:.3rem 0 .15rem}
+
+/* ==========================================================================
+   Sheet revisions: bigger portrait, split Resistances/Healing, sidebar modifiers
+   ========================================================================== */
+.d100-system .portrait-frame > img{width:104px;height:104px;object-fit:cover}
+.d100-system .portrait-frame .level-badge{min-width:24px;height:24px;font-size:.8rem;right:-7px;bottom:-7px}
+.d100-system .sheet-header{align-items:center}
+
+/* Resistances (left half) + Healing (right half) in one section */
+.d100-system .detail-split{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;align-items:start}
+.d100-system .detail-split.single{grid-template-columns:1fr}
+.d100-system .detail-split .detail-tab-content{display:block !important;min-width:0}
+.d100-system .detail-half-title{margin:0 0 .15rem;font-size:.8rem;letter-spacing:.05em;text-transform:uppercase}
+.d100-system .detail-split table{width:100%;table-layout:fixed;border-collapse:collapse}
+.d100-system .detail-split th{font-size:.66rem;padding:.05rem .15rem;text-align:left}
+.d100-system .detail-split td{padding:.03rem .15rem;font-size:.78rem;overflow:hidden}
+.d100-system .resistance-table th:first-child{width:34%}
+.d100-system .resistance-table input,
+.d100-system .resistance-modifier-input{width:100%;max-width:40px;height:18px;padding:0 .1rem;text-align:center;font-size:.78rem}
+.d100-system .resistance-table td:last-child{text-align:center}
+.d100-system .healing-table .healing-field,.d100-system .healing-table input,.d100-system .healing-table select{width:100%;min-width:0;height:18px;padding:0 .15rem;font-size:.74rem}
+.d100-system .healing-table .healing-times{max-width:none;text-align:center}
+.d100-system .healing-col-healer{width:30%}.d100-system .healing-col-source{width:34%}
+.d100-system .healing-col-times{width:16%}.d100-system .healing-col-reset{width:20%}
+.d100-system .add-healing-row{margin-top:.2rem}
+
+/* Sidebar modifier fields + reaction */
+.d100-system .sidebar-mods{display:grid;grid-template-columns:1fr 1fr;gap:.15rem .3rem;margin-top:.3rem}
+.d100-system .sidebar-mods .sidebar-title{grid-column:1/-1}
+.d100-system .sidebar-mods label{display:flex;flex-direction:column;font-size:.62rem;line-height:1.1;min-width:0}
+.d100-system .sidebar-mods label span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.d100-system .sidebar-mods input{width:100%;height:18px;text-align:center;padding:0;font-size:.8rem}
+.d100-system .sidebar-reaction{width:100%;margin-top:.3rem}
+
+/* Skill favourite star: only exists in edit mode, so keep it visible there */
+.d100-system .skill-row-wrap .skill-favorite-toggle{opacity:.6}
+.d100-system .skill-row-wrap:hover .skill-favorite-toggle,.d100-system .skill-row-wrap .skill-favorite-toggle.active{opacity:1}
+.d100-system .resistance-table th:nth-child(1){width:36%}.d100-system .resistance-table th:nth-child(2){width:21%}
+.d100-system .resistance-table th:nth-child(3){width:21%}.d100-system .resistance-table th:nth-child(4){width:22%}
+.d100-system .detail-split th{white-space:nowrap}
+.d100-system .healing-table select.healing-reset{height:18px !important;min-height:0 !important;padding:0 .1rem !important;background-image:none}
+.d100-system .healing-table td{vertical-align:middle}
+/* edit mode lists every skill with a number field, so give each cell more room */
+.d100-system:not(.read-mode) .skill-group-entries{grid-template-columns:repeat(auto-fill,minmax(180px,1fr))}
+.d100-system:not(.read-mode) .skill-row-wrap .skill-row{align-items:center}
+.d100-system:not(.read-mode) .skill-row-wrap input[type="number"]{width:44px;flex:0 0 44px}
