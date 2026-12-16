@@ -34,7 +34,7 @@
   border: 1px solid #c9a24a;
   border-radius: 3px;
   background: #d8c27e;
-  color:#d9d2bd;
+  color: #0e2f36;
   font-weight: 700;
 }
 
@@ -143,7 +143,7 @@
   border: 1px solid #c9a24a;
   border-radius: 3px;
   background: #d8c27e;
-  color:#d9d2bd;
+  color: #0e2f36;
   font-weight: 700;
   font-size: 0.75rem;
   cursor: pointer;
@@ -205,7 +205,7 @@
   border: 1px solid #c9a24a;
   border-radius: 999px;
   background: #d8c27e;
-  color:#d9d2bd;
+  color: #0e2f36;
   font-size: 0.75rem;
 }
 
@@ -303,6 +303,7 @@
 
 .tracker-scene-suggestion:hover {
   background: #d8c27e;
+  color: #0e2f36;
 }
 
 .d100-system {
@@ -1356,6 +1357,7 @@
 .d100-system .detail-tab.active {
   background: #d8c27e;
   border-color: #c9a24a;
+  color: #0e2f36;
 }
 
 .d100-system .attribute-tab-content,
@@ -2595,7 +2597,7 @@ button.inline-effect-roll[data-inline-kind="move"]:hover {
 
 .d100-system .profession-feature-resource {
   background: #d8c27e;
-  color: white;
+  color: #0e2f36;
   border: none;
   border-radius: 4px;
   padding: 0.35rem 0.6rem;
@@ -3626,7 +3628,7 @@ button.inline-effect-roll[data-inline-kind="move"]:hover {
 .d100-system .skill-roll,
 .d100-system .skill-display-roll {
   background: #d8c27e;
-  color: white;
+  color: #0e2f36;
   border: none;
   border-radius: 4px;
   padding: 0.35rem 0.65rem;
@@ -3690,10 +3692,12 @@ button.inline-effect-roll[data-inline-kind="move"]:hover {
 .d100-system .skill-roll:hover:not(:disabled),
 .d100-system .skill-display-roll:hover:not(:disabled) {
   background: #d8c27e;
+  color: #0e2f36;
 }
 
 .d100-system .attribute-check-roll:hover:not(:disabled) {
   background: #d8c27e;
+  color: #0e2f36;
 }
 
 .app.window-app:has(.d100-system.actor-sheet) {
@@ -4210,7 +4214,7 @@ button.inline-effect-roll[data-inline-kind="move"]:hover {
   border: 1px solid #c9a24a;
   border-radius: 3px;
   background: #d8c27e;
-  color:#d9d2bd;
+  color: #0e2f36;
   font-weight: 700;
   cursor: pointer;
 }

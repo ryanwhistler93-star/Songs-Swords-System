@@ -59,3 +59,32 @@
 .d100-system .unequipped-item-tab.active,.d100-system .consumable-item-tab.active{color:#e3c477 !important;border-bottom-color:#4fd1c5 !important}
 .apply-effect-button{background:linear-gradient(180deg,#27999a,#145456) !important;color:#fbf1cf !important;border:1px solid #c49a3a !important;border-radius:4px}
 .chat-message:has(.d100-chat-card) .message-sender,.chat-message:has(.d100-chat-card) time{color:#b9c4c2}
+
+/* Gold buttons (Fate, Trackers, chips): dark glyphs/icons for contrast */
+.d100-fate-tracker button,.d100-tracker-row button,.d100-trackers-panel button,.tracker-scene-chip,.tracker-scene-chip button{color:#0e2f36 !important;font-weight:800}
+.d100-fate-tracker button i,.d100-trackers-panel button i,.d100-fate-tracker button svg,.d100-trackers-panel button svg{color:#0e2f36 !important;fill:currentColor}
+.d100-fate-tracker button img,.d100-trackers-panel button img{filter:brightness(0) saturate(100%) opacity(.85)}
+.d100-fate-tracker button:hover,.d100-trackers-panel button:hover{background:#f0d58c;color:#06222a !important}
+.d100-fate-tracker input,.d100-trackers-panel input{background:#0b1a22;color:#ece6d2;border:1px solid #8a6a22}
+.d100-fate-tracker,.d100-trackers-panel{background:linear-gradient(180deg,#163744,#0d222b);border-color:#c49a3a}
+
+/* All chat messages (not only system cards) share the theme */
+#chat,#chat-log,.chat-sidebar{--color-text-primary:#ece6d2}
+#chat .chat-message,.chat-message{
+  background:linear-gradient(180deg,#143440,#0d222b);color:#ece6d2;border:1px solid #c49a3a;border-radius:6px;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.05),0 1px 3px rgba(0,0,0,.5);
+}
+.chat-message .message-header,.chat-message .message-sender{color:#e3c477;font-family:var(--ss-font-head)}
+.chat-message .message-metadata,.chat-message time,.chat-message .message-timestamp{color:#b9c4c2}
+.chat-message .message-content,.chat-message .message-content p,.chat-message .message-content span{color:#ece6d2}
+.chat-message .message-content a,.chat-message a.content-link{color:#7fe0d6}
+.chat-message.whisper,.chat-message.blind{border-color:#4fd1c5}
+.chat-message .dice-roll .dice-formula,.chat-message .dice-roll .dice-total,.chat-message .dice-tooltip{background:#0b1a22;color:#ece6d2;border-color:#8a6a22}
+.chat-message .dice-total{color:#e3c477}
+.chat-message button{background:linear-gradient(180deg,#27999a,#145456);color:#fbf1cf;border:1px solid #c49a3a;border-radius:4px}
+#chat-form textarea,#chat-message,.chat-form textarea{background:#0b1a22;color:#ece6d2;border:1px solid #8a6a22}
+#chat .chat-controls,#chat-controls{background:transparent;color:#e3c477}
+#chat-controls button,#chat-controls .chat-control-icon{color:#e3c477}
+.d100-trackers-add,.d100-trackers-add:not(:hover){background:#d8c27e !important;border:1px solid #c49a3a !important;color:#0e2f36 !important}
+.d100-trackers-add:hover{background:#f0d58c !important}
+.d100-trackers-add *{color:#0e2f36 !important}
