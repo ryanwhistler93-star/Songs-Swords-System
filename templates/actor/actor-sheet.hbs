@@ -115,6 +115,8 @@
           {{#if isCharacter}}<label><span>{{resourceLabel}}</span><input class="vital-field" data-vital-path="system.resource.modifier" type="number" value="{{system.resource.modifier}}" /></label>{{/if}}
           <label><span>Defense</span><input class="vital-field" data-vital-path="system.defenseModifier" type="number" value="{{system.defenseModifier}}" /></label>
           <label><span>Movement</span><input class="vital-field" data-vital-path="system.movementModifier" type="number" value="{{system.movementModifier}}" /></label>
+          {{#if isNpc}}<label title="How many turns this creature takes each round"><span>Turns / Round</span><input class="vital-field" data-vital-path="system.turnsPerRound" type="number" value="{{system.turnsPerRound}}" min="1" /></label>{{/if}}
+          <label title="Squares of reduction applied when this creature is pushed, pulled, or otherwise forcibly moved."><span>Stability</span><input class="vital-field" data-vital-path="system.forcedMovementResistance" type="number" value="{{system.forcedMovementResistance}}" min="0" /></label>
         </div>
         {{#if isEditMode}}
         <div class="sidebar-mods sidebar-base">
@@ -122,17 +124,11 @@
           {{#if isNpc}}<label><span>Max Health</span><input class="vital-field" data-vital-path="system.health.max" type="number" value="{{system.health.max}}" min="0" /></label>{{/if}}
           <label><span>Defense</span><input class="vital-field" data-vital-path="system.defense" type="number" value="{{system.defense}}" /></label>
           <label><span>Movement</span><input class="vital-field" data-vital-path="system.movement" type="number" value="{{system.movement}}" min="0" /></label>
-          <label title="Squares of reduction applied when this creature is pushed, pulled, or otherwise forcibly moved."><span>Forced Move</span><input class="vital-field" data-vital-path="system.forcedMovementResistance" type="number" value="{{system.forcedMovementResistance}}" min="0" /></label>
         </div>
-        {{else}}{{#if showForcedMovementResistance}}
-        <div class="sidebar-stats"><div class="sidebar-stat" title="Squares of reduction applied when this creature is pushed, pulled, or otherwise forcibly moved."><span>Forced Move</span><strong>{{system.forcedMovementResistance}}</strong></div></div>
-        {{/if}}{{/if}}
+        {{/if}}
         {{#if hasActiveCombat}}
         <button type="button" class="reaction-toggle sidebar-reaction {{#if reactionUsed}}reaction-is-used{{else}}reaction-is-available{{/if}}" data-combatant-id="{{combatantId}}" title="{{#if reactionUsed}}Reaction Used (click to reset){{else}}Reaction Available (click to use){{/if}}">Reaction</button>
         {{/if}}
-        {{#if isNpc}}{{#if isEditMode}}
-        <label class="sidebar-field"><span>Turns / Round</span><input class="vital-field" data-vital-path="system.turnsPerRound" type="number" value="{{system.turnsPerRound}}" min="1" /></label>
-        {{/if}}{{/if}}
       </section>
       <section class="sidebar-section sidebar-conditions-section">
         <div class="sidebar-title">Conditions</div>

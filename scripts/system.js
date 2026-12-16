@@ -849,7 +849,7 @@ Hooks.once('init', () => {
     const songsValue = Math.max(0, Number(songs) || 0);
     const swordsValue = Math.max(0, Number(swords) || 0);
     const isCheck = mode === 'check';
-    const targetNumber = Math.max(1, Math.min(100, (attributeValue * 10) + (isCheck ? attributeValue : 0) + songsValue - swordsValue));
+    const targetNumber = Math.max(1, (attributeValue * 10) + (isCheck ? attributeValue : 0) + songsValue - swordsValue);
     const roll = await new Roll('1d100').evaluate();
     const degreeInfo = getDegreeInfo(roll.total, targetNumber, actor);
     return { actor, attributeKey, mode, songs: songsValue, swords: swordsValue, attributeValue, targetNumber, roll, degreeInfo };
@@ -865,7 +865,7 @@ Hooks.once('init', () => {
     const skillValue = Number(actor.system?.skills?.[skillKey]) || 0;
     const songsValue = Math.max(0, Number(songs) || 0);
     const swordsValue = Math.max(0, Number(swords) || 0);
-    const targetNumber = Math.max(1, Math.min(100, (attributeValue * 10) + skillValue + songsValue - swordsValue));
+    const targetNumber = Math.max(1, (attributeValue * 10) + skillValue + songsValue - swordsValue);
     const roll = await new Roll('1d100').evaluate();
     const degreeInfo = getDegreeInfo(roll.total, targetNumber, actor);
     return { actor, skillKey, attributeKey, songs: songsValue, swords: swordsValue, attributeValue, skillValue, targetNumber, roll, degreeInfo };
@@ -3115,7 +3115,7 @@ Hooks.once('init', () => {
     const swords = conditionBonus.swords + Math.max(0, Number(chosen.swords) || 0);
     const attributeValue = Number(actor.system?.attributes?.toughness) || 0;
     const skillValue = Number(actor.system?.skills?.[skillKey]) || 0;
-    const targetNumber = Math.max(1, Math.min(100, (attributeValue * 10) + skillValue + songs - swords));
+    const targetNumber = Math.max(1, (attributeValue * 10) + skillValue + songs - swords);
     const roll = await new Roll('1d100').evaluate();
     const degreeInfo = getDegreeInfo(roll.total, targetNumber, actor);
     const succeeded = degreeInfo.type === 'success' || degreeInfo.type === 'critical-success';
@@ -3420,7 +3420,7 @@ Hooks.once('init', () => {
       },
       default: 'close'
     });
-    dialog.render(true, { width: 520 });
+    dialog.render(true, { width: 520, height: 'auto' });
   }
 
   function buildFeatureListHtml(features) {
@@ -3495,7 +3495,7 @@ Hooks.once('init', () => {
       }
 
       const attributeValue = Number(actor.system?.attributes?.[attributeKey]) || 0;
-      const targetNumber = Math.max(1, Math.min(100, attributeValue * 10));
+      const targetNumber = Math.max(1, attributeValue * 10);
       const roll = await new Roll('1d100').evaluate();
       const degreeInfo = getDegreeInfo(roll.total, targetNumber, actor);
       const succeeded = degreeInfo.type === 'success' || degreeInfo.type === 'critical-success';
@@ -5121,7 +5121,7 @@ Hooks.once('init', () => {
             // check's attribute-added-twice formula.
             const isSkillCheck = String(item.system?.checkType ?? 'attribute').trim().toLowerCase() === 'skill';
             const checkBonus = isSkillCheck ? (Number(item.system?.checkBonus) || 0) : attributeValue;
-            const targetNumber = Math.max(1, Math.min(100, (attributeValue * 10) + checkBonus + songs - swords));
+            const targetNumber = Math.max(1, (attributeValue * 10) + checkBonus + songs - swords);
             const roll = await new Roll('1d100').evaluate();
             const degreeInfo = getDegreeInfo(roll.total, targetNumber, this.actor);
 
@@ -5454,7 +5454,7 @@ Hooks.once('init', () => {
         const skillValue = this.actor.type === 'npc'
           ? (Number(this.actor.system.magicSkillBonus) || 0)
           : (Number(this.actor.system.skills[skillKey]) || 0);
-        const targetNumber = Math.max(1, Math.min(100, (attributeValue * 10) + skillValue + songs - swords));
+        const targetNumber = Math.max(1, (attributeValue * 10) + skillValue + songs - swords);
         const roll = await new Roll('1d100').evaluate();
         const degreeInfo = getDegreeInfo(roll.total, targetNumber, this.actor);
 
@@ -5705,7 +5705,7 @@ Hooks.once('init', () => {
         const swords = conditionBonus.swords + Math.max(0, Number(chosen.swords) || 0);
         const attributeValue = Number(this.actor.system.attributes?.[attributeKey]) || 0;
         const skillValue = Number(this.actor.system.skills?.shields) || 0;
-        const targetNumber = Math.max(1, Math.min(100, (attributeValue * 10) + skillValue + songs - swords));
+        const targetNumber = Math.max(1, (attributeValue * 10) + skillValue + songs - swords);
         const roll = await new Roll('1d100').evaluate();
         const degreeInfo = getDegreeInfo(roll.total, targetNumber, this.actor);
         const succeeded = degreeInfo.type === 'success' || degreeInfo.type === 'critical-success';
@@ -5812,7 +5812,7 @@ Hooks.once('init', () => {
         const swords = totalConditionBonus.swords + Math.max(0, Number(chosen.swords) || 0);
         const attributeValue = Number(this.actor.system.attributes[attributeKey]) || 0;
         const skillValue = Number(this.actor.system.skills[skillKey]) || 0;
-        const targetNumber = Math.max(1, Math.min(100, (attributeValue * 10) + skillValue + songs - swords));
+        const targetNumber = Math.max(1, (attributeValue * 10) + skillValue + songs - swords);
         const roll = await new Roll('1d100').evaluate();
         const degreeInfo = getDegreeInfo(roll.total, targetNumber, this.actor);
         const damageDice = parseDiceExpression(item.system?.damageDice ?? item.system?.damage ?? '1d6');
@@ -6844,7 +6844,7 @@ Hooks.once('init', () => {
 
         const songs = chosen.songs;
         const swords = chosen.swords;
-        const targetNumber = Math.max(1, Math.min(100, (attributeValue * 10) + songs - swords));
+        const targetNumber = Math.max(1, (attributeValue * 10) + songs - swords);
         const roll = await new Roll('1d100').evaluate();
         const degreeInfo = getDegreeInfo(roll.total, targetNumber, this.actor);
 
@@ -6878,7 +6878,7 @@ Hooks.once('init', () => {
 
         const songs = chosen.songs;
         const swords = chosen.swords;
-        const targetNumber = Math.max(1, Math.min(100, (attributeValue * 10) + attributeValue + songs - swords));
+        const targetNumber = Math.max(1, (attributeValue * 10) + attributeValue + songs - swords);
         const roll = await new Roll('1d100').evaluate();
         const degreeInfo = getDegreeInfo(roll.total, targetNumber, this.actor);
 
@@ -6962,7 +6962,7 @@ Hooks.once('init', () => {
       const swords = conditionBonus.swords + Math.max(0, Number(chosen.swords) || 0);
       const attributeValue = Number(this.actor.system.attributes[attributeKey]) || 0;
       const skillValue = Number(this.actor.system.skills[skillKey]) || 0;
-      const targetNumber = Math.max(1, Math.min(100, (attributeValue * 10) + skillValue + songs - swords));
+      const targetNumber = Math.max(1, (attributeValue * 10) + skillValue + songs - swords);
       const roll = await new Roll('1d100').evaluate();
       const degreeInfo = getDegreeInfo(roll.total, targetNumber, this.actor);
 
@@ -8704,9 +8704,9 @@ Hooks.once('init', () => {
             ), 'strength');
             const attributeValue = Number(actor.system?.attributes?.[attributeKey]) || 0;
             const skillValue = isAttribute ? 0 : (Number(actor.system?.skills?.[key]) || 0);
-            targetNumber = Math.max(1, Math.min(100, (attributeValue * 10) + (isAttribute ? 0 : skillValue) + songs - swords));
+            targetNumber = Math.max(1, (attributeValue * 10) + (isAttribute ? 0 : skillValue) + songs - swords);
           } else {
-            targetNumber = Math.max(1, Math.min(100, targetNumber + songs - swords));
+            targetNumber = Math.max(1, targetNumber + songs - swords);
           }
           const roll = await new Roll('1d100').evaluate();
           messageRolls.push(roll);
@@ -8762,7 +8762,7 @@ Hooks.once('init', () => {
           ), 'strength');
           const attributeValue = Number(actor.system?.attributes?.[attributeKey]) || 0;
           const skillValue = isAttribute ? 0 : (Number(actor.system?.skills?.[key]) || 0);
-          const targetNumber = Math.max(1, Math.min(100, (attributeValue * 10) + (isAttribute ? 0 : skillValue) + songs - swords));
+          const targetNumber = Math.max(1, (attributeValue * 10) + (isAttribute ? 0 : skillValue) + songs - swords);
           const roll = await new Roll('1d100').evaluate();
           messageRolls.push(roll);
           const degreeInfo = getDegreeInfo(roll.total, targetNumber, actor);
