@@ -1,0 +1,54 @@
+name: Release
+
+# Publishes a Foundry release whenever a version tag is pushed (or a release is created in the
+# GitHub UI, which creates the tag). Foundry installs from
+#   releases/latest/download/system.json   and   releases/latest/download/system.zip
+# so both files are attached to the release. Bump "version" in system.json BEFORE tagging:
+# Foundry only offers an update when that number is higher than the installed one.
+on:
+  push:
+    tags:
+      - '*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Existing tag to (re)build the release assets for'
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TAG: ${{ github.event.inputs.tag || github.ref_name }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.TAG }}
+
+      - name: Check manifest
+        run: |
+          python3 - <<'PY'
+          import json
+          d = json.load(open('system.json'))
+          for k in ('id', 'version', 'manifest', 'download'):
+              assert d.get(k), f'system.json is missing "{k}"'
+          print('system', d['id'], 'version', d['version'])
+          PY
+
+      - name: Build assets
+        run: |
+          mkdir -p dist
+          cp system.json dist/system.json
+          zip -r dist/system.zip . -x '.git/*' '.github/*' 'dist/*'
+
+      - name: Publish release
+        run: |
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" dist/system.json dist/system.zip --clobber
+          else
+            gh release create "$TAG" dist/system.json dist/system.zip --title "$TAG" --generate-notes --latest
+          fi
