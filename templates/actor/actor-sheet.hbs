@@ -118,7 +118,7 @@
           {{#if isNpc}}<label title="How many turns this creature takes each round"><span>Turns / Round</span><input class="vital-field" data-vital-path="system.turnsPerRound" type="number" value="{{system.turnsPerRound}}" min="1" /></label>{{/if}}
           <label title="Squares of reduction applied when this creature is pushed, pulled, or otherwise forcibly moved."><span>Stability</span><input class="vital-field" data-vital-path="system.forcedMovementResistance" type="number" value="{{system.forcedMovementResistance}}" min="0" /></label>
         </div>
-        {{#if isEditMode}}
+        {{#if (or isEditMode isNpc)}}
         <div class="sidebar-mods sidebar-base">
           <div class="sidebar-title">Base Values</div>
           {{#if isNpc}}<label><span>Max Health</span><input class="vital-field" data-vital-path="system.health.max" type="number" value="{{system.health.max}}" min="0" /></label>{{/if}}
